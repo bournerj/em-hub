@@ -1,0 +1,30 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleDisplayName": {
+      "comment": "The app's name under its icon and in the menu bar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EM Hub"
+          }
+        }
+      }
+    },
+    "CFBundleName": {
+      "comment": "The app's short name, used in the menu bar and Finder.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EM Hub"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -1,0 +1,270 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "goals.action.try_again": {
+      "comment": "Button that tries loading again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        }
+      }
+    },
+    "goals.column.progress": {
+      "comment": "Column heading: how far an objective has got, as a percentage.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progress"
+          }
+        }
+      }
+    },
+    "goals.column.status": {
+      "comment": "Column heading: how an objective is going.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status"
+          }
+        }
+      }
+    },
+    "goals.column.team": {
+      "comment": "Column heading: the team an objective belongs to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Team"
+          }
+        }
+      }
+    },
+    "goals.column.team_objective": {
+      "comment": "Column heading: a team's objective.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Team objective"
+          }
+        }
+      }
+    },
+    "goals.empty.goals": {
+      "comment": "Shown when there are no objectives this quarter.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No objectives this quarter."
+          }
+        }
+      }
+    },
+    "goals.error.load_failed": {
+      "comment": "Shown when the Goals screen could not load.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load goals."
+          }
+        }
+      }
+    },
+    "goals.group.overall": {
+      "comment": "Beside a company objective's heading: the average progress of its team objectives. %@ is a percentage such as '64%'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ overall"
+          }
+        }
+      }
+    },
+    "goals.loading.screen": {
+      "comment": "Shown with a spinner while the Goals screen loads.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading goals"
+          }
+        }
+      }
+    },
+    "goals.objective.feeds": {
+      "comment": "Under an objective's title: the company objective it contributes to. %@ is that objective's title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feeds: %@"
+          }
+        }
+      }
+    },
+    "goals.objective.status_line": {
+      "comment": "An objective's progress and status. The first %@ is the percentage such as '72%', the second the status such as 'On track'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@"
+          }
+        }
+      }
+    },
+    "goals.period.quarter": {
+      "comment": "A quarter of the year. The first %lld is the quarter number, the second the year without a thousands separator, such as 'Q4 2026'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Q%lld %@"
+          }
+        }
+      }
+    },
+    "goals.status.at_risk": {
+      "comment": "Status of an objective: it may be missed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At risk"
+          }
+        }
+      }
+    },
+    "goals.status.off_track": {
+      "comment": "Status of an objective: it will be missed unless something changes.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off track"
+          }
+        }
+      }
+    },
+    "goals.status.on_track": {
+      "comment": "Status of an objective: it is going as planned.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On track"
+          }
+        }
+      }
+    },
+    "goals.subtitle.ladder": {
+      "comment": "Short description beside the Goals title for the Head of Engineering: team objectives are grouped under company objectives.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How team objectives ladder up"
+          }
+        }
+      }
+    },
+    "goals.subtitle.period": {
+      "comment": "Short description beside the Goals title for an engineering manager. %@ is the quarter such as 'Q4 2026'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ objectives"
+          }
+        }
+      }
+    },
+    "goals.title": {
+      "comment": "Title of the Goals screen, at the top of the window.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goals"
+          }
+        }
+      }
+    },
+    "goals.value.done": {
+      "comment": "The value of a key result that has been completed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "goals.value.fraction": {
+      "comment": "The value of a key result counted in parts. The first %lld is how many are done, the second the total, such as '12 of 14'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of %lld"
+          }
+        }
+      }
+    },
+    "goals.value.not_yet": {
+      "comment": "The value of a key result that has not happened yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not yet"
+          }
+        }
+      }
+    },
+    "goals.value.per_week": {
+      "comment": "The value of a key result counted weekly. %@ is the number such as '8'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ per week"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

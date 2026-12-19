@@ -1,0 +1,14 @@
+// Build settings shared by every target. Your personal signing details go in
+// Config/Local.xcconfig (git-ignored), which overrides the defaults below.
+// See Config/Local.xcconfig.example.
+
+// Apple Developer "Team ID". Empty is fine for running on this Mac.
+DEVELOPMENT_TEAM =
+
+// Bundle IDs must be unique across Apple's whole system, so change this
+// to something of your own (for example com.yourname).
+BUNDLE_ID_PREFIX = com.example
+
+// `#include?` means "include if the file exists", so a fresh checkout works
+// without a Local.xcconfig.
+#include? "Local.xcconfig"

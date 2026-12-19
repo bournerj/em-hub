@@ -1,0 +1,630 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "delivery.action.try_again": {
+      "comment": "Button that tries loading again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        }
+      }
+    },
+    "delivery.board.done": {
+      "comment": "Heading of the board column for finished work.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "delivery.board.in_progress": {
+      "comment": "Heading of the board column for work being done.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In progress"
+          }
+        }
+      }
+    },
+    "delivery.board.in_review": {
+      "comment": "Heading of the board column for work waiting for a review.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In review"
+          }
+        }
+      }
+    },
+    "delivery.board.todo": {
+      "comment": "Heading of the board column for work not started.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To do"
+          }
+        }
+      }
+    },
+    "delivery.card.blocked": {
+      "comment": "A card for work that cannot move. %@ is the key and title, such as 'PAY-482 SSO handover'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · Blocked"
+          }
+        }
+      }
+    },
+    "delivery.card.line": {
+      "comment": "A card on the board: the work's key, then its title. The first %@ is the key such as 'PAY-510', the second the title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ %@"
+          }
+        }
+      }
+    },
+    "delivery.column.age": {
+      "comment": "Column heading: how long something has been waiting.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Age"
+          }
+        }
+      }
+    },
+    "delivery.column.forecast": {
+      "comment": "Column heading: the date a milestone is now expected.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forecast"
+          }
+        }
+      }
+    },
+    "delivery.column.milestone": {
+      "comment": "Column heading: a roadmap milestone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Milestone"
+          }
+        }
+      }
+    },
+    "delivery.column.target": {
+      "comment": "Column heading: the date a milestone was planned for.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Target"
+          }
+        }
+      }
+    },
+    "delivery.column.team": {
+      "comment": "Column heading: the team that is waiting.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Team"
+          }
+        }
+      }
+    },
+    "delivery.column.waiting_on": {
+      "comment": "Column heading: the team a piece of work is waiting for.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting on"
+          }
+        }
+      }
+    },
+    "delivery.column.work": {
+      "comment": "Column heading: a piece of work.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Work"
+          }
+        }
+      }
+    },
+    "delivery.error.load_failed": {
+      "comment": "Shown when the Delivery screen could not load.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load Delivery."
+          }
+        }
+      }
+    },
+    "delivery.event.line": {
+      "comment": "One thing that happened to a piece of work. The first %@ is the date such as '13 Dec', the second what happened.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ %@"
+          }
+        }
+      }
+    },
+    "delivery.fact.milestone": {
+      "comment": "Label of a line of detail: the roadmap milestone the work belongs to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Milestone"
+          }
+        }
+      }
+    },
+    "delivery.fact.owner": {
+      "comment": "Label of a line of detail: who is doing the work.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Owner"
+          }
+        }
+      }
+    },
+    "delivery.fact.points": {
+      "comment": "Label of a line of detail: the story points, the team's measure of effort.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Points"
+          }
+        }
+      }
+    },
+    "delivery.fact.status": {
+      "comment": "Label of a line of detail: where the work has got to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status"
+          }
+        }
+      }
+    },
+    "delivery.fact.waiting_on": {
+      "comment": "Label of a line of detail: the team the work is waiting for.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting on"
+          }
+        }
+      }
+    },
+    "delivery.loading.screen": {
+      "comment": "Shown with a spinner while the Delivery screen loads.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading delivery"
+          }
+        }
+      }
+    },
+    "delivery.meta.dependencies": {
+      "comment": "Beside a heading: the work spans several teams.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Across teams"
+          }
+        }
+      }
+    },
+    "delivery.meta.milestones": {
+      "comment": "Beside a heading: the milestones cover this quarter and the next.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This quarter and next"
+          }
+        }
+      }
+    },
+    "delivery.meta.oldest_first": {
+      "comment": "Beside a heading: the items waiting longest come first.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oldest first"
+          }
+        }
+      }
+    },
+    "delivery.meta.roadmap_range": {
+      "comment": "Beside the roadmap heading: the first and last month shown. The first %@ is the first month such as 'December', the second the last such as 'April'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ to %@"
+          }
+        }
+      }
+    },
+    "delivery.metric.blocked": {
+      "comment": "Name of a delivery figure: how many pieces of work cannot move. Shown above its number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blocked"
+          }
+        }
+      }
+    },
+    "delivery.metric.carried_over": {
+      "comment": "Name of a delivery figure: how many pieces of work were not finished last sprint and moved into this one. Shown above its number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carried over"
+          }
+        }
+      }
+    },
+    "delivery.metric.next_release": {
+      "comment": "Name of a delivery figure: the date of the next release. Shown above the date.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next release"
+          }
+        }
+      }
+    },
+    "delivery.metric.sprint_progress": {
+      "comment": "Name of a delivery figure: how much of the sprint's work is done. Shown above its number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprint progress"
+          }
+        }
+      }
+    },
+    "delivery.metric.unplanned_work": {
+      "comment": "Name of a delivery figure: the share of work that was not planned at the start of the sprint. Shown above its number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unplanned work"
+          }
+        }
+      }
+    },
+    "delivery.note.blocked_item": {
+      "comment": "Under the blocked figure: the first blocked item and how long it has been blocked. The first %@ is its key such as 'PAY-482', the second a duration such as '4 days'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@"
+          }
+        }
+      }
+    },
+    "delivery.note.down_from": {
+      "comment": "Under a figure that has gone down. %@ is the earlier value such as '15%'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Down from %@"
+          }
+        }
+      }
+    },
+    "delivery.note.from_sprint": {
+      "comment": "Under the carried over figure. %lld is the number of the earlier sprint.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From sprint %lld"
+          }
+        }
+      }
+    },
+    "delivery.note.nothing_blocked": {
+      "comment": "Under a figure of zero blocked items.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing blocked"
+          }
+        }
+      }
+    },
+    "delivery.note.points_done": {
+      "comment": "Under the sprint progress: story points finished out of all of them. The first %lld is points done, the second the total.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of %lld points done"
+          }
+        }
+      }
+    },
+    "delivery.note.release": {
+      "comment": "Under the next release date. The first %@ is the release name such as 'Checkout 4.2', the second how it is going such as 'on track'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@"
+          }
+        }
+      }
+    },
+    "delivery.note.up_from": {
+      "comment": "Under a figure that has gone up. %@ is the earlier value such as '15%'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up from %@"
+          }
+        }
+      }
+    },
+    "delivery.panel.blocked": {
+      "comment": "Small line at the top of a blocked item's panel. %@ is how long it has been blocked, such as '4 days'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blocked · %@"
+          }
+        }
+      }
+    },
+    "delivery.points.not_estimated": {
+      "comment": "Shown as the points of work the team has not estimated yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not estimated"
+          }
+        }
+      }
+    },
+    "delivery.release.at_risk": {
+      "comment": "How a release is going: it may be late. Follows the release name, lower case.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "at risk"
+          }
+        }
+      }
+    },
+    "delivery.release.on_track": {
+      "comment": "How a release is going: it will be ready on time. Follows the release name, lower case.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "on track"
+          }
+        }
+      }
+    },
+    "delivery.roadmap.late": {
+      "comment": "A roadmap item behind plan. The first %@ is its title, the second how late, such as '2 weeks'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@ late"
+          }
+        }
+      }
+    },
+    "delivery.roadmap.spoken": {
+      "comment": "A roadmap item read aloud. The first %@ is its title, the second its start date, the third its end date.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@ to %@"
+          }
+        }
+      }
+    },
+    "delivery.section.cross_team": {
+      "comment": "Heading of the table of work that one team is waiting on another to finish.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cross-team dependencies"
+          }
+        }
+      }
+    },
+    "delivery.section.dependencies": {
+      "comment": "Heading of the table of work waiting on other teams.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blockers and dependencies"
+          }
+        }
+      }
+    },
+    "delivery.section.milestones": {
+      "comment": "Heading of the table of roadmap milestones.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roadmap milestones"
+          }
+        }
+      }
+    },
+    "delivery.section.roadmap": {
+      "comment": "Heading of the roadmap of what each team is building.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roadmap"
+          }
+        }
+      }
+    },
+    "delivery.subtitle.loading": {
+      "comment": "Beside the Delivery title while the sprint is not known yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprint and roadmap"
+          }
+        }
+      }
+    },
+    "delivery.subtitle.rollup": {
+      "comment": "Short description beside the Delivery title for the Head of Engineering.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roadmap and cross-team dependencies"
+          }
+        }
+      }
+    },
+    "delivery.subtitle.sprint": {
+      "comment": "Beside the Delivery title: which sprint it is and how far through. The first %lld is the sprint number, the second the day, the third how many days the sprint has.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprint %lld, day %lld of %lld"
+          }
+        }
+      }
+    },
+    "delivery.title": {
+      "comment": "Title of the Delivery screen, at the top of the window.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delivery"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -1,0 +1,1122 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "service.action.try_again": {
+      "comment": "Button that tries loading again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        }
+      }
+    },
+    "service.activity.line": {
+      "comment": "One thing that happened on a ticket. The first %@ is the time such as '09:10', the second what happened.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ %@"
+          }
+        }
+      }
+    },
+    "service.column.action": {
+      "comment": "Column heading: a piece of follow-up work.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Action"
+          }
+        }
+      }
+    },
+    "service.column.actions_open": {
+      "comment": "Column heading: how many follow-up actions are still open.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actions open"
+          }
+        }
+      }
+    },
+    "service.column.due": {
+      "comment": "Column heading: when a piece of work is due.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Due"
+          }
+        }
+      }
+    },
+    "service.column.error_budget": {
+      "comment": "Column heading: how much of a team's error budget is left.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error budget left"
+          }
+        }
+      }
+    },
+    "service.column.incident": {
+      "comment": "Column heading: an incident.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incident"
+          }
+        }
+      }
+    },
+    "service.column.out_of_hours_pages": {
+      "comment": "Column heading: how many times a team was paged outside working hours.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Out-of-hours pages"
+          }
+        }
+      }
+    },
+    "service.column.owner": {
+      "comment": "Column heading: who has a ticket.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Owner"
+          }
+        }
+      }
+    },
+    "service.column.primary": {
+      "comment": "Column heading: the person who is called first.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primary"
+          }
+        }
+      }
+    },
+    "service.column.priority": {
+      "comment": "Column heading: how urgent a ticket is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priority"
+          }
+        }
+      }
+    },
+    "service.column.secondary": {
+      "comment": "Column heading: the person who is called if the first cannot answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Secondary"
+          }
+        }
+      }
+    },
+    "service.column.severity": {
+      "comment": "Column heading: how serious an incident was.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Severity"
+          }
+        }
+      }
+    },
+    "service.column.sla_left": {
+      "comment": "Column heading: time left before the ticket's deadline (its SLA) is missed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SLA left"
+          }
+        }
+      }
+    },
+    "service.column.team": {
+      "comment": "Column heading: a team.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Team"
+          }
+        }
+      }
+    },
+    "service.column.ticket": {
+      "comment": "Column heading: a support ticket.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ticket"
+          }
+        }
+      }
+    },
+    "service.column.time": {
+      "comment": "Column heading: when something happened.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time"
+          }
+        }
+      }
+    },
+    "service.column.uptime": {
+      "comment": "Column heading: how much of the time a team's services were up.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uptime"
+          }
+        }
+      }
+    },
+    "service.column.what_happened": {
+      "comment": "Column heading: a description of what happened.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What happened"
+          }
+        }
+      }
+    },
+    "service.column.when": {
+      "comment": "Column heading: the period someone is on call.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When"
+          }
+        }
+      }
+    },
+    "service.column.within_sla": {
+      "comment": "Column heading: the share of a team's tickets resolved within their SLA.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Within SLA"
+          }
+        }
+      }
+    },
+    "service.error.load_failed": {
+      "comment": "Shown when the Service screen could not load.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load Service."
+          }
+        }
+      }
+    },
+    "service.fact.owner": {
+      "comment": "Label of a line of detail: who has the ticket.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Owner"
+          }
+        }
+      }
+    },
+    "service.fact.raised": {
+      "comment": "Label of a line of detail: when the ticket was opened.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raised"
+          }
+        }
+      }
+    },
+    "service.fact.resolve_by": {
+      "comment": "Label of a line of detail: the deadline for solving the ticket.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resolve by"
+          }
+        }
+      }
+    },
+    "service.fact.service": {
+      "comment": "Label of a line of detail: which service the ticket is about.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Service"
+          }
+        }
+      }
+    },
+    "service.fact.ticket": {
+      "comment": "Label of a line of detail: the ticket's key.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ticket"
+          }
+        }
+      }
+    },
+    "service.incident.error_load_failed": {
+      "comment": "Shown when an incident could not load.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load this incident."
+          }
+        }
+      }
+    },
+    "service.incident.error_not_found": {
+      "comment": "Shown when the incident no longer exists.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This incident no longer exists."
+          }
+        }
+      }
+    },
+    "service.incident.follow_up_done": {
+      "comment": "Shown when a piece of follow-up work is finished.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "service.incident.line": {
+      "comment": "An incident in the table: its title, then its date. The first %@ is the title such as 'Payment timeouts', the second the date such as '3 Dec'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@"
+          }
+        }
+      }
+    },
+    "service.incident.loading": {
+      "comment": "Shown with a spinner while an incident loads.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading incident"
+          }
+        }
+      }
+    },
+    "service.incident.meta_from_review": {
+      "comment": "Beside the follow-up actions heading: the work came out of the incident review.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From the review"
+          }
+        }
+      }
+    },
+    "service.incident.note_ongoing": {
+      "comment": "Under the severity: the incident is still going on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ongoing"
+          }
+        }
+      }
+    },
+    "service.incident.note_past_due": {
+      "comment": "Under the actions open: how many are late. %lld is the number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld past due"
+          }
+        }
+      }
+    },
+    "service.incident.note_resolved": {
+      "comment": "Under the severity: the incident is over.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resolved"
+          }
+        }
+      }
+    },
+    "service.incident.note_share_of_period": {
+      "comment": "Under the payments affected: their share of all payments in the period. %@ is a percentage such as '3%'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ of the period"
+          }
+        }
+      }
+    },
+    "service.incident.note_time_range": {
+      "comment": "Under the duration: when it started and ended. The first %@ is the start time, the second the end time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ to %@"
+          }
+        }
+      }
+    },
+    "service.incident.section_follow_ups": {
+      "comment": "Heading of the list of work agreed after the incident.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Follow-up actions"
+          }
+        }
+      }
+    },
+    "service.incident.section_timeline": {
+      "comment": "Heading of the list of what happened during the incident.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timeline"
+          }
+        }
+      }
+    },
+    "service.incident.severity": {
+      "comment": "How serious an incident was. %lld is the level, 1 being worst.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sev %lld"
+          }
+        }
+      }
+    },
+    "service.loading.screen": {
+      "comment": "Shown with a spinner while the Service screen loads.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading service"
+          }
+        }
+      }
+    },
+    "service.meta.last_30_days": {
+      "comment": "Beside a heading: the list covers the last 30 days.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last 30 days"
+          }
+        }
+      }
+    },
+    "service.meta.severity_1_and_2": {
+      "comment": "Beside a heading: only the two most serious levels of incident are listed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Severity 1 and 2"
+          }
+        }
+      }
+    },
+    "service.meta.sorted_by_time_left": {
+      "comment": "Beside a heading: the tickets closest to breaching their deadline come first.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorted by time left"
+          }
+        }
+      }
+    },
+    "service.metric.api_response_p95": {
+      "comment": "Name of a service measure: 'API response, p95'. Shown above its figure.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API response, p95"
+          }
+        }
+      }
+    },
+    "service.metric.app_store_rating": {
+      "comment": "Name of a service measure: 'App store rating'. Shown above its figure.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App store rating"
+          }
+        }
+      }
+    },
+    "service.metric.crash_free_sessions": {
+      "comment": "Name of a service measure: 'Crash-free sessions'. Shown above its figure.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crash-free sessions"
+          }
+        }
+      }
+    },
+    "service.metric.error_budget_left": {
+      "comment": "Name of a service measure: 'Error budget left'. Shown above its figure.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error budget left"
+          }
+        }
+      }
+    },
+    "service.metric.major_incidents": {
+      "comment": "Name of a service figure: how many severity 1 and 2 incidents there were. Shown above its number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Major incidents"
+          }
+        }
+      }
+    },
+    "service.metric.tickets_within_sla": {
+      "comment": "Name of a service measure: 'Tickets within SLA'. Shown above its figure.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tickets within SLA"
+          }
+        }
+      }
+    },
+    "service.metric.web_uptime": {
+      "comment": "Name of a service measure: 'Web uptime'. Shown above its figure.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Web uptime"
+          }
+        }
+      }
+    },
+    "service.note.down_from_count": {
+      "comment": "Under a figure that has fallen from an earlier number. %lld is that number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Down from %lld"
+          }
+        }
+      }
+    },
+    "service.note.lowered_from": {
+      "comment": "Under a figure that has gone down. %@ is the earlier value such as '290 ms'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Down from %@"
+          }
+        }
+      }
+    },
+    "service.note.mobile_level": {
+      "comment": "Under the crash-free figure: it is for mobile and has not changed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mobile, level"
+          }
+        }
+      }
+    },
+    "service.note.new_reviews": {
+      "comment": "Under the app store rating. %lld is how many reviews are new.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld new review"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld new reviews"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "service.note.on_target": {
+      "comment": "Under a figure that meets its target.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On target"
+          }
+        }
+      }
+    },
+    "service.note.target": {
+      "comment": "Under a figure that has a target. %@ is the target such as '95%'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Target %@"
+          }
+        }
+      }
+    },
+    "service.on_call.from": {
+      "comment": "The next on call period starts on a date. %@ is the date such as '21 December'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From %@"
+          }
+        }
+      }
+    },
+    "service.on_call.pages_out_of_hours": {
+      "comment": "Beside the on call heading: how many alerts woke someone outside working hours this week. %lld is the number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld page out of hours this week"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld pages out of hours this week"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "service.on_call.this_week": {
+      "comment": "The current on call period.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This week"
+          }
+        }
+      }
+    },
+    "service.panel.ticket_eyebrow": {
+      "comment": "Small line at the top of the ticket panel. The first %@ is the priority such as 'P2', the second the time left such as '3 hours'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ticket · SLA in %@"
+          }
+        }
+      }
+    },
+    "service.review.eyebrow": {
+      "comment": "Small line at the top of the review panel.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review"
+          }
+        }
+      }
+    },
+    "service.review.fact_error_budget_used": {
+      "comment": "Label of a line of detail: how much of the service's error budget the incident used.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error budget used"
+          }
+        }
+      }
+    },
+    "service.review.fact_led_by": {
+      "comment": "Label of a line of detail: who led the incident response.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Led by"
+          }
+        }
+      }
+    },
+    "service.review.fact_support_tickets": {
+      "comment": "Label of a line of detail: how many support tickets the incident caused.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support tickets"
+          }
+        }
+      }
+    },
+    "service.review.linked_risk": {
+      "comment": "A risk linked to the incident. %@ describes the risk.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Risk: %@"
+          }
+        }
+      }
+    },
+    "service.review.linked_work": {
+      "comment": "Work linked to the incident. The first %@ is its key such as 'PAY-468', the second its title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ %@"
+          }
+        }
+      }
+    },
+    "service.review.linked_work_done": {
+      "comment": "Work linked to the incident that is finished. The first %@ is its key, the second its title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ %@, done"
+          }
+        }
+      }
+    },
+    "service.review.section_linked": {
+      "comment": "Heading of the list of risks and work linked to the incident.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Linked"
+          }
+        }
+      }
+    },
+    "service.review.title": {
+      "comment": "Title of the review panel: what the team learned from the incident.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What we learned"
+          }
+        }
+      }
+    },
+    "service.section.activity": {
+      "comment": "Heading of a ticket's list of things that happened.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activity"
+          }
+        }
+      }
+    },
+    "service.section.health_by_team": {
+      "comment": "Heading of the table of service health for each team.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Service health by team"
+          }
+        }
+      }
+    },
+    "service.section.incidents": {
+      "comment": "Heading of the table of incidents and their follow-up work.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incidents and follow-ups"
+          }
+        }
+      }
+    },
+    "service.section.major_incidents": {
+      "comment": "Heading of the table of major incidents across teams.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Major incidents"
+          }
+        }
+      }
+    },
+    "service.section.on_call": {
+      "comment": "Heading of the table of who is on call.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On call"
+          }
+        }
+      }
+    },
+    "service.section.tickets": {
+      "comment": "Heading of the table of support tickets.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support tickets"
+          }
+        }
+      }
+    },
+    "service.stat.actions_open": {
+      "comment": "Name of the figure showing how many follow-up actions are open.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actions open"
+          }
+        }
+      }
+    },
+    "service.stat.duration": {
+      "comment": "Name of the figure showing how long the incident lasted.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duration"
+          }
+        }
+      }
+    },
+    "service.stat.payments_affected": {
+      "comment": "Name of the figure showing how many payments were affected.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payments affected"
+          }
+        }
+      }
+    },
+    "service.stat.severity": {
+      "comment": "Name of the figure showing how serious the incident was.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Severity"
+          }
+        }
+      }
+    },
+    "service.subtitle": {
+      "comment": "Short description beside the Service title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support, operations and reliability"
+          }
+        }
+      }
+    },
+    "service.subtitle.rollup": {
+      "comment": "Short description beside the Service title for the Head of Engineering.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SLA health and major incidents"
+          }
+        }
+      }
+    },
+    "service.ticket.line": {
+      "comment": "A ticket in the table: its key, then its title. The first %@ is the key such as 'SUP-2291', the second the title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ %@"
+          }
+        }
+      }
+    },
+    "service.ticket.owner_unassigned": {
+      "comment": "Shown as the owner of a ticket nobody has yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unassigned"
+          }
+        }
+      }
+    },
+    "service.ticket.priority": {
+      "comment": "A ticket's priority. %lld is the level, 1 being most urgent. Keep it short.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P%lld"
+          }
+        }
+      }
+    },
+    "service.time.on_day": {
+      "comment": "A time on an earlier day. The first %@ is the date such as '3 Dec', the second the time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@"
+          }
+        }
+      }
+    },
+    "service.time.today": {
+      "comment": "A time today. %@ is the time such as '09:10'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today, %@"
+          }
+        }
+      }
+    },
+    "service.title": {
+      "comment": "Title of the Service screen, at the top of the window.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Service"
+          }
+        }
+      }
+    },
+    "service.unit.milliseconds": {
+      "comment": "A length of time in milliseconds. %@ is the number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ms"
+          }
+        }
+      }
+    },
+    "service.unit.minutes": {
+      "comment": "A length of time in minutes. %@ is the number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ min"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

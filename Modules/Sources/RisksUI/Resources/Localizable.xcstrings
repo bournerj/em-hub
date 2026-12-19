@@ -1,0 +1,462 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "risks.action.try_again": {
+      "comment": "Button that tries loading again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        }
+      }
+    },
+    "risks.column.date": {
+      "comment": "Column heading: the date a decision was made.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date"
+          }
+        }
+      }
+    },
+    "risks.column.decision": {
+      "comment": "Column heading: a decision.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Decision"
+          }
+        }
+      }
+    },
+    "risks.column.level": {
+      "comment": "Column heading: how serious a risk is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level"
+          }
+        }
+      }
+    },
+    "risks.column.owner": {
+      "comment": "Column heading: who is responsible for a risk.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Owner"
+          }
+        }
+      }
+    },
+    "risks.column.review": {
+      "comment": "Column heading: the date a risk will next be reviewed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review"
+          }
+        }
+      }
+    },
+    "risks.column.risk": {
+      "comment": "Column heading: a risk.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Risk"
+          }
+        }
+      }
+    },
+    "risks.column.shared_with_hoe": {
+      "comment": "Column heading: whether the Head of Engineering can see a risk.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared with Head of Engineering"
+          }
+        }
+      }
+    },
+    "risks.column.team": {
+      "comment": "Column heading: the team or teams something belongs to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Team"
+          }
+        }
+      }
+    },
+    "risks.column.why": {
+      "comment": "Column heading: the reason for a decision.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Why"
+          }
+        }
+      }
+    },
+    "risks.empty.decisions": {
+      "comment": "Shown when no decisions have been logged.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No decisions logged."
+          }
+        }
+      }
+    },
+    "risks.empty.risks": {
+      "comment": "Shown when there are no open risks.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No open risks."
+          }
+        }
+      }
+    },
+    "risks.error.load_failed": {
+      "comment": "Shown when the Risks and decisions screen could not load.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load risks and decisions."
+          }
+        }
+      }
+    },
+    "risks.fact.owner": {
+      "comment": "Label of a line of detail: who is responsible for the risk.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Owner"
+          }
+        }
+      }
+    },
+    "risks.fact.raised": {
+      "comment": "Label of a line of detail: the day the risk was raised.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raised"
+          }
+        }
+      }
+    },
+    "risks.fact.review": {
+      "comment": "Label of a line of detail: the day the risk will next be reviewed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review"
+          }
+        }
+      }
+    },
+    "risks.fact.service": {
+      "comment": "Label of a line of detail: the service the risk is about.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Service"
+          }
+        }
+      }
+    },
+    "risks.level.high": {
+      "comment": "How serious a risk is: the worst level.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "High"
+          }
+        }
+      }
+    },
+    "risks.level.low": {
+      "comment": "How serious a risk is: the mildest level.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low"
+          }
+        }
+      }
+    },
+    "risks.level.medium": {
+      "comment": "How serious a risk is: the middle level.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medium"
+          }
+        }
+      }
+    },
+    "risks.loading.screen": {
+      "comment": "Shown with a spinner while the Risks and decisions screen loads.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading risks and decisions"
+          }
+        }
+      }
+    },
+    "risks.meta.across_teams": {
+      "comment": "Beside a heading: decisions from every team are listed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Across teams"
+          }
+        }
+      }
+    },
+    "risks.meta.highest_first": {
+      "comment": "Beside a heading: the most serious risks come first.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Highest first"
+          }
+        }
+      }
+    },
+    "risks.meta.newest_first": {
+      "comment": "Beside a heading: the most recent decisions come first.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Newest first"
+          }
+        }
+      }
+    },
+    "risks.mitigation.acknowledged": {
+      "comment": "A line in the mitigation list: the Head of Engineering has seen the risk. %@ is the date such as '16 December'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Head of Engineering acknowledged %@"
+          }
+        }
+      }
+    },
+    "risks.panel.eyebrow": {
+      "comment": "Small line at the top of the risk panel for a risk that is not shared. %@ is the level such as 'High'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ risk"
+          }
+        }
+      }
+    },
+    "risks.panel.eyebrow_shared": {
+      "comment": "Small line at the top of the risk panel for a shared risk. The first %@ is the level such as 'High', the second how it is shared, such as 'Escalated'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ risk · %@"
+          }
+        }
+      }
+    },
+    "risks.section.decisions": {
+      "comment": "Heading of the table of decisions the team has made.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Decisions"
+          }
+        }
+      }
+    },
+    "risks.section.mitigation": {
+      "comment": "Heading of the list of what is being done about a risk.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitigation"
+          }
+        }
+      }
+    },
+    "risks.section.open_risks": {
+      "comment": "Heading of the table of risks the team has open.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open risks"
+          }
+        }
+      }
+    },
+    "risks.section.shared_risks": {
+      "comment": "Heading of the table of risks that were escalated or shared with the Head of Engineering.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escalated and shared risks"
+          }
+        }
+      }
+    },
+    "risks.sharing.escalated": {
+      "comment": "The risk has been handed to the Head of Engineering to act on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escalated"
+          }
+        }
+      }
+    },
+    "risks.sharing.no": {
+      "comment": "The risk is not shared with the Head of Engineering.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No"
+          }
+        }
+      }
+    },
+    "risks.sharing.shared": {
+      "comment": "The risk is visible to the Head of Engineering, who is not asked to act.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared"
+          }
+        }
+      }
+    },
+    "risks.subtitle.shared": {
+      "comment": "Short description beside the title for the Head of Engineering: only shared items appear.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escalated and shared"
+          }
+        }
+      }
+    },
+    "risks.subtitle.team": {
+      "comment": "Short description beside the title for an engineering manager: the screen is their team's log.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Team log"
+          }
+        }
+      }
+    },
+    "risks.teams.all": {
+      "comment": "A decision applies to every team.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All"
+          }
+        }
+      }
+    },
+    "risks.title": {
+      "comment": "Title of the Risks and decisions screen, at the top of the window.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Risks and decisions"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
