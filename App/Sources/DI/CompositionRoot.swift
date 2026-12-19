@@ -86,7 +86,7 @@ final class CompositionRoot {
     /// The engineering manager sees their own team's log; the Head of
     /// Engineering sees only what was shared or escalated.
     private lazy var risksComponentAssembler = RisksComponentAssembler(
-        source: .sample(delay: .seconds(1)),
+        source: .local(database, delay: .milliseconds(600)),
         audience: {
             switch viewer.role {
             case .engineeringManager(let team): .engineeringManager(team: team)
@@ -98,7 +98,7 @@ final class CompositionRoot {
     /// The engineering manager sees their own team's objectives; the Head of
     /// Engineering sees every team's.
     private lazy var goalsComponentAssembler = GoalsComponentAssembler(
-        source: .sample(delay: .seconds(1)),
+        source: .local(database, delay: .milliseconds(600)),
         audience: {
             switch viewer.role {
             case .engineeringManager(let team): .engineeringManager(team: team)

@@ -125,12 +125,12 @@ let package = Package(
         .testTarget(name: "ActionsComponentTests", dependencies: ["ActionsComponent", "EMCore", "LocalStore"]),
 
         // Quarterly objectives and key results, and how team objectives feed company ones.
-        .target(name: "GoalsComponent", dependencies: ["EMCore"]),
-        .testTarget(name: "GoalsComponentTests", dependencies: ["GoalsComponent", "EMCore"]),
+        .target(name: "GoalsComponent", dependencies: ["EMCore", "LocalStore"]),
+        .testTarget(name: "GoalsComponentTests", dependencies: ["GoalsComponent", "EMCore", "LocalStore"]),
 
         // The team's risk and decision log, and what the Head of Engineering may see of it.
-        .target(name: "RisksComponent", dependencies: ["EMCore"]),
-        .testTarget(name: "RisksComponentTests", dependencies: ["RisksComponent", "EMCore"]),
+        .target(name: "RisksComponent", dependencies: ["EMCore", "LocalStore"]),
+        .testTarget(name: "RisksComponentTests", dependencies: ["RisksComponent", "EMCore", "LocalStore"]),
 
         // MARK: UI modules
 
