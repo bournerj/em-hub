@@ -27,6 +27,13 @@ struct ActionsStringsTests {
         #expect(action(dueIn: 0).completeLabel == "Mark done: Write the review")
     }
 
+    @Test func doneActionsShowTheDayTheyWereFinished() {
+        let done = DoneAction(
+            id: "a", title: "t", source: .escalation, completed: Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 21))!
+        )
+        #expect(done.completedText.contains("21"))
+    }
+
     @Test func everyGroupHasATitle() {
         for group in ActionGroup.allCases {
             #expect(!String(localized: group.title).contains("group."))

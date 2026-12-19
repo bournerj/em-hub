@@ -20,6 +20,27 @@ enum ActionsStrings {
         comment: "Title of the My actions screen, at the top of the window."
     )
 
+    /// Heading of the table of actions already marked done.
+    static let sectionDone = LocalizedStringResource(
+        "actions.section.done",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Heading of the table of actions already marked done."
+    )
+
+    /// Beside a heading: the actions finished most recently come first.
+    static let metaMostRecentFirst = LocalizedStringResource(
+        "actions.meta.most_recent_first",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Beside a heading: the actions finished most recently come first."
+    )
+
+    /// Column heading: when an action was marked done.
+    static let columnDone = LocalizedStringResource(
+        "actions.column.done",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Column heading: when an action was marked done."
+    )
+
     /// Short description beside the title for an engineering manager: things they have promised to do.
     static let subtitleManager = LocalizedStringResource(
         "actions.subtitle.manager",

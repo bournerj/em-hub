@@ -54,6 +54,25 @@ struct ActionsScreen<ViewModel: ActionsViewModel>: View {
                     }
                 }
             }
+            if !overview.done.isEmpty {
+                doneActions(overview.done)
+            }
+        }
+    }
+
+    private func doneActions(_ done: [DoneAction]) -> some View {
+        DSTable(
+            ActionsStrings.sectionDone,
+            meta: String(localized: ActionsStrings.metaMostRecentFirst),
+            columns: [ActionsStrings.columnAction, ActionsStrings.columnFrom, ActionsStrings.columnDone]
+        ) {
+            ForEach(done) { action in
+                DSTableRow {
+                    DSTableText(action.title, isFirstColumn: true)
+                    DSTableText(action.source.text, secondary: true)
+                    DSTableText(action.completedText, secondary: true)
+                }
+            }
         }
     }
 

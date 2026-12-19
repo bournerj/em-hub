@@ -63,6 +63,23 @@ struct LocalActionsRepository: ActionsRepository {
         }
     }
 
+    func doneActions(limit: Int) async throws(ActionsRepositoryError) -> [DoneAction] {
+        do {
+            try await setup.run()
+            let rows = try await database.query(
+                "SELECT * FROM actions WHERE owner_id = ? AND completed_at IS NOT NULL ORDER BY completed_at DESC LIMIT ?",
+                [.text(ownerID), .integer(Int64(limit))]
+            )
+            return rows.compactMap { row in
+                guard let id = row.text("action_id"), let title = row.text("title"), let completed = row.date("completed_at"),
+                      let source = ActionSource(stored: row.text("source") ?? "") else { return nil }
+                return DoneAction(id: id, title: title, source: source, completed: completed)
+            }
+        } catch {
+            throw .unavailable
+        }
+    }
+
     func complete(id: String) async throws(ActionsRepositoryError) {
         try? await Task.sleep(for: delay / 2)
         do {

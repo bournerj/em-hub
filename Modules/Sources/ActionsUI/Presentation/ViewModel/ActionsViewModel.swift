@@ -1,5 +1,6 @@
 import ActionsComponent
 import DesignSystem
+import Foundation
 import Observation
 
 /// Where a screen's data has got to.
@@ -31,7 +32,7 @@ public protocol ActionsViewModel: AnyObject, Observable {
     func load() async
     /// Loads again, after a failure.
     func reload() async
-    /// Marks an action done and takes it off the list once that is saved.
+    /// Marks an action done, takes it off the list and puts it at the top of the done list once that is saved.
     func complete(actionID: String) async
 }
 
@@ -44,10 +45,12 @@ final class RealActionsViewModel: ActionsViewModel {
     @ObservationIgnored private var announcementCount = 0
     @ObservationIgnored private let loadActions: any LoadActions
     @ObservationIgnored private let completeAction: any CompleteAction
+    @ObservationIgnored private let now: @Sendable () -> Date
 
-    init(loadActions: any LoadActions, completeAction: any CompleteAction) {
+    init(loadActions: any LoadActions, completeAction: any CompleteAction, now: @escaping @Sendable () -> Date = { .now }) {
         self.loadActions = loadActions
         self.completeAction = completeAction
+        self.now = now
     }
 
     func load() async {
@@ -74,7 +77,11 @@ final class RealActionsViewModel: ActionsViewModel {
         defer { completingIDs.remove(actionID) }
         do {
             try await completeAction(id: actionID)
-            state = .loaded(ActionsOverview(audience: overview.audience, actions: overview.actions.filter { $0.id != actionID }))
+            let finished = DoneAction(id: action.id, title: action.title, source: action.source, completed: now())
+            state = .loaded(ActionsOverview(
+                audience: overview.audience, actions: overview.actions.filter { $0.id != actionID },
+                done: [finished] + overview.done
+            ))
             announce(.completed(action.title))
         } catch {
             failedCompletionTitle = action.title

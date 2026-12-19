@@ -49,6 +49,18 @@
         }
       }
     },
+    "actions.column.done": {
+      "comment": "Column heading: when an action was marked done.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
     "actions.column.due": {
       "comment": "Column heading: when an action is due.",
       "extractionState": "manual",
@@ -181,6 +193,18 @@
         }
       }
     },
+    "actions.meta.most_recent_first": {
+      "comment": "Beside a heading: the actions finished most recently come first.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Most recent first"
+          }
+        }
+      }
+    },
     "actions.meta.soonest_first": {
       "comment": "Beside a heading: the actions due soonest come first.",
       "extractionState": "manual",
@@ -189,6 +213,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Soonest first"
+          }
+        }
+      }
+    },
+    "actions.section.done": {
+      "comment": "Heading of the table of actions already marked done.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
           }
         }
       }

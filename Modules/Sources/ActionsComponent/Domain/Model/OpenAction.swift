@@ -49,6 +49,23 @@ public struct OpenAction: Identifiable, Hashable, Sendable {
     }
 }
 
+/// An action that has been marked done, kept so it can be looked back on for
+/// 1:1 prep and reviews.
+public struct DoneAction: Identifiable, Hashable, Sendable {
+    public let id: String
+    public let title: String
+    public let source: ActionSource
+    /// When it was marked done.
+    public let completed: Date
+
+    public init(id: String, title: String, source: ActionSource, completed: Date) {
+        self.id = id
+        self.title = title
+        self.source = source
+        self.completed = completed
+    }
+}
+
 public struct ActionSection: Identifiable, Hashable, Sendable {
     public let group: ActionGroup
     public let actions: [OpenAction]
@@ -71,10 +88,13 @@ public struct ActionsOverview: Hashable, Sendable {
     public let audience: ActionsAudience
     /// Soonest first.
     public let actions: [OpenAction]
+    /// The most recently completed actions, newest first.
+    public let done: [DoneAction]
 
-    public init(audience: ActionsAudience, actions: [OpenAction]) {
+    public init(audience: ActionsAudience, actions: [OpenAction], done: [DoneAction] = []) {
         self.audience = audience
         self.actions = actions
+        self.done = done
     }
 
     /// The actions grouped by when they are due, leaving out empty groups.

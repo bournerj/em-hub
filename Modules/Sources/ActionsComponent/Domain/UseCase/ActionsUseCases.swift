@@ -1,6 +1,6 @@
 import Foundation
 
-/// Loads the viewer's open actions, soonest first.
+/// Loads the viewer's open actions, soonest first, and their recently completed ones, newest first.
 public protocol LoadActions: Sendable {
     func callAsFunction() async throws(ActionsError) -> ActionsOverview
 }
@@ -20,11 +20,17 @@ private func mapped(_ error: ActionsRepositoryError) -> ActionsError {
 struct LoadActionsUseCase: LoadActions {
     let repository: any ActionsRepository
     let audience: ActionsAudience
+    /// How many completed actions to show; the rest stay in the database.
+    static let doneLimit = 20
 
     func callAsFunction() async throws(ActionsError) -> ActionsOverview {
         do {
             let actions = try await repository.openActions()
-            return ActionsOverview(audience: audience, actions: actions.sorted { $0.due < $1.due })
+            let done = try await repository.doneActions(limit: Self.doneLimit)
+            return ActionsOverview(
+                audience: audience, actions: actions.sorted { $0.due < $1.due },
+                done: done.sorted { $0.completed > $1.completed }
+            )
         } catch {
             throw mapped(error)
         }

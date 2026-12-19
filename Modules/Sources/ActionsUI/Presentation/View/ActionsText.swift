@@ -59,3 +59,8 @@ extension OpenAction {
 
     var completeLabel: String { String(localized: ActionsStrings.completeLabel(title)) }
 }
+
+extension DoneAction {
+    /// "21 Dec".
+    var completedText: String { completed.formatted(.dateTime.day().month(.abbreviated)) }
+}

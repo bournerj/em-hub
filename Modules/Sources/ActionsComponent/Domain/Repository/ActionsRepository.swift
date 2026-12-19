@@ -8,5 +8,7 @@ enum ActionsRepositoryError: Error, Sendable {
 /// Where the viewer's own actions come from and where completing one is saved.
 protocol ActionsRepository: Sendable {
     func openActions() async throws(ActionsRepositoryError) -> [OpenAction]
+    /// The most recently completed actions, newest first, at most `limit`.
+    func doneActions(limit: Int) async throws(ActionsRepositoryError) -> [DoneAction]
     func complete(id: String) async throws(ActionsRepositoryError)
 }

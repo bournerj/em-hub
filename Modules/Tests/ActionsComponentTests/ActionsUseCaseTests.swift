@@ -8,15 +8,17 @@ import Testing
 private let december17 = Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 17, hour: 12))!
 
 private func repository(
-    _ audience: ActionsAudience = .engineeringManager, owner: String = "sam", database: LocalDatabase? = nil
+    _ audience: ActionsAudience = .engineeringManager, owner: String = "sam", database: LocalDatabase? = nil,
+    now: Date = december17
 ) -> LocalActionsRepository {
     LocalActionsRepository(
-        database: database ?? (try! LocalDatabase()), ownerID: owner, audience: audience, delay: .zero, now: { december17 }
+        database: database ?? (try! LocalDatabase()), ownerID: owner, audience: audience, delay: .zero, now: { now }
     )
 }
 
 private struct FailingRepository: ActionsRepository {
     func openActions() async throws(ActionsRepositoryError) -> [OpenAction] { throw .unavailable }
+    func doneActions(limit: Int) async throws(ActionsRepositoryError) -> [DoneAction] { throw .unavailable }
     func complete(id: String) async throws(ActionsRepositoryError) { throw .unavailable }
 }
 
@@ -133,5 +135,61 @@ struct LocalActionsTests {
         let actions = try await repository().openActions()
         #expect(actions.first { $0.id == "ledger-owner" }?.dueIn == .zero)
         #expect(actions.first { $0.id == "leo-review" }?.dueIn == .seconds(4 * 86400))
+    }
+}
+
+struct DoneActionsTests {
+    private let hour: TimeInterval = 3600
+
+    @Test func startsEmpty() async throws {
+        let overview = try await LoadActionsUseCase(repository: repository(), audience: .engineeringManager)()
+        #expect(overview.done.isEmpty)
+    }
+
+    @Test func completedActionsAppearNewestFirstWithWhenTheyWereDone() async throws {
+        let database = try LocalDatabase()
+        try await repository(database: database, now: december17).complete(id: "pay-482")
+        try await repository(database: database, now: december17 + hour).complete(id: "ledger-owner")
+        let overview = try await LoadActionsUseCase(repository: repository(database: database), audience: .engineeringManager)()
+        #expect(overview.done.map(\.id) == ["ledger-owner", "pay-482"])
+        #expect(overview.done.map(\.completed) == [december17 + hour, december17])
+    }
+
+    @Test func aDoneActionKeepsWhereItCameFrom() async throws {
+        let repository = repository()
+        let before = try await repository.openActions().first { $0.id == "pay-482" }
+        try await repository.complete(id: "pay-482")
+        let done = try await repository.doneActions(limit: 10).first
+        #expect(done?.source == before?.source)
+        #expect(done?.title == before?.title)
+    }
+
+    @Test func openActionsDoNotAppearInTheDoneList() async throws {
+        let repository = repository()
+        try await repository.complete(id: "pay-482")
+        #expect(try await repository.doneActions(limit: 10).count == 1)
+        #expect(try await repository.openActions().count == 4)
+    }
+
+    @Test func theListIsLimitedToTheMostRecent() async throws {
+        let database = try LocalDatabase()
+        let ids = ["pay-482", "ledger-owner", "leo-review"]
+        for (index, id) in ids.enumerated() {
+            try await repository(database: database, now: december17 + hour * Double(index)).complete(id: id)
+        }
+        let latest = try await repository(database: database).doneActions(limit: 2)
+        #expect(latest.map(\.id) == ["leo-review", "ledger-owner"])
+    }
+
+    @Test func eachAccountSeesOnlyItsOwnDoneActions() async throws {
+        let database = try LocalDatabase()
+        try await repository(owner: "sam", database: database).complete(id: "pay-482")
+        #expect(try await repository(.headOfEngineering, owner: "morgan", database: database).doneActions(limit: 10).isEmpty)
+    }
+
+    @Test func mapsRepositoryErrors() async {
+        await #expect(throws: ActionsError.unavailable) {
+            try await LoadActionsUseCase(repository: FailingRepository(), audience: .engineeringManager)()
+        }
     }
 }
