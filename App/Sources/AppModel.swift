@@ -16,23 +16,49 @@ final class AppModel {
     }
 
     private(set) var state: State = .starting
+    /// The sign-in screen is showing straight after a reset.
+    private(set) var didReset = false
 
     let navigationUIAssembler = NavigationUIAssembler()
-    let sessionComponentAssembler: SessionComponentAssembler
-    private let database: LocalDatabase
+    private(set) var sessionComponentAssembler: SessionComponentAssembler
+    private var database: LocalDatabase
 
     init() {
-        // If the file can't be opened the app still runs, on a database that is
-        // forgotten at quit, so a problem with the disk doesn't stop it starting.
-        #if DEBUG
-        // UI tests ask for a database that is forgotten at quit, so they start
-        // from the same seed every time and never touch real test data.
-        let inMemory = ProcessInfo.processInfo.environment["EMHUB_DATABASE"] == "memory"
-        #else
-        let inMemory = false
-        #endif
-        database = (inMemory ? nil : LocalDatabase.defaultURL.flatMap { try? LocalDatabase(url: $0) }) ?? (try! LocalDatabase())
+        let database = Self.openDatabase()
+        self.database = database
         sessionComponentAssembler = SessionComponentAssembler(source: .local(database))
+    }
+
+    /// UI tests ask for a database that is forgotten at quit, so they start from
+    /// the same seed every time and never touch real test data.
+    private static var usesFile: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.environment["EMHUB_DATABASE"] != "memory"
+        #else
+        true
+        #endif
+    }
+
+    /// If the file can't be opened the app still runs, on a database that is
+    /// forgotten at quit, so a problem with the disk doesn't stop it starting.
+    private static func openDatabase() -> LocalDatabase {
+        (usesFile ? LocalDatabase.defaultURL.flatMap { try? LocalDatabase(url: $0) } : nil) ?? (try! LocalDatabase())
+    }
+
+    /// Throws away every test account's data and starts again from the seed.
+    /// The app goes back to the sign-in screen, built from scratch so nothing
+    /// from the old database is left in any view.
+    func resetTestData() async {
+        state = .starting
+        didReset = true
+        // Let go of the old database, which closes it, before its file is deleted.
+        let placeholder = try! LocalDatabase()
+        database = placeholder
+        sessionComponentAssembler = SessionComponentAssembler(source: .local(placeholder))
+        if Self.usesFile, let url = LocalDatabase.defaultURL { try? LocalDatabase.deleteFiles(at: url) }
+        database = Self.openDatabase()
+        sessionComponentAssembler = SessionComponentAssembler(source: .local(database))
+        state = .signedOut
     }
 
     /// Goes straight in as the account that was signed in last time, if any.

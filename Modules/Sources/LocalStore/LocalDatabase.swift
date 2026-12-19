@@ -89,6 +89,18 @@ public actor LocalDatabase {
             .appending(path: "emhub.sqlite", directoryHint: .notDirectory)
     }
 
+    /// Deletes a database file and the files SQLite keeps beside it. Nothing
+    /// happens for a file that is not there. Close the database first, by
+    /// letting go of every reference to it.
+    public static func deleteFiles(at url: URL) throws {
+        for suffix in ["", "-wal", "-shm", "-journal"] {
+            let file = URL(fileURLWithPath: url.path + suffix)
+            if FileManager.default.fileExists(atPath: file.path) {
+                try FileManager.default.removeItem(at: file)
+            }
+        }
+    }
+
     // MARK: Migrations
 
     /// Brings a component's tables up to date. `steps` is that component's whole

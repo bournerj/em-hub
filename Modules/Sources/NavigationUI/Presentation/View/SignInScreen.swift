@@ -7,13 +7,22 @@ import SwiftUI
 /// in for signing in through the company's identity provider.
 struct SignInScreen<ViewModel: SignInViewModel>: View {
     let viewModel: ViewModel
+    @State private var isConfirmingReset = false
 
     var body: some View {
         DSScreen { content }
             .navigationTitle(Text(NavigationStrings.signInTitle))
             .dsAnnouncing(viewModel.state.announcement.map {
-                DSAnnouncement(id: $0.id, text: String(localized: NavigationStrings.signInAnnouncement($0.name)))
+                DSAnnouncement(id: $0.id, text: $0.name.map { String(localized: NavigationStrings.signInAnnouncement($0)) }
+                    ?? String(localized: NavigationStrings.resetDone))
             })
+            .confirmationDialog(Text(NavigationStrings.resetTitle), isPresented: $isConfirmingReset, titleVisibility: .visible) {
+                Button(role: .destructive) { Task { await viewModel.resetTestData() } } label: {
+                    Text(NavigationStrings.resetConfirm)
+                }
+            } message: {
+                Text(NavigationStrings.resetMessage)
+            }
             .task { await viewModel.load() }
     }
 
@@ -33,6 +42,9 @@ struct SignInScreen<ViewModel: SignInViewModel>: View {
             if viewModel.state.signInFailed {
                 DSStatusText(String(localized: NavigationStrings.signInError), tone: .bad)
             }
+        }
+        DSButton(NavigationStrings.resetButton, kind: .secondary, isLoading: viewModel.state.isResetting) {
+            isConfirmingReset = true
         }
     }
 

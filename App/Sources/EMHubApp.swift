@@ -16,7 +16,9 @@ struct EMHubApp: App {
                         model.navigationUIAssembler.makeSignInScreen(
                             listAccounts: model.sessionComponentAssembler.listAccounts,
                             signIn: model.sessionComponentAssembler.signIn,
-                            onSignedIn: { viewer in Task { await model.signedIn(viewer) } }
+                            didReset: model.didReset,
+                            onSignedIn: { viewer in Task { await model.signedIn(viewer) } },
+                            onResetTestData: { await model.resetTestData() }
                         )
                     }
                 case .signedIn(let compositionRoot):

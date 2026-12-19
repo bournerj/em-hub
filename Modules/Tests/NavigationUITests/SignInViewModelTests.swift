@@ -75,3 +75,30 @@ struct SignInViewModelTests {
         #expect(viewModel.state.announcement?.id != first)
     }
 }
+
+@MainActor
+struct ResetTestDataTests {
+    @Test func resettingTellsTheAppAndStopsShowingProgress() async {
+        var resets = 0
+        let viewModel = RealSignInViewModel(
+            listAccounts: StubListAccounts(result: .success([sam])), signIn: StubSignIn(), onSignedIn: { _ in },
+            onResetTestData: { resets += 1 }
+        )
+        await viewModel.resetTestData()
+        #expect(resets == 1 && !viewModel.state.isResetting)
+    }
+
+    @Test func aScreenShownAfterAResetAnnouncesIt() {
+        let viewModel = RealSignInViewModel(
+            listAccounts: StubListAccounts(result: .success([])), signIn: StubSignIn(), didReset: true, onSignedIn: { _ in }
+        )
+        #expect(viewModel.state.announcement != nil && viewModel.state.announcement?.name == nil)
+    }
+
+    @Test func anOrdinaryScreenAnnouncesNothing() {
+        let viewModel = RealSignInViewModel(
+            listAccounts: StubListAccounts(result: .success([])), signIn: StubSignIn(), onSignedIn: { _ in }
+        )
+        #expect(viewModel.state.announcement == nil)
+    }
+}

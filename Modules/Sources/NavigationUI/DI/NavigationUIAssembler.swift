@@ -18,13 +18,21 @@ public struct NavigationUIAssembler {
     }
 
     /// The screen that asks who is using the app.
-    /// - Parameter onSignedIn: Called with the account once it has signed in.
+    /// - Parameters:
+    ///   - didReset: The screen is shown straight after the test data was reset.
+    ///   - onSignedIn: Called with the account once it has signed in.
+    ///   - onResetTestData: Called when the user confirms erasing the test data.
     public func makeSignInScreen(
         listAccounts: any ListAccounts,
         signIn: any SignIn,
-        onSignedIn: @escaping @MainActor (Viewer) -> Void
+        didReset: Bool,
+        onSignedIn: @escaping @MainActor (Viewer) -> Void,
+        onResetTestData: @escaping @MainActor () async -> Void
     ) -> some View {
-        SignInRoot(listAccounts: listAccounts, signIn: signIn, onSignedIn: onSignedIn)
+        SignInRoot(
+            listAccounts: listAccounts, signIn: signIn, didReset: didReset,
+            onSignedIn: onSignedIn, onResetTestData: onResetTestData
+        )
     }
 
     /// For an area that has a design but is not built yet.
@@ -37,8 +45,14 @@ public struct NavigationUIAssembler {
 private struct SignInRoot: View {
     @State private var viewModel: RealSignInViewModel
 
-    init(listAccounts: any ListAccounts, signIn: any SignIn, onSignedIn: @escaping @MainActor (Viewer) -> Void) {
-        _viewModel = State(initialValue: RealSignInViewModel(listAccounts: listAccounts, signIn: signIn, onSignedIn: onSignedIn))
+    init(
+        listAccounts: any ListAccounts, signIn: any SignIn, didReset: Bool,
+        onSignedIn: @escaping @MainActor (Viewer) -> Void, onResetTestData: @escaping @MainActor () async -> Void
+    ) {
+        _viewModel = State(initialValue: RealSignInViewModel(
+            listAccounts: listAccounts, signIn: signIn, didReset: didReset,
+            onSignedIn: onSignedIn, onResetTestData: onResetTestData
+        ))
     }
 
     var body: some View {

@@ -72,3 +72,23 @@ private actor Counter {
     private(set) var value = 0
     func increment() { value += 1 }
 }
+
+struct DeleteFilesTests {
+    @Test func removesTheDatabaseAndItsCompanionFilesAndIgnoresMissingOnes() async throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: "em-hub-\(UUID().uuidString)", directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let url = folder.appending(path: "db.sqlite")
+        do {
+            let database = try LocalDatabase(url: url)
+            try await database.execute("CREATE TABLE t (a INTEGER)")
+        }
+        FileManager.default.createFile(atPath: url.path + "-wal", contents: Data())
+        try LocalDatabase.deleteFiles(at: url)
+        #expect(!FileManager.default.fileExists(atPath: url.path))
+        #expect(!FileManager.default.fileExists(atPath: url.path + "-wal"))
+        try LocalDatabase.deleteFiles(at: url)
+        let reopened = try LocalDatabase(url: url)
+        #expect(try await reopened.query("SELECT name FROM sqlite_master WHERE name = 't'").isEmpty)
+    }
+}

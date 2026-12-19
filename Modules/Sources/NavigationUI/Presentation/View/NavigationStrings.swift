@@ -83,6 +83,48 @@ enum NavigationStrings {
         comment: "Name of the 'Risks and decisions' area in the sidebar. Also the title of its screen."
     )
 
+    /// Button on the sign-in screen that erases all the test data and starts again.
+    static let resetButton = LocalizedStringResource(
+        "nav.reset.button",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Button on the sign-in screen that erases all the test data and starts again."
+    )
+
+    /// Title of the question that asks the person to confirm erasing the test data.
+    static let resetTitle = LocalizedStringResource(
+        "nav.reset.title",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Title of the question that asks the person to confirm erasing the test data."
+    )
+
+    /// Explains what resetting the test data does, shown under the confirmation question.
+    static let resetMessage = LocalizedStringResource(
+        "nav.reset.message",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Explains what resetting the test data does, shown under the confirmation question."
+    )
+
+    /// The button that confirms erasing the test data.
+    static let resetConfirm = LocalizedStringResource(
+        "nav.reset.confirm",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "The button that confirms erasing the test data."
+    )
+
+    /// Spoken and shown while the test data is being erased.
+    static let resetInProgress = LocalizedStringResource(
+        "nav.reset.in_progress",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Spoken and shown while the test data is being erased."
+    )
+
+    /// Read aloud once the test data has been erased and the sign-in screen is back.
+    static let resetDone = LocalizedStringResource(
+        "nav.reset.done",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Read aloud once the test data has been erased and the sign-in screen is back."
+    )
+
     /// Button at the foot of the sidebar that signs out so someone else can sign in.
     static let switchAccount = LocalizedStringResource(
         "nav.footer.switch_account",

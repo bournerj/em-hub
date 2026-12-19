@@ -181,6 +181,78 @@
         }
       }
     },
+    "nav.reset.button": {
+      "comment": "Button on the sign-in screen that erases all the test data and starts again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset test data"
+          }
+        }
+      }
+    },
+    "nav.reset.confirm": {
+      "comment": "The button that confirms erasing the test data.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset"
+          }
+        }
+      }
+    },
+    "nav.reset.done": {
+      "comment": "Read aloud once the test data has been erased and the sign-in screen is back.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test data reset"
+          }
+        }
+      }
+    },
+    "nav.reset.in_progress": {
+      "comment": "Spoken and shown while the test data is being erased.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resetting"
+          }
+        }
+      }
+    },
+    "nav.reset.message": {
+      "comment": "Explains what resetting the test data does, shown under the confirmation question.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This erases every account's escalations, replies and completed actions, then starts again from the original sample data. It cannot be undone."
+          }
+        }
+      }
+    },
+    "nav.reset.title": {
+      "comment": "Title of the question that asks the person to confirm erasing the test data.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset all test data?"
+          }
+        }
+      }
+    },
     "nav.section.areas": {
       "comment": "Heading of the sidebar group that holds the six areas of the organisation.",
       "extractionState": "manual",

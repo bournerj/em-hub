@@ -7,6 +7,8 @@ public protocol SignInViewModel: AnyObject, Observable {
     /// Loads the accounts the first time the screen is shown.
     func load() async
     func signIn(accountID: String) async
+    /// Erases all the test data. The app then builds the sign-in screen again.
+    func resetTestData() async
 }
 
 public struct SignInState: Equatable {
@@ -21,6 +23,8 @@ public struct SignInState: Equatable {
     public var signingInID: String?
     /// Signing in did not work.
     public var signInFailed = false
+    /// The test data is being erased.
+    public var isResetting = false
     /// Different for each success, so VoiceOver announces it every time.
     public var announcement: SignInAnnouncement?
 
@@ -29,7 +33,8 @@ public struct SignInState: Equatable {
 
 public struct SignInAnnouncement: Equatable {
     public let id: Int
-    public let name: String
+    /// Who signed in, or nil when the announcement is that the test data was reset.
+    public let name: String?
 }
 
 @Observable
@@ -39,16 +44,33 @@ final class RealSignInViewModel: SignInViewModel {
     @ObservationIgnored private let listAccounts: any ListAccounts
     @ObservationIgnored private let signInUseCase: any SignIn
     @ObservationIgnored private let onSignedIn: @MainActor (Viewer) -> Void
+    @ObservationIgnored private let onResetTestData: @MainActor () async -> Void
     @ObservationIgnored private var announcements = 0
 
+    /// - Parameter didReset: The screen is being shown straight after a reset, so say so.
     init(
         listAccounts: any ListAccounts,
         signIn: any SignIn,
-        onSignedIn: @escaping @MainActor (Viewer) -> Void
+        didReset: Bool = false,
+        onSignedIn: @escaping @MainActor (Viewer) -> Void,
+        onResetTestData: @escaping @MainActor () async -> Void = {}
     ) {
         self.listAccounts = listAccounts
         signInUseCase = signIn
         self.onSignedIn = onSignedIn
+        self.onResetTestData = onResetTestData
+        if didReset {
+            announcements += 1
+            state.announcement = SignInAnnouncement(id: announcements, name: nil)
+        }
+    }
+
+    func resetTestData() async {
+        guard !state.isResetting else { return }
+        state.isResetting = true
+        await onResetTestData()
+        // The app builds a new sign-in screen, so this one is about to go away.
+        state.isResetting = false
     }
 
     func load() async {
