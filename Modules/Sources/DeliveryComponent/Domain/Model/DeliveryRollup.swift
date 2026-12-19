@@ -55,6 +55,26 @@ public struct CrossTeamDependency: Identifiable, Hashable, Sendable {
     }
 }
 
+/// One team's lead time, for the Head of Engineering. It is compared only with
+/// the team's own earlier weeks, never with another team.
+public struct TeamLeadTime: Identifiable, Hashable, Sendable {
+    public let team: String
+    public let history: LeadTimeHistory
+    public var id: String { team }
+
+    public init(team: String, history: LeadTimeHistory) {
+        self.team = team
+        self.history = history
+    }
+
+    /// The average of the team's last four weekly medians, in days.
+    public var recent: Double? { history.recent }
+    /// The four weeks before those. Nil without eight weeks of history.
+    public var earlier: Double? { history.earlier }
+    public var change: Double? { history.change }
+    public var tone: Tone { history.tone }
+}
+
 /// The roadmap and dependencies across teams, for the Head of Engineering.
 public struct DeliveryRollup: Hashable, Sendable {
     /// The first day on the roadmap.
@@ -65,11 +85,23 @@ public struct DeliveryRollup: Hashable, Sendable {
     public let lanes: [RoadmapLane]
     /// Oldest first.
     public let dependencies: [CrossTeamDependency]
+    /// Alphabetical, never ranked. Empty when the history isn't kept.
+    public let leadTimes: [TeamLeadTime]
 
-    public init(start: Date, end: Date, lanes: [RoadmapLane], dependencies: [CrossTeamDependency]) {
+    public init(
+        start: Date, end: Date, lanes: [RoadmapLane], dependencies: [CrossTeamDependency], leadTimes: [TeamLeadTime] = []
+    ) {
+        self.leadTimes = leadTimes.sorted { $0.team < $1.team }
         self.start = start
         self.end = end
         self.lanes = lanes
         self.dependencies = dependencies
+    }
+}
+
+extension DeliveryRollup {
+    /// The same rollup with each team's lead time added.
+    func withLeadTimes(_ leadTimes: [TeamLeadTime]) -> DeliveryRollup {
+        DeliveryRollup(start: start, end: end, lanes: lanes, dependencies: dependencies, leadTimes: leadTimes)
     }
 }

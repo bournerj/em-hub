@@ -17,16 +17,19 @@ public final class DeliveryComponentAssembler: Sendable {
     public let loadDelivery: any LoadDelivery
     public let loadDeliveryRollup: any LoadDeliveryRollup
 
-    public init(source: DeliverySource) {
+    /// - Parameter team: The viewer's team, whose lead time the Delivery screen
+    ///   shows; nil for someone who sees every team, such as the Head of Engineering.
+    public init(source: DeliverySource, team: String? = nil) {
         let repository: any DeliveryRepository = switch source {
         case .sample(let delay):
             // An in-memory database can only fail to open if the machine is out of memory.
-            LocalDeliveryRepository(database: try! LocalDatabase(), delay: delay)
-        case .local(let database, let delay): LocalDeliveryRepository(database: database, delay: delay)
+            LocalDeliveryRepository(database: try! LocalDatabase(), team: team, delay: delay)
+        case .local(let database, let delay): LocalDeliveryRepository(database: database, team: team, delay: delay)
         }
         loadDelivery = LoadDeliveryUseCase(repository: repository)
         let rollupRepository: any DeliveryRollupRepository = switch source {
-        case .sample(let delay), .local(_, let delay): SampleDeliveryRollupRepository(delay: delay, now: { .now })
+        case .sample(let delay): SampleDeliveryRollupRepository(delay: delay, now: { .now })
+        case .local(let database, let delay): LocalDeliveryRollupRepository(database: database, delay: delay)
         }
         loadDeliveryRollup = LoadDeliveryRollupUseCase(repository: rollupRepository)
     }

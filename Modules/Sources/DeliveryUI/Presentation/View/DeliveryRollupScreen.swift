@@ -25,6 +25,7 @@ struct DeliveryRollupScreen<ViewModel: DeliveryRollupViewModel>: View {
             }
         case .loaded(let rollup):
             roadmap(rollup)
+            if !rollup.leadTimes.isEmpty { leadTimes(rollup) }
             dependencies(rollup)
         }
     }
@@ -51,6 +52,32 @@ struct DeliveryRollupScreen<ViewModel: DeliveryRollupViewModel>: View {
                     )
                 }
             )
+        }
+    }
+
+    /// Each team against its own earlier weeks. Alphabetical, so it reads as a
+    /// list of teams and not a league table.
+    private func leadTimes(_ rollup: DeliveryRollup) -> some View {
+        DSTable(
+            DeliveryStrings.sectionLeadTime,
+            meta: String(localized: DeliveryStrings.metaLeadTimeByTeam),
+            columns: [
+                DeliveryStrings.columnTeam, DeliveryStrings.columnLastFourWeeks, DeliveryStrings.columnBeforeThat,
+                DeliveryStrings.columnTrend,
+            ]
+        ) {
+            ForEach(rollup.leadTimes) { team in
+                DSTableRow {
+                    DSTableText(team.team, isFirstColumn: true)
+                    DSTableText(team.recentText, secondary: true)
+                    DSTableText(team.earlierText, secondary: true)
+                    if team.tone == .neutral {
+                        DSTableText(team.trendText, secondary: true)
+                    } else {
+                        DSTableStatus(team.trendText, tone: team.tone.designTone)
+                    }
+                }
+            }
         }
     }
 

@@ -20,6 +20,82 @@ enum DeliveryStrings {
         comment: "Title of the Delivery screen, at the top of the window."
     )
 
+    /// Heading of the table of each team's lead time, on the Head of Engineering's Delivery screen.
+    static let sectionLeadTime = LocalizedStringResource(
+        "delivery.section.lead_time",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Heading of the table of each team's lead time, on the Head of Engineering's Delivery screen."
+    )
+
+    /// Beside the lead time heading: teams are listed alphabetically and each is compared only with its own earlier weeks.
+    static let metaLeadTimeByTeam = LocalizedStringResource(
+        "delivery.meta.lead_time_by_team",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Beside the lead time heading: teams are listed alphabetically and each is compared only with its own earlier weeks."
+    )
+
+    /// Column heading: a team's lead time over the last four weeks.
+    static let columnLastFourWeeks = LocalizedStringResource(
+        "delivery.column.last_four_weeks",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Column heading: a team's lead time over the last four weeks."
+    )
+
+    /// Column heading: a team's lead time over the four weeks before the last four.
+    static let columnBeforeThat = LocalizedStringResource(
+        "delivery.column.before_that",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Column heading: a team's lead time over the four weeks before the last four."
+    )
+
+    /// Column heading: whether a team's lead time is getting longer or shorter.
+    static let columnTrend = LocalizedStringResource(
+        "delivery.column.trend",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Column heading: whether a team's lead time is getting longer or shorter."
+    )
+
+    /// A team's lead time is longer than before. %@ is how much, such as '25%'.
+    static func trendLonger(_ a: String) -> LocalizedStringResource {
+        LocalizedStringResource(
+            "delivery.trend.longer",
+            defaultValue: "\(a)",
+            bundle: .atURL(Bundle.module.bundleURL),
+            comment: "A team's lead time is longer than before. %@ is how much, such as '25%'."
+        )
+    }
+
+    /// A team's lead time is shorter than before. %@ is how much, such as '12%'.
+    static func trendShorter(_ a: String) -> LocalizedStringResource {
+        LocalizedStringResource(
+            "delivery.trend.shorter",
+            defaultValue: "\(a)",
+            bundle: .atURL(Bundle.module.bundleURL),
+            comment: "A team's lead time is shorter than before. %@ is how much, such as '12%'."
+        )
+    }
+
+    /// A team's lead time is about the same as before.
+    static let trendSteady = LocalizedStringResource(
+        "delivery.trend.steady",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "A team's lead time is about the same as before."
+    )
+
+    /// Shown when a team has too little history to compare its lead time with earlier weeks.
+    static let trendNoComparison = LocalizedStringResource(
+        "delivery.trend.no_comparison",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Shown when a team has too little history to compare its lead time with earlier weeks."
+    )
+
+    /// Shown in a table cell when a team has no lead time figure.
+    static let noLeadTime = LocalizedStringResource(
+        "delivery.empty.lead_time",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Shown in a table cell when a team has no lead time figure."
+    )
+
     /// Name of a delivery figure: how long work takes from its first commit to running in production. Shown above the figure.
     static let metricLeadTime = LocalizedStringResource(
         "delivery.metric.lead_time",

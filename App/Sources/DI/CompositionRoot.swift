@@ -81,7 +81,12 @@ final class CompositionRoot {
 
     private lazy var financeComponentAssembler = FinanceComponentAssembler(source: .local(database, delay: .milliseconds(600)))
 
-    private lazy var deliveryComponentAssembler = DeliveryComponentAssembler(source: .local(database, delay: .milliseconds(600)))
+    /// An engineering manager sees their own team's lead time; the Head of
+    /// Engineering sees each team's on the rollup, never ranked.
+    private lazy var deliveryComponentAssembler = DeliveryComponentAssembler(
+        source: .local(database, delay: .milliseconds(600)),
+        team: { if case .engineeringManager(let team) = viewer.role { team } else { nil } }()
+    )
 
     /// The engineering manager sees their own team's log; the Head of
     /// Engineering sees only what was shared or escalated.

@@ -2,6 +2,9 @@ import EMCore
 import Foundation
 
 enum SampleDeliveryRollupData {
+    /// The teams in the made-up organisation, alphabetically.
+    static let teams = ["Data", "Identity", "Mobile", "Payments"]
+
     static func rollup(now: Date) -> DeliveryRollup {
         let calendar = Calendar.current
         let thisMonth = calendar.date(from: calendar.dateComponents([.year, .month], from: now)) ?? now

@@ -204,3 +204,19 @@ extension LeadTimeHistory {
 
     var summary: String { String(localized: DeliveryStrings.leadTimeChartSummary(medianDays.count, endLabel)) }
 }
+
+extension TeamLeadTime {
+    var recentText: String { recent.map { DeliveryMeasure.days($0).text } ?? String(localized: DeliveryStrings.noLeadTime) }
+    var earlierText: String { earlier.map { DeliveryMeasure.days($0).text } ?? String(localized: DeliveryStrings.noLeadTime) }
+
+    /// How the team's last four weeks compare with its own four before, in words.
+    var trendText: String {
+        guard let change else { return String(localized: DeliveryStrings.trendNoComparison) }
+        let rounded = Int((abs(change) * 100).rounded())
+        if rounded < 10 { return String(localized: DeliveryStrings.trendSteady) }
+        let percent = (Double(rounded) / 100).formatted(.percent.precision(.fractionLength(0)))
+        return change > 0
+            ? String(localized: DeliveryStrings.trendLonger(percent))
+            : String(localized: DeliveryStrings.trendShorter(percent))
+    }
+}

@@ -38,6 +38,27 @@ struct DeliveryStringsTests {
         #expect(LeadTimeHistory(firstWeek: september21, medianDays: [3.4]).summary.contains("the last 1 week,"))
     }
 
+    private func team(_ days: [Double]) -> TeamLeadTime {
+        TeamLeadTime(team: "Payments", history: LeadTimeHistory(firstWeek: september21, medianDays: days))
+    }
+
+    @Test func aTeamsLeadTimeIsComparedWithItsOwnEarlierWeeksInWords() {
+        let longer = team([4, 4, 4, 4, 5, 5, 5, 5])
+        #expect(longer.recentText == "5.0 days")
+        #expect(longer.earlierText == "4.0 days")
+        #expect(longer.trendText == "25% longer")
+        #expect(team([4, 4, 4, 4, 3, 3, 3, 3]).trendText == "25% shorter")
+        #expect(team([4, 4, 4, 4, 4.2, 4.2, 4.2, 4.2]).trendText == "Steady")
+    }
+
+    @Test func aTeamWithTooLittleHistoryHasNothingToCompare() {
+        let young = team([4, 4, 4])
+        #expect(young.recentText == "4.0 days")
+        #expect(young.earlierText == "No data")
+        #expect(young.trendText == "Not enough history")
+        #expect(team([]).recentText == "No data")
+    }
+
     @Test func notesAreWorded() {
         #expect(DeliveryNote.pointsDone(done: 21, total: 31).text == "21 of 31 points done")
         #expect(DeliveryNote.blockedItem(key: "PAY-482", age: .seconds(4 * 86400)).text == "PAY-482, 4 days")

@@ -57,14 +57,23 @@ enum SampleDeliveryData {
         return (1...leadTimeWeeks).reversed().compactMap { isoCalendar.date(byAdding: .weekOfYear, value: -$0, to: thisWeek) }
     }
 
-    /// What the median lead time was made up as for a week, in days.
-    static func leadTimeDays(weekStarting monday: Date) -> Double {
-        leadTimePattern[(isoCalendar.component(.weekOfYear, from: monday)) % leadTimePattern.count]
+    /// Each team's made-up lead time runs at a different level and moves
+    /// differently from the others': a factor on the pattern and a shift in it.
+    /// A team that isn't listed, or no team, follows the pattern as it is.
+    private static let leadTimeTeams: [String: (factor: Double, shift: Int)] = [
+        "Data": (1.1, 3), "Identity": (0.9, 5), "Mobile": (1.2, 7), "Payments": (1.0, 0),
+    ]
+
+    /// What the median lead time was made up as for a team's week, in days to one decimal.
+    static func leadTimeDays(weekStarting monday: Date, team: String? = nil) -> Double {
+        let profile = team.flatMap { leadTimeTeams[$0] } ?? (factor: 1.0, shift: 0)
+        let week = isoCalendar.component(.weekOfYear, from: monday) + profile.shift
+        return (leadTimePattern[week % leadTimePattern.count] * profile.factor * 10).rounded() / 10
     }
 
-    static func leadTimeHistory(now: Date) -> LeadTimeHistory {
+    static func leadTimeHistory(now: Date, team: String? = nil) -> LeadTimeHistory {
         let weeks = leadTimeWeekStarts(now: now)
-        return LeadTimeHistory(firstWeek: weeks.first ?? now, medianDays: weeks.map(leadTimeDays(weekStarting:)))
+        return LeadTimeHistory(firstWeek: weeks.first ?? now, medianDays: weeks.map { leadTimeDays(weekStarting: $0, team: team) })
     }
 
     static func leadTimeMetric(_ history: LeadTimeHistory) -> DeliveryMetric {

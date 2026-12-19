@@ -145,6 +145,18 @@
         }
       }
     },
+    "delivery.column.before_that": {
+      "comment": "Column heading: a team's lead time over the four weeks before the last four.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before that"
+          }
+        }
+      }
+    },
     "delivery.column.forecast": {
       "comment": "Column heading: the date a milestone is now expected.",
       "extractionState": "manual",
@@ -153,6 +165,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Forecast"
+          }
+        }
+      }
+    },
+    "delivery.column.last_four_weeks": {
+      "comment": "Column heading: a team's lead time over the last four weeks.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last 4 weeks"
           }
         }
       }
@@ -193,6 +217,18 @@
         }
       }
     },
+    "delivery.column.trend": {
+      "comment": "Column heading: whether a team's lead time is getting longer or shorter.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trend"
+          }
+        }
+      }
+    },
     "delivery.column.waiting_on": {
       "comment": "Column heading: the team a piece of work is waiting for.",
       "extractionState": "manual",
@@ -213,6 +249,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Work"
+          }
+        }
+      }
+    },
+    "delivery.empty.lead_time": {
+      "comment": "Shown in a table cell when a team has no lead time figure.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No data"
           }
         }
       }
@@ -321,6 +369,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Across teams"
+          }
+        }
+      }
+    },
+    "delivery.meta.lead_time_by_team": {
+      "comment": "Beside the lead time heading: teams are listed alphabetically and each is compared only with its own earlier weeks.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alphabetical, each against its own past"
           }
         }
       }
@@ -649,6 +709,18 @@
         }
       }
     },
+    "delivery.section.lead_time": {
+      "comment": "Heading of the table of each team's lead time, on the Head of Engineering's Delivery screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lead time by team"
+          }
+        }
+      }
+    },
     "delivery.section.milestones": {
       "comment": "Heading of the table of roadmap milestones.",
       "extractionState": "manual",
@@ -717,6 +789,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Delivery"
+          }
+        }
+      }
+    },
+    "delivery.trend.longer": {
+      "comment": "A team's lead time is longer than before. %@ is how much, such as '25%'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ longer"
+          }
+        }
+      }
+    },
+    "delivery.trend.no_comparison": {
+      "comment": "Shown when a team has too little history to compare its lead time with earlier weeks.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not enough history"
+          }
+        }
+      }
+    },
+    "delivery.trend.shorter": {
+      "comment": "A team's lead time is shorter than before. %@ is how much, such as '12%'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ shorter"
+          }
+        }
+      }
+    },
+    "delivery.trend.steady": {
+      "comment": "A team's lead time is about the same as before.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steady"
           }
         }
       }
