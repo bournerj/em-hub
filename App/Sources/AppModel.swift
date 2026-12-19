@@ -1,3 +1,4 @@
+import Foundation
 import LocalStore
 import NavigationUI
 import Observation
@@ -23,7 +24,14 @@ final class AppModel {
     init() {
         // If the file can't be opened the app still runs, on a database that is
         // forgotten at quit, so a problem with the disk doesn't stop it starting.
-        database = LocalDatabase.defaultURL.flatMap { try? LocalDatabase(url: $0) } ?? (try! LocalDatabase())
+        #if DEBUG
+        // UI tests ask for a database that is forgotten at quit, so they start
+        // from the same seed every time and never touch real test data.
+        let inMemory = ProcessInfo.processInfo.environment["EMHUB_DATABASE"] == "memory"
+        #else
+        let inMemory = false
+        #endif
+        database = (inMemory ? nil : LocalDatabase.defaultURL.flatMap { try? LocalDatabase(url: $0) }) ?? (try! LocalDatabase())
         sessionComponentAssembler = SessionComponentAssembler(source: .local(database))
     }
 

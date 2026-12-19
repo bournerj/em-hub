@@ -54,6 +54,10 @@ let package = Package(
         .library(name: "EngineeringUI", targets: ["EngineeringUI"]),
         .library(name: "TodayUI", targets: ["TodayUI"]),
     ],
+    dependencies: [
+        // Only the DesignSystem tests use this. It is never linked into the app.
+        .package(url: "https://github.com/pointfreeco/swift-snapshot-testing", from: "1.18.0"),
+    ],
     targets: [
         // MARK: Library modules
 
@@ -70,6 +74,14 @@ let package = Package(
         .target(
             name: "DesignSystem",
             resources: [.process("Resources")],
+            swiftSettings: uiSwiftSettings
+        ),
+        .testTarget(
+            name: "DesignSystemTests",
+            dependencies: [
+                "DesignSystem",
+                .product(name: "SnapshotTesting", package: "swift-snapshot-testing"),
+            ],
             swiftSettings: uiSwiftSettings
         ),
 

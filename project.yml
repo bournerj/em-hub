@@ -50,6 +50,21 @@ targets:
         ENABLE_HARDENED_RUNTIME: YES
         # Signing details come from Config/Base.xcconfig (and Local.xcconfig).
 
+  # Drives the real app and runs Apple's accessibility audit on each screen.
+  EMHubUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - UITests
+    dependencies:
+      - target: EMHub
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID_PREFIX).emhub.uitests
+        # XCTest's own methods are not main-actor, so the tests opt in themselves.
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+        GENERATE_INFOPLIST_FILE: YES
+
 schemes:
   EMHub:
     build:
@@ -82,4 +97,6 @@ schemes:
         - package: Modules/ActionsComponentTests
         - package: Modules/ActionsUITests
         - package: Modules/LocalStoreTests
+        - package: Modules/DesignSystemTests
         - package: Modules/NavigationUITests
+        - EMHubUITests
