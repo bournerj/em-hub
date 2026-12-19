@@ -85,6 +85,78 @@
         }
       }
     },
+    "finance.chart.trend_end_less": {
+      "comment": "Under the last bar of the monthly cost chart: this month so far costs less than the same days last month. The first %@ is the month name, the second the cost so far, the third the percentage such as '3%'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ so far: %@, %@ less than the same days last month"
+          }
+        }
+      }
+    },
+    "finance.chart.trend_end_more": {
+      "comment": "Under the last bar of the monthly cost chart: this month so far costs more than the same days last month. The first %@ is the month name, the second the cost so far, the third the percentage such as '3%'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ so far: %@, %@ more than the same days last month"
+          }
+        }
+      }
+    },
+    "finance.chart.trend_end_no_comparison": {
+      "comment": "Under the last bar of the monthly cost chart when there is no earlier month to compare with. The first %@ is the month name, the second the cost so far.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ so far: %@"
+          }
+        }
+      }
+    },
+    "finance.chart.trend_end_same": {
+      "comment": "Under the last bar of the monthly cost chart: this month so far costs about the same as the same days last month. The first %@ is the month name, the second the cost so far.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ so far: %@, about the same as the same days last month"
+          }
+        }
+      }
+    },
+    "finance.chart.trend_summary": {
+      "comment": "Read aloud for the monthly cost chart, after its title. The first %@ is the first month shown, the second the last month shown, the third a sentence about the month so far.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cost for each month from %@ to %@, oldest first. %@"
+          }
+        }
+      }
+    },
+    "finance.chart.trend_title": {
+      "comment": "Title of the chart of what each month cost.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cost by month"
+          }
+        }
+      }
+    },
     "finance.column.above_average": {
       "comment": "Column heading: how far above the usual daily cost a spike was.",
       "extractionState": "manual",

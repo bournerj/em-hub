@@ -191,3 +191,28 @@ extension TeamSpike {
         }
     }
 }
+
+extension CostTrend {
+    var values: [Double] { months.map { ($0.total.amount as NSDecimalNumber).doubleValue } }
+
+    /// The label under the last bar: the month so far against the same days last month.
+    var endLabel: String {
+        guard let current else { return "" }
+        let month = current.month.monthText
+        guard let change else { return String(localized: FinanceStrings.trendEndNoComparison(month, current.total.text)) }
+        let rounded = Int((abs(change) * 100).rounded())
+        if rounded == 0 { return String(localized: FinanceStrings.trendEndSame(month, current.total.text)) }
+        let percent = (Double(rounded) / 100).formatted(.percent.precision(.fractionLength(0)))
+        return change > 0
+            ? String(localized: FinanceStrings.trendEndMore(month, current.total.text, percent))
+            : String(localized: FinanceStrings.trendEndLess(month, current.total.text, percent))
+    }
+
+    var startLabel: String { months.first.map { $0.month.formatted(.dateTime.month(.abbreviated)) } ?? "" }
+
+    var summary: String {
+        String(localized: FinanceStrings.trendSummary(
+            months.first?.month.monthText ?? "", months.last?.month.monthText ?? "", endLabel
+        ))
+    }
+}

@@ -20,6 +20,63 @@ enum FinanceStrings {
         comment: "Title of the Finance screen, at the top of the window."
     )
 
+    /// Title of the chart of what each month cost.
+    static let trendTitle = LocalizedStringResource(
+        "finance.chart.trend_title",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Title of the chart of what each month cost."
+    )
+
+    /// Under the last bar of the monthly cost chart: this month so far costs more than the same days last month. The first %@ is the month name, the second the cost so far, the third the percentage such as '3%'.
+    static func trendEndMore(_ a: String, _ b: String, _ c: String) -> LocalizedStringResource {
+        LocalizedStringResource(
+            "finance.chart.trend_end_more",
+            defaultValue: "\(a) \(b) \(c)",
+            bundle: .atURL(Bundle.module.bundleURL),
+            comment: "Under the last bar of the monthly cost chart: this month so far costs more than the same days last month. The first %@ is the month name, the second the cost so far, the third the percentage such as '3%'."
+        )
+    }
+
+    /// Under the last bar of the monthly cost chart: this month so far costs less than the same days last month. The first %@ is the month name, the second the cost so far, the third the percentage such as '3%'.
+    static func trendEndLess(_ a: String, _ b: String, _ c: String) -> LocalizedStringResource {
+        LocalizedStringResource(
+            "finance.chart.trend_end_less",
+            defaultValue: "\(a) \(b) \(c)",
+            bundle: .atURL(Bundle.module.bundleURL),
+            comment: "Under the last bar of the monthly cost chart: this month so far costs less than the same days last month. The first %@ is the month name, the second the cost so far, the third the percentage such as '3%'."
+        )
+    }
+
+    /// Under the last bar of the monthly cost chart: this month so far costs about the same as the same days last month. The first %@ is the month name, the second the cost so far.
+    static func trendEndSame(_ a: String, _ b: String) -> LocalizedStringResource {
+        LocalizedStringResource(
+            "finance.chart.trend_end_same",
+            defaultValue: "\(a) \(b)",
+            bundle: .atURL(Bundle.module.bundleURL),
+            comment: "Under the last bar of the monthly cost chart: this month so far costs about the same as the same days last month. The first %@ is the month name, the second the cost so far."
+        )
+    }
+
+    /// Under the last bar of the monthly cost chart when there is no earlier month to compare with. The first %@ is the month name, the second the cost so far.
+    static func trendEndNoComparison(_ a: String, _ b: String) -> LocalizedStringResource {
+        LocalizedStringResource(
+            "finance.chart.trend_end_no_comparison",
+            defaultValue: "\(a) \(b)",
+            bundle: .atURL(Bundle.module.bundleURL),
+            comment: "Under the last bar of the monthly cost chart when there is no earlier month to compare with. The first %@ is the month name, the second the cost so far."
+        )
+    }
+
+    /// Read aloud for the monthly cost chart, after its title. The first %@ is the first month shown, the second the last month shown, the third a sentence about the month so far.
+    static func trendSummary(_ a: String, _ b: String, _ c: String) -> LocalizedStringResource {
+        LocalizedStringResource(
+            "finance.chart.trend_summary",
+            defaultValue: "\(a) \(b) \(c)",
+            bundle: .atURL(Bundle.module.bundleURL),
+            comment: "Read aloud for the monthly cost chart, after its title. The first %@ is the first month shown, the second the last month shown, the third a sentence about the month so far."
+        )
+    }
+
     /// Beside the Finance title. %@ is the name of the month, such as 'December'.
     static func subtitleMonth(_ a: String) -> LocalizedStringResource {
         LocalizedStringResource(

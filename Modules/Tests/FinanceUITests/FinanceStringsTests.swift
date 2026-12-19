@@ -27,6 +27,31 @@ struct FinanceStringsTests {
         #expect(FinanceNote.target(.percent(0.999, decimals: 1)).text == "Target 99.9%")
     }
 
+    private func trend(_ current: Decimal, sameDays: Decimal?) -> CostTrend {
+        let november = Calendar.current.date(from: DateComponents(year: 2026, month: 11, day: 1))!
+        return CostTrend(
+            months: [
+                MonthCost(month: november, total: Money(30_000), days: 30, isPartial: false),
+                MonthCost(month: december1, total: Money(current), days: 16, isPartial: true),
+            ],
+            sameDaysLastMonth: sameDays.map { Money($0) }
+        )
+    }
+
+    @Test func theMonthlyChartSaysHowThisMonthCompares() {
+        #expect(trend(16_480, sameDays: 16_000).endLabel == "December so far: £16,480, 3% more than the same days last month")
+        #expect(trend(15_200, sameDays: 16_000).endLabel == "December so far: £15,200, 5% less than the same days last month")
+        #expect(trend(16_010, sameDays: 16_000).endLabel == "December so far: £16,010, about the same as the same days last month")
+        #expect(trend(16_000, sameDays: nil).endLabel == "December so far: £16,000")
+    }
+
+    @Test func theMonthlyChartIsLabelledAndSummarisedForVoiceOver() {
+        let trend = trend(16_480, sameDays: 16_000)
+        #expect(trend.startLabel == "Nov")
+        #expect(trend.values == [30_000, 16_480])
+        #expect(trend.summary == "Cost for each month from November to December, oldest first. \(trend.endLabel)")
+    }
+
     @Test func aSpikeIsDescribedOnTheChart() {
         let series = CostSeries(firstDay: december1, costs: [1300, 1300, 1300, 1940])
         // lastDay is three days after the first.

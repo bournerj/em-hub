@@ -52,6 +52,16 @@ struct FinanceScreen<ViewModel: FinanceViewModel>: View {
                 endTone: overview.series.spikeDay == nil ? .neutral : .bad,
                 summary: overview.series.summary
             )
+            if let trend = overview.trend, trend.months.count > 1 {
+                DSBarChart(
+                    title: String(localized: FinanceStrings.trendTitle),
+                    values: trend.values,
+                    startLabel: trend.startLabel,
+                    endLabel: trend.endLabel,
+                    endTone: trend.tone.designTone,
+                    summary: trend.summary
+                )
+            }
             HStack(alignment: .top, spacing: DSSpacing.x32) {
                 services(overview)
                 licences(overview)

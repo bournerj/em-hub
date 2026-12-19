@@ -148,6 +148,53 @@ public struct Licence: Identifiable, Hashable, Sendable {
     public var tone: Tone { renewsIn < .seconds(14 * 86400) ? .warn : .neutral }
 }
 
+/// What one month cost.
+public struct MonthCost: Hashable, Sendable {
+    /// The first day of the month.
+    public let month: Date
+    public let total: Money
+    /// How many days the total covers. Fewer than the month has while it is still going.
+    public let days: Int
+    /// Whether the month is still going, so the total is so far.
+    public let isPartial: Bool
+
+    public init(month: Date, total: Money, days: Int, isPartial: Bool) {
+        self.month = month
+        self.total = total
+        self.days = days
+        self.isPartial = isPartial
+    }
+}
+
+/// What each of the last few months cost, to show which way cost is heading.
+public struct CostTrend: Hashable, Sendable {
+    /// Oldest first, ending with the month so far.
+    public let months: [MonthCost]
+    /// What the month before cost over the same days as the month so far, for a fair comparison.
+    public let sameDaysLastMonth: Money?
+
+    public init(months: [MonthCost], sameDaysLastMonth: Money?) {
+        self.months = months
+        self.sameDaysLastMonth = sameDaysLastMonth
+    }
+
+    /// The month so far.
+    public var current: MonthCost? { months.last }
+
+    /// How far the month so far is above the same days last month. 0.03 is 3% above;
+    /// negative is below. Nil when there is nothing to compare with.
+    public var change: Double? {
+        guard let current, let last = sameDaysLastMonth, last.amount > 0 else { return nil }
+        return ((current.total.amount / last.amount) as NSDecimalNumber).doubleValue - 1
+    }
+
+    /// Ten percent more than last month needs attention.
+    public var tone: Tone {
+        guard let change, change >= 0.10 else { return .neutral }
+        return .warn
+    }
+}
+
 public struct FinanceOverview: Hashable, Sendable {
     /// Any day in the month the figures are for.
     public let month: Date
@@ -156,15 +203,24 @@ public struct FinanceOverview: Hashable, Sendable {
     /// Largest first.
     public let services: [ServiceCost]
     public let licences: [Licence]
+    /// Month by month, when the history for it is kept.
+    public let trend: CostTrend?
 
     public init(
-        month: Date, metrics: [FinanceFigure<FinanceMetricKind>], series: CostSeries, services: [ServiceCost], licences: [Licence]
+        month: Date, metrics: [FinanceFigure<FinanceMetricKind>], series: CostSeries, services: [ServiceCost], licences: [Licence],
+        trend: CostTrend? = nil
     ) {
+        self.trend = trend
         self.month = month
         self.metrics = metrics
         self.series = series
         self.services = services
         self.licences = licences
+    }
+
+    /// The same overview with a trend added.
+    public func withTrend(_ trend: CostTrend?) -> FinanceOverview {
+        FinanceOverview(month: month, metrics: metrics, series: series, services: services, licences: licences, trend: trend)
     }
 }
 
