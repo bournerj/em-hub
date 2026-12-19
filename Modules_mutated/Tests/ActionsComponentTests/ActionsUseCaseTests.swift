@@ -1,0 +1,137 @@
+import Foundation
+import LocalStore
+import Testing
+
+@testable import ActionsComponent
+
+/// 17 December 2026, midday.
+private let december17 = Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 17, hour: 12))!
+
+private func repository(
+    _ audience: ActionsAudience = .engineeringManager, owner: String = "sam", database: LocalDatabase? = nil
+) -> LocalActionsRepository {
+    LocalActionsRepository(
+        database: database ?? (try! LocalDatabase()), ownerID: owner, audience: audience, delay: .zero, now: { december17 }
+    )
+}
+
+private struct FailingRepository: ActionsRepository {
+    func openActions() async throws(ActionsRepositoryError) -> [OpenAction] { throw .unavailable }
+    func complete(id: String) async throws(ActionsRepositoryError) { throw .unavailable }
+}
+
+struct LoadActionsTests {
+    @Test func returnsActionsSoonestFirstAndGroupedByDueDate() async throws {
+        let overview = try await LoadActionsUseCase(repository: repository(), audience: .engineeringManager)()
+        #expect(overview.actions.count == 5)
+        #expect(overview.sections.map(\.group) == [.today, .thisWeek, .later])
+        #expect(overview.sections.map(\.actions.count) == [2, 2, 1])
+        #expect(overview.actions.map(\.due) == overview.actions.map(\.due).sorted())
+    }
+
+    @Test func headOfEngineeringGetsTheirOwnList() async throws {
+        let overview = try await LoadActionsUseCase(repository: repository(.headOfEngineering), audience: .headOfEngineering)()
+        #expect(overview.audience == .headOfEngineering)
+        #expect(overview.actions.count == 3)
+        #expect(overview.actions.first?.source == .escalation)
+    }
+
+    @Test func mapsRepositoryErrors() async {
+        let useCase = LoadActionsUseCase(repository: FailingRepository(), audience: .engineeringManager)
+        await #expect(throws: ActionsError.unavailable) { try await useCase() }
+    }
+}
+
+struct CompleteActionTests {
+    @Test func completedActionsLeaveTheList() async throws {
+        let repository = repository()
+        let load = LoadActionsUseCase(repository: repository, audience: .engineeringManager)
+        try await CompleteActionUseCase(repository: repository)(id: "ledger-owner")
+        let overview = try await load()
+        #expect(overview.actions.count == 4)
+        #expect(!overview.actions.contains { $0.id == "ledger-owner" })
+    }
+
+    @Test func completingAnUnknownActionFails() async {
+        await #expect(throws: ActionsError.notFound) { try await CompleteActionUseCase(repository: repository())(id: "nope") }
+    }
+
+    @Test func completingTwiceFailsTheSecondTime() async throws {
+        let useCase = CompleteActionUseCase(repository: repository())
+        try await useCase(id: "pay-482")
+        await #expect(throws: ActionsError.notFound) { try await useCase(id: "pay-482") }
+    }
+
+    @Test func mapsRepositoryErrors() async {
+        await #expect(throws: ActionsError.unavailable) { try await CompleteActionUseCase(repository: FailingRepository())(id: "x") }
+    }
+}
+
+struct OpenActionTests {
+    private func action(dueIn days: Int) -> OpenAction {
+        OpenAction(id: "a", title: "t", source: .escalation, due: .now, dueIn: .seconds(days * 86400))
+    }
+
+    @Test func overdueIsUrgentAndTodayNeedsAttention() {
+        #expect(action(dueIn: -1).tone == .bad)
+        #expect(action(dueIn: 0).tone == .warn)
+        #expect(action(dueIn: 3).tone == .neutral)
+    }
+
+    @Test func groupsFollowTheDueDate() {
+        #expect(action(dueIn: -3).group == .today)
+        #expect(action(dueIn: 0).group == .today)
+        #expect(action(dueIn: 7).group == .thisWeek)
+        #expect(action(dueIn: 8).group == .later)
+    }
+}
+
+struct LocalActionsTests {
+    @Test func eachAccountHasItsOwnList() async throws {
+        let database = try LocalDatabase()
+        let sam = repository(owner: "sam", database: database)
+        let morgan = repository(.headOfEngineering, owner: "morgan", database: database)
+        #expect(try await sam.openActions().count == 5)
+        #expect(try await morgan.openActions().count == 3)
+        try await sam.complete(id: "ledger-owner")
+        #expect(try await sam.openActions().count == 4)
+        #expect(try await morgan.openActions().count == 3)
+    }
+
+    @Test func twoAccountsCompleteTheirOwnCopiesIndependently() async throws {
+        let database = try LocalDatabase()
+        let sam = repository(owner: "sam", database: database)
+        let ines = repository(owner: "ines", database: database)
+        try await sam.complete(id: "pay-482")
+        #expect(try await ines.openActions().contains { $0.id == "pay-482" })
+    }
+
+    @Test func completedActionsAreKeptWithWhenTheyWereDone() async throws {
+        let database = try LocalDatabase()
+        try await repository(database: database).complete(id: "pay-482")
+        let rows = try await database.query("SELECT completed_at FROM actions WHERE action_id = 'pay-482' AND owner_id = 'sam'")
+        #expect(rows.first?.date("completed_at") == december17)
+    }
+
+    @Test func completingTwiceOrSomethingUnknownIsNotFound() async throws {
+        let repository = repository()
+        try await repository.complete(id: "pay-482")
+        await #expect(throws: ActionsRepositoryError.notFound) { try await repository.complete(id: "pay-482") }
+        await #expect(throws: ActionsRepositoryError.notFound) { try await repository.complete(id: "missing") }
+    }
+
+    @Test func completionSurvivesReopeningTheDatabaseFile() async throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: "em-hub-\(UUID().uuidString)", directoryHint: .isDirectory)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let url = folder.appending(path: "db.sqlite")
+        try await repository(database: try LocalDatabase(url: url)).complete(id: "pay-482")
+        let reopened = try await repository(database: try LocalDatabase(url: url)).openActions()
+        #expect(reopened.count == 4 && !reopened.contains { $0.id == "pay-482" })
+    }
+
+    @Test func dueDatesAreWorkedOutFromToday() async throws {
+        let actions = try await repository().openActions()
+        #expect(actions.first { $0.id == "ledger-owner" }?.dueIn == .zero)
+        #expect(actions.first { $0.id == "leo-review" }?.dueIn == .seconds(4 * 86400))
+    }
+}

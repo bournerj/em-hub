@@ -1,0 +1,92 @@
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite TeamGlanceTests started.
+◇ Suite ObserveAttentionCountTests started.
+◇ Suite EscalateItemTests started.
+◇ Suite HeadItemActionUseCaseTests started.
+◇ Suite SharedEscalationTests started.
+◇ Suite SampleTodayRepositoryTests started.
+◇ Suite ReplyToEscalationTests started.
+◇ Test rejectsAnItemThatIsAlreadyEscalated() started.
+◇ Suite LoadTodayRollupTests started.
+◇ Test tonesFollowTheThresholds() started.
+◇ Test passesTheTrimmedNoteToTheRepository() started.
+◇ Test rejectsAnItemThatIsNotThere() started.
+◇ Test replyingAddsYourMessageTrimmedAndAcknowledges() started.
+◇ Test countsTheItemsOnceTodayHasLoaded() started.
+◇ Test incidentsAndThresholdsCannotBeRespondedTo() started.
+◇ Test acknowledgingEscalationsSticks() started.
+◇ Test anEmptyReplyIsRefused() started.
+◇ Test escalationsSurviveReopeningTheDatabaseFile() started.
+◇ Test escalatingChangesTheItemForEveryObserver() started.
+◇ Test theHeadsAcknowledgementAndReplyReachTheManager() started.
+◇ Test reportsWhenTheSourceCannotBeReached() started.
+◇ Test theManagersReplyReachesTheHeadWithoutAcknowledging() started.
+◇ Test eachManagerSeesOnlyTheirOwnEscalations() started.
+◇ Test theManagersEscalationReachesTheHeadOfEngineering() started.
+◇ Test unknownItemsAndFailuresAreMapped() started.
+◇ Test escalatingSomethingUnknownFails() started.
+◇ Test twoManagersCanEscalateTheSameItem() started.
+◇ Test loadsAfterTheFirstObserverArrives() started.
+◇ Test theHeadSeesEscalationsLongestWaitingFirst() started.
+◇ Test teamsAreListedAlphabeticallyAndNeverRanked() started.
+◇ Test aHeadOfEngineeringCannotAnswerSomeoneElsesEscalation() started.
+◇ Test listsWhatNeedsTheHeadOfEngineeringAndEveryTeam() started.
+◇ Test refusesAnItemThatIsNotThere() started.
+◇ Test mapsRepositoryErrors() started.
+◇ Test refusesAnItemThatWasNeverEscalated() started.
+◇ Test passesTheTrimmedReplyOn() started.
+◇ Test refusesAnEmptyReply() started.
+✔ Test tonesFollowTheThresholds() passed after 0.001 seconds.
+✔ Test passesTheTrimmedNoteToTheRepository() passed after 0.001 seconds.
+✔ Test rejectsAnItemThatIsNotThere() passed after 0.001 seconds.
+✔ Test reportsWhenTheSourceCannotBeReached() passed after 0.001 seconds.
+✔ Test passesTheTrimmedReplyOn() passed after 0.001 seconds.
+✔ Test refusesAnEmptyReply() passed after 0.001 seconds.
+✔ Test refusesAnItemThatIsNotThere() passed after 0.001 seconds.
+✔ Test refusesAnItemThatWasNeverEscalated() passed after 0.001 seconds.
+✔ Test mapsRepositoryErrors() passed after 0.001 seconds.
+✔ Test anEmptyReplyIsRefused() passed after 0.002 seconds.
+✔ Test rejectsAnItemThatIsAlreadyEscalated() passed after 0.001 seconds.
+✔ Test countsTheItemsOnceTodayHasLoaded() passed after 0.002 seconds.
+✔ Suite TeamGlanceTests passed after 0.002 seconds.
+✔ Suite ReplyToEscalationTests passed after 0.002 seconds.
+✔ Suite EscalateItemTests passed after 0.002 seconds.
+✔ Test teamsAreListedAlphabeticallyAndNeverRanked() passed after 0.003 seconds.
+✔ Test theHeadSeesEscalationsLongestWaitingFirst() passed after 0.003 seconds.
+✔ Test loadsAfterTheFirstObserverArrives() passed after 0.003 seconds.
+✔ Test aHeadOfEngineeringCannotAnswerSomeoneElsesEscalation() passed after 0.003 seconds.
+✔ Suite ObserveAttentionCountTests passed after 0.003 seconds.
+✘ Test incidentsAndThresholdsCannotBeRespondedTo() recorded an issue at TodayRollupTests.swift:90:15: Expectation failed: expected error ".notAnEscalation" of type HeadItemActionError, but ".notFound" of type HeadItemActionError was thrown instead
+↳ HeadItemActionError.notAnEscalation → .notFound
+✔ Test theHeadsAcknowledgementAndReplyReachTheManager() passed after 0.003 seconds.
+✔ Test listsWhatNeedsTheHeadOfEngineeringAndEveryTeam() passed after 0.003 seconds.
+✔ Test eachManagerSeesOnlyTheirOwnEscalations() passed after 0.003 seconds.
+✔ Test acknowledgingEscalationsSticks() passed after 0.003 seconds.
+✘ Test theManagersEscalationReachesTheHeadOfEngineering() recorded an issue at TodayRollupTests.swift:128:9: Expectation failed: item.level == .escalated && item.thread.map(\.text) == ["Need help"] && !item.isAcknowledged
+↳ item.level == .escalated && item.thread.map(\.text) == ["Need help"] && !item.isAcknowledged → false
+↳   item.level == .escalated && item.thread.map(\.text) == ["Need help"] → false
+↳   !item.isAcknowledged → <not evaluated>
+✘ Test theManagersReplyReachesTheHeadWithoutAcknowledging() recorded an issue at TodayRollupTests.swift:147:9: Expectation failed: item.thread.last?.author == .manager("Sam Okafor") && !item.isAcknowledged
+↳ item.thread.last?.author == .manager("Sam Okafor") && !item.isAcknowledged → false
+↳   item.thread.last?.author == .manager("Sam Okafor") → false
+↳   !item.isAcknowledged → <not evaluated>
+✔ Test escalatingSomethingUnknownFails() passed after 0.003 seconds.
+✘ Test theManagersEscalationReachesTheHeadOfEngineering() failed after 0.003 seconds with 1 issue.
+✔ Suite LoadTodayRollupTests passed after 0.004 seconds.
+✔ Test escalatingChangesTheItemForEveryObserver() passed after 0.003 seconds.
+✘ Test theManagersReplyReachesTheHeadWithoutAcknowledging() failed after 0.004 seconds with 1 issue.
+✔ Test replyingAddsYourMessageTrimmedAndAcknowledges() passed after 0.004 seconds.
+✔ Suite SampleTodayRepositoryTests passed after 0.004 seconds.
+✔ Test unknownItemsAndFailuresAreMapped() passed after 0.004 seconds.
+✔ Test twoManagersCanEscalateTheSameItem() passed after 0.004 seconds.
+✘ Test incidentsAndThresholdsCannotBeRespondedTo() recorded an issue at TodayRollupTests.swift:93:15: Expectation failed: expected error ".notAnEscalation" of type HeadItemActionError, but ".notFound" of type HeadItemActionError was thrown instead
+↳ HeadItemActionError.notAnEscalation → .notFound
+✘ Test incidentsAndThresholdsCannotBeRespondedTo() failed after 0.004 seconds with 2 issues.
+✘ Suite HeadItemActionUseCaseTests failed after 0.004 seconds with 2 issues.
+✔ Test escalationsSurviveReopeningTheDatabaseFile() passed after 0.010 seconds.
+✘ Suite SharedEscalationTests failed after 0.011 seconds with 2 issues.
+✘ Test run with 29 tests in 8 suites failed after 0.011 seconds with 4 issues.
+Note: Some test targets reported failures:
+  - TodayComponentTests (Swift Testing)

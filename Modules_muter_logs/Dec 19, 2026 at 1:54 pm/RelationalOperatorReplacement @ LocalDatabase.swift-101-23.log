@@ -1,0 +1,29 @@
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite LocalDatabaseTests started.
+◇ Test aFailingMigrationChangesNothing() started.
+◇ Test storesAndReadsEveryKindOfValue() started.
+◇ Test migrationsRunOnceAndOnlyTheNewStepsRunLater() started.
+◇ Test oneTimeSetupRunsOnceForManyCallers() started.
+◇ Test aTransactionHappensAllOrNothing() started.
+◇ Test aFileKeepsItsDataBetweenOpens() started.
+◇ Test modulesKeepSeparateVersions() started.
+✔ Test oneTimeSetupRunsOnceForManyCallers() passed after 0.001 seconds.
+✘ Test aFailingMigrationChangesNothing() recorded an issue at LocalDatabaseTests.swift:25:15: Expectation failed: an error was expected but none was thrown
+↳ LocalStoreError.self → <not evaluated>
+✘ Test modulesKeepSeparateVersions() recorded an issue at LocalDatabaseTests.swift:32:6: Caught error: .statementFailed("no such table: a")
+✘ Test storesAndReadsEveryKindOfValue() recorded an issue at LocalDatabaseTests.swift:7:6: Caught error: .statementFailed("no such table: t")
+✘ Test aFailingMigrationChangesNothing() failed after 0.002 seconds with 1 issue.
+✘ Test modulesKeepSeparateVersions() failed after 0.001 seconds with 1 issue.
+✘ Test storesAndReadsEveryKindOfValue() failed after 0.002 seconds with 1 issue.
+✘ Test aTransactionHappensAllOrNothing() recorded an issue at LocalDatabaseTests.swift:40:6: Caught error: .statementFailed("no such table: t")
+✘ Test migrationsRunOnceAndOnlyTheNewStepsRunLater() recorded an issue at LocalDatabaseTests.swift:15:6: Caught error: .statementFailed("no such table: t")
+✘ Test aTransactionHappensAllOrNothing() failed after 0.002 seconds with 1 issue.
+✘ Test migrationsRunOnceAndOnlyTheNewStepsRunLater() failed after 0.002 seconds with 1 issue.
+✘ Test aFileKeepsItsDataBetweenOpens() recorded an issue at LocalDatabaseTests.swift:49:6: Caught error: .statementFailed("no such table: t")
+✘ Test aFileKeepsItsDataBetweenOpens() failed after 0.006 seconds with 1 issue.
+✘ Suite LocalDatabaseTests failed after 0.006 seconds with 6 issues.
+✘ Test run with 7 tests in 1 suite failed after 0.007 seconds with 6 issues.
+Note: Some test targets reported failures:
+  - LocalStoreTests (Swift Testing)

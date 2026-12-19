@@ -1,0 +1,247 @@
+Fetching https://github.com/swiftlang/swift-syntax from cache
+Fetching https://github.com/pointfreeco/swift-custom-dump from cache
+Fetching https://github.com/pointfreeco/swift-snapshot-testing from cache
+Fetching https://github.com/pointfreeco/swift-issue-reporting from cache
+Fetched https://github.com/pointfreeco/swift-snapshot-testing from cache (0.03s)
+Fetched https://github.com/pointfreeco/swift-issue-reporting from cache (0.03s)
+Fetched https://github.com/pointfreeco/swift-custom-dump from cache (0.03s)
+Fetched https://github.com/swiftlang/swift-syntax from cache (0.04s)
+Creating working copy for https://github.com/swiftlang/swift-syntax
+Creating working copy for https://github.com/pointfreeco/swift-issue-reporting
+Creating working copy for https://github.com/pointfreeco/swift-snapshot-testing
+Creating working copy for https://github.com/pointfreeco/swift-custom-dump
+Working copy of https://github.com/pointfreeco/swift-custom-dump resolved at 1.7.3
+Working copy of https://github.com/pointfreeco/swift-issue-reporting resolved at 2.1.2
+Working copy of https://github.com/pointfreeco/swift-snapshot-testing resolved at 1.19.7
+Working copy of https://github.com/swiftlang/swift-syntax resolved at 604.0.0
+warning: 'modules_mutated': found 24 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/accountRows.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/accountRows.light.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/actionRows.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/actionRows.light.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/attentionRows.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/attentionRows.light.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/badges.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/badges.light.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/barChart.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/barChart.light.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/buttons.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/buttons.light.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/messagesAndLoading.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/messagesAndLoading.light.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/objective.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/objective.light.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/sidebarFooter.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/sidebarFooter.light.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/stats.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/stats.light.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/statusText.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/statusText.light.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/thread.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/thread.light.png
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 2532]
+[Planning 1759 / 2532]
+[Planning deferred tasks]
+[Constructing 1335 / 5479]
+[115 / 1231] RisksUITests-product
+[526 / 1231]
+[570 / 1231] Modules_ServiceUI
+[595 / 1231] Modules_EngineeringUI
+[598 / 1231] Modules_DesignSystem
+[603 / 1231]
+[609 / 1239]
+[611 / 1239] EMCore
+[623 / 1245]
+[626 / 1281]
+[632 / 1292]
+[636 / 1361] SnapshotTesting
+[643 / 1466]
+[651 / 1480]
+[661 / 1502]
+[670 / 1502]
+[674 / 1502]
+[675 / 1502]
+[681 / 1502]
+[688 / 1502]
+[692 / 1502]
+[696 / 1502]
+[705 / 1502]
+[711 / 1502]
+[714 / 1502]
+[719 / 1502]
+[721 / 1502]
+[722 / 1502]
+[723 / 1502]
+[733 / 1502] ServiceComponent
+[735 / 1502] RisksComponent
+[739 / 1502] ServiceComponent
+[758 / 1502] PeopleComponent
+[772 / 1502] GoalsComponent
+[797 / 1502]
+[799 / 1502]
+[803 / 1502]
+[806 / 1502]
+[814 / 1502]
+[823 / 1502]
+[825 / 1502] ServiceComponent
+[833 / 1502]
+[836 / 1502] ServiceComponent
+[843 / 1502] SecurityComponent
+[850 / 1502]
+[857 / 1502] RisksComponent
+[865 / 1502] SecurityComponent
+[869 / 1502] RisksComponent
+[876 / 1502] RisksComponent
+[879 / 1502] LocalStore-product
+[884 / 1502] GoalsComponent
+[892 / 1502] FinanceComponent
+[898 / 1502] EngineeringComponent
+[905 / 1502]
+[909 / 1502] EngineeringComponent
+[915 / 1502]
+[919 / 1502]
+[927 / 1502] EngineeringComponent
+[937 / 1502] ServiceUI
+[940 / 1502] SnapshotTesting
+[941 / 1502] SnapshotTesting
+[954 / 1502] ServiceUI
+[955 / 1502] DesignSystem-product
+[956 / 1502] SnapshotTesting
+[966 / 1502] EngineeringComponent
+[997 / 1505] RisksUI
+[1005 / 1510] ServiceComponentTests-product
+[1009 / 1511] SecurityComponentTests-product
+[1012 / 1528] TodayComponent
+[1015 / 1534] RisksUI
+[1035 / 1586] ServiceUI
+[1037 / 1586] TodayUI
+[1050 / 1586] GoalsUI
+[1056 / 1586] SnapshotTesting
+[1080 / 1586] ServiceUI
+[1091 / 1586] ServiceUI
+[1100 / 1586] SessionComponent
+[1102 / 1586] ServiceUITests-product
+[1108 / 1586] SecurityUI
+[1112 / 1586] SecurityUI
+[1114 / 1586] SecurityComponentTests-product
+[1120 / 1586] RisksUITests-product
+[1125 / 1586] SecurityUI
+[1131 / 1586] PeopleUI
+[1132 / 1586] PeopleUI
+[1137 / 1586] PeopleUI
+[1139 / 1586] GoalsUI
+[1141 / 1586] RisksUI
+[1147 / 1586]
+[1165 / 1587] RisksComponentTests-product
+[1179 / 1589] PeopleComponentTests-product
+[1185 / 1593] PeopleComponent-product
+[1188 / 1593] TodayComponent
+[1191 / 1593]
+[1195 / 1594] GoalsUI
+[1204 / 1598] RisksComponentTests-product
+[1206 / 1602] PeopleComponentTests-product
+[1207 / 1613] TodayUI
+[1218 / 1626] PeopleComponentTests-product
+[1226 / 1662] FinanceUI
+[1229 / 1662] LocalStoreTests-product
+[1237 / 1662] DeliveryUI
+[1255 / 1662] TodayUI
+[1257 / 1662] TodayComponentTests-product
+[1264 / 1662] TodayUI
+[1270 / 1662] FinanceUI
+[1285 / 1662] NavigationUI
+[1288 / 1662] NavigationUI
+[1291 / 1662] LocalStoreTests-product
+[1298 / 1662] FinanceUI
+[1299 / 1662] NavigationUI
+[1302 / 1662] FinanceUI
+[1305 / 1662] EngineeringUI
+[1310 / 1662] FinanceUI
+[1316 / 1662] TodayComponentTests-product
+[1318 / 1662] EngineeringUITests-product
+[1324 / 1662] DeliveryUI
+[1325 / 1662] DeliveryUI
+[1331 / 1662]
+[1344 / 1663]
+[1357 / 1664]
+[1371 / 1667] EngineeringComponent-product
+[1376 / 1667] PeopleUI
+[1391 / 1671] TodayUITests-product
+[1399 / 1673] ServiceUITests-product
+[1405 / 1676] SessionComponentTests-product
+[1414 / 1691] GoalsComponentTests-product
+[1420 / 1691] GoalsComponentTests-product
+[1432 / 1691] FinanceComponentTests-product
+[1436 / 1696] TodayUITests-product
+[1448 / 1725] ServiceUITests-product
+[1453 / 1725]
+[1462 / 1725] ServiceUITests-product
+[1473 / 1725] SessionComponentTests-product
+[1479 / 1725]
+[1485 / 1725] FinanceComponentTests-product
+[1488 / 1725] ActionsComponent
+[1491 / 1725] DesignSystemTests-product
+[1494 / 1725] DesignSystemTests-product
+[1497 / 1725] DesignSystemTests-product
+[1513 / 1726] SecurityUITests-product
+[1533 / 1727]
+[1543 / 1729]
+[1548 / 1730]
+[1554 / 1730] GoalsComponentTests-product
+[1559 / 1731]
+[1561 / 1736] SecurityUITests-product
+[1562 / 1736] SecurityUITests-product
+[1562 / 1736] ServiceUITests-product
+[1565 / 1745] PeopleUITests-product
+[1569 / 1752] SecurityUITests-product
+[1580 / 1757] RisksUITests-product
+[1594 / 1757] PeopleUITests-product
+[1607 / 1757] FinanceUITests-product
+[1619 / 1757] FinanceUITests-product
+[1630 / 1757]
+[1637 / 1758] FinanceUI-product
+[1645 / 1758] TodayUITests-product
+[1647 / 1758] FinanceUI-product
+[1652 / 1759] DeliveryUI
+[1659 / 1760]
+[1673 / 1762] ActionsComponentTests-product
+[1673 / 1762] EngineeringUITests-product
+[1676 / 1767] EngineeringUITests-product
+[1678 / 1771] PeopleUITests-product
+[1684 / 1771] EngineeringUITests-product
+[1691 / 1782] ActionsComponentTests-product
+[1697 / 1787] DeliveryComponentTests-product
+[1702 / 1787] ActionsComponentTests-product
+[1713 / 1787] EngineeringUITests-product
+[1726 / 1787] ActionsUITests-product
+[1728 / 1787]
+[1736 / 1787] GoalsUITests-product
+[1747 / 1787] FinanceUITests-product
+[1752 / 1787] ActionsUI
+[1764 / 1788] EngineeringUITests-product
+[1766 / 1788] DeliveryUITests-product
+[1774 / 1792] ActionsUITests-product
+[1781 / 1792] ActionsUITests-product
+[1783 / 1792] ActionsComponentTests-product
+[1787 / 1792] ActionsUITests-product
+Build complete! (30.00 secs)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite SessionTests started.
+◇ Test anUnknownAccountCannotSignIn() started.
+◇ Test nobodyIsSignedInAtFirst() started.
+◇ Test signingInIsRememberedAndSigningOutForgetsIt() started.
+◇ Test managersReportToTheHeadAndTheHeadToNobody() started.
+◇ Test theSignInSurvivesReopeningTheDatabase() started.
+◇ Test listsTheTestAccountsWithManagersFirst() started.
+✔ Test nobodyIsSignedInAtFirst() passed after 0.001 seconds.
+✔ Test listsTheTestAccountsWithManagersFirst() passed after 0.002 seconds.
+✔ Test managersReportToTheHeadAndTheHeadToNobody() passed after 0.002 seconds.
+✔ Test signingInIsRememberedAndSigningOutForgetsIt() passed after 0.002 seconds.
+✔ Test theSignInSurvivesReopeningTheDatabase() passed after 0.002 seconds.
+✔ Test anUnknownAccountCannotSignIn() passed after 0.002 seconds.
+✔ Suite SessionTests passed after 0.002 seconds.
+✔ Test run with 6 tests in 1 suite passed after 0.002 seconds.

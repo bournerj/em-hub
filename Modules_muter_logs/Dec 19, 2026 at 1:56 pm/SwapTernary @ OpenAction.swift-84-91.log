@@ -1,0 +1,51 @@
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite LocalActionsTests started.
+◇ Suite LoadActionsTests started.
+◇ Suite OpenActionTests started.
+◇ Suite CompleteActionTests started.
+◇ Test completionSurvivesReopeningTheDatabaseFile() started.
+◇ Test returnsActionsSoonestFirstAndGroupedByDueDate() started.
+◇ Test headOfEngineeringGetsTheirOwnList() started.
+◇ Test groupsFollowTheDueDate() started.
+◇ Test mapsRepositoryErrors() started.
+◇ Test completingAnUnknownActionFails() started.
+◇ Test overdueIsUrgentAndTodayNeedsAttention() started.
+◇ Test completedActionsLeaveTheList() started.
+◇ Test completingTwiceFailsTheSecondTime() started.
+◇ Test dueDatesAreWorkedOutFromToday() started.
+◇ Test eachAccountHasItsOwnList() started.
+◇ Test completingTwiceOrSomethingUnknownIsNotFound() started.
+◇ Test twoAccountsCompleteTheirOwnCopiesIndependently() started.
+◇ Test mapsRepositoryErrors() started.
+◇ Test completedActionsAreKeptWithWhenTheyWereDone() started.
+✔ Test groupsFollowTheDueDate() passed after 0.003 seconds.
+✔ Test mapsRepositoryErrors() passed after 0.003 seconds.
+✔ Test mapsRepositoryErrors() passed after 0.003 seconds.
+✔ Test overdueIsUrgentAndTodayNeedsAttention() passed after 0.003 seconds.
+✔ Suite OpenActionTests passed after 0.005 seconds.
+✔ Test completedActionsAreKeptWithWhenTheyWereDone() passed after 0.014 seconds.
+✔ Test completingAnUnknownActionFails() passed after 0.014 seconds.
+✔ Test completingTwiceFailsTheSecondTime() passed after 0.014 seconds.
+✔ Test headOfEngineeringGetsTheirOwnList() passed after 0.014 seconds.
+✔ Test dueDatesAreWorkedOutFromToday() passed after 0.014 seconds.
+✔ Test completingTwiceOrSomethingUnknownIsNotFound() passed after 0.014 seconds.
+✔ Test twoAccountsCompleteTheirOwnCopiesIndependently() passed after 0.014 seconds.
+✔ Test completedActionsLeaveTheList() passed after 0.014 seconds.
+✔ Suite CompleteActionTests passed after 0.015 seconds.
+✔ Test eachAccountHasItsOwnList() passed after 0.015 seconds.
+✘ Test returnsActionsSoonestFirstAndGroupedByDueDate() recorded an issue at ActionsUseCaseTests.swift:27:9: Expectation failed: overview.sections.map(\.group) == [.today, .thisWeek, .later]
+↳ overview.sections.map(\.group) == [.today, .thisWeek, .later] → false
+↳   overview.sections.map(\.group) → []
+↳   [.today, .thisWeek, .later] → [ActionsComponent.ActionGroup.today, ActionsComponent.ActionGroup.thisWeek, ActionsComponent.ActionGroup.later]
+✘ Test returnsActionsSoonestFirstAndGroupedByDueDate() recorded an issue at ActionsUseCaseTests.swift:28:9: Expectation failed: overview.sections.map(\.actions.count) == [2, 2, 1]
+↳ overview.sections.map(\.actions.count) == [2, 2, 1] → false
+↳   overview.sections.map(\.actions.count) → []
+✘ Test returnsActionsSoonestFirstAndGroupedByDueDate() failed after 0.015 seconds with 2 issues.
+✘ Suite LoadActionsTests failed after 0.015 seconds with 2 issues.
+✔ Test completionSurvivesReopeningTheDatabaseFile() passed after 0.021 seconds.
+✔ Suite LocalActionsTests passed after 0.021 seconds.
+✘ Test run with 15 tests in 4 suites failed after 0.021 seconds with 2 issues.
+Note: Some test targets reported failures:
+  - ActionsComponentTests (Swift Testing)

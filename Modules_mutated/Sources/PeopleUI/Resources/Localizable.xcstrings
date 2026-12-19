@@ -1,0 +1,1278 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "people.action.line": {
+      "comment": "An open action with its date. The first %@ is what to do, the second the date such as '21 Dec'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@"
+          }
+        }
+      }
+    },
+    "people.action.try_again": {
+      "comment": "Button that tries loading again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        }
+      }
+    },
+    "people.column.by": {
+      "comment": "Column heading: the month a goal should be reached.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By"
+          }
+        }
+      }
+    },
+    "people.column.candidates": {
+      "comment": "Column heading: how many candidates are at a stage.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Candidates"
+          }
+        }
+      }
+    },
+    "people.column.capacity": {
+      "comment": "Column heading: how much of normal capacity a team has next fortnight.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capacity"
+          }
+        }
+      }
+    },
+    "people.column.critical_role": {
+      "comment": "Column heading: a role the team cannot do without.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Critical role"
+          }
+        }
+      }
+    },
+    "people.column.critical_roles_without_successor": {
+      "comment": "Column heading: how many of a team's critical roles have no successor named.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Critical roles without a successor"
+          }
+        }
+      }
+    },
+    "people.column.date": {
+      "comment": "Column heading: a date.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date"
+          }
+        }
+      }
+    },
+    "people.column.goal": {
+      "comment": "Column heading: a goal.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goal"
+          }
+        }
+      }
+    },
+    "people.column.growth_goal": {
+      "comment": "Column heading: what a person is working to get better at.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Growth goal"
+          }
+        }
+      }
+    },
+    "people.column.item": {
+      "comment": "Column heading: a piece of work.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Item"
+          }
+        }
+      }
+    },
+    "people.column.last_one_to_one": {
+      "comment": "Column heading: the date of the last one-to-one meeting.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last 1:1"
+          }
+        }
+      }
+    },
+    "people.column.leave": {
+      "comment": "Column heading: the next time off a person has booked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave"
+          }
+        }
+      }
+    },
+    "people.column.name": {
+      "comment": "Column heading: a person's name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+      }
+    },
+    "people.column.note": {
+      "comment": "Column heading: a note.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note"
+          }
+        }
+      }
+    },
+    "people.column.open_roles": {
+      "comment": "Column heading: how many jobs in a team are not filled.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open roles"
+          }
+        }
+      }
+    },
+    "people.column.ready": {
+      "comment": "Column heading: how long until the successor is ready.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready"
+          }
+        }
+      }
+    },
+    "people.column.role": {
+      "comment": "Column heading: a person's job title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Role"
+          }
+        }
+      }
+    },
+    "people.column.size": {
+      "comment": "Column heading: how many people are in a team.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Size"
+          }
+        }
+      }
+    },
+    "people.column.specialism": {
+      "comment": "Column heading: the area a person knows best.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Specialism"
+          }
+        }
+      }
+    },
+    "people.column.specialisms": {
+      "comment": "Column heading: the areas a team knows best.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Specialisms"
+          }
+        }
+      }
+    },
+    "people.column.stage": {
+      "comment": "Column heading: a stage of hiring.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stage"
+          }
+        }
+      }
+    },
+    "people.column.status": {
+      "comment": "Column heading: how a goal or a piece of work is going.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status"
+          }
+        }
+      }
+    },
+    "people.column.successor": {
+      "comment": "Column heading: the person who could take over the role.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Successor"
+          }
+        }
+      }
+    },
+    "people.column.team": {
+      "comment": "Column heading: a team.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Team"
+          }
+        }
+      }
+    },
+    "people.date.range": {
+      "comment": "A range of dates. The first %@ is the start, such as '22', the second the end, such as '31 Dec'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ to %@"
+          }
+        }
+      }
+    },
+    "people.error.load_failed": {
+      "comment": "Shown when the People screen could not load.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load People."
+          }
+        }
+      }
+    },
+    "people.error.not_permitted": {
+      "comment": "Shown instead of the People screen to anyone who is not the engineering manager. Personal information is kept out of every other view.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personal information is only visible to the engineering manager."
+          }
+        }
+      }
+    },
+    "people.fact.also_knows": {
+      "comment": "Label of a line of detail: other areas the person knows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Also knows"
+          }
+        }
+      }
+    },
+    "people.fact.on_call": {
+      "comment": "Label of a line of detail: when the person is next on call.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On call"
+          }
+        }
+      }
+    },
+    "people.fact.on_call_from": {
+      "comment": "The person is on call from a date. %@ is the date such as '21 December'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From %@"
+          }
+        }
+      }
+    },
+    "people.fact.specialism": {
+      "comment": "Label of a line of detail: the area the person knows best.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Specialism"
+          }
+        }
+      }
+    },
+    "people.fact.succession": {
+      "comment": "Label of a line of detail: whether the person is named to take over a critical role.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Succession"
+          }
+        }
+      }
+    },
+    "people.fact.succession_not_named": {
+      "comment": "The person is not named to take over any critical role.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not a named successor"
+          }
+        }
+      }
+    },
+    "people.fact.succession_successor": {
+      "comment": "The person is named to take over a critical role. %@ is the role such as 'Platform technical lead'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Successor for %@"
+          }
+        }
+      }
+    },
+    "people.goal.done": {
+      "comment": "Status of a goal: it has been reached.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "people.goal.due": {
+      "comment": "Status of a goal: it is due now.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Due"
+          }
+        }
+      }
+    },
+    "people.goal.not_started": {
+      "comment": "Status of a goal: nothing has been done yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not started"
+          }
+        }
+      }
+    },
+    "people.goal.on_track": {
+      "comment": "Status of a goal: it is going as planned.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On track"
+          }
+        }
+      }
+    },
+    "people.leave.none": {
+      "comment": "Shown when a person has no leave booked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None"
+          }
+        }
+      }
+    },
+    "people.loading.screen": {
+      "comment": "Shown with a spinner while the People screen loads.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading people"
+          }
+        }
+      }
+    },
+    "people.meta.growth_plan": {
+      "comment": "Beside a heading: when the plan was agreed. %@ is a date such as '14 October'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agreed %@"
+          }
+        }
+      }
+    },
+    "people.meta.headcount_and_skills": {
+      "comment": "Beside a heading: the table shows how many people are in a team and what they know.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Headcount and skills"
+          }
+        }
+      }
+    },
+    "people.meta.no_names": {
+      "comment": "Beside a heading: the table never shows names, candidates or notes.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No names, candidates or notes"
+          }
+        }
+      }
+    },
+    "people.meta.notes": {
+      "comment": "Beside a heading: these notes are private.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only you can see these"
+          }
+        }
+      }
+    },
+    "people.meta.succession": {
+      "comment": "Beside a heading: the names in this table are never shown to anyone else.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Names never leave this view"
+          }
+        }
+      }
+    },
+    "people.meta.work": {
+      "comment": "Beside a heading: where the list comes from.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From Jira and GitHub"
+          }
+        }
+      }
+    },
+    "people.metric.candidates": {
+      "comment": "Name of a people figure: how many candidates are in the hiring pipeline across teams. Shown above its number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Candidates in pipeline"
+          }
+        }
+      }
+    },
+    "people.metric.capacity_next_fortnight": {
+      "comment": "Name of a people figure: how much of normal capacity is available over the next two weeks. Shown above its percentage.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capacity next fortnight"
+          }
+        }
+      }
+    },
+    "people.metric.capacity_next_sprint": {
+      "comment": "Name of a people figure: how much of the team's working time is available next sprint, after leave. Shown above its percentage.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capacity next sprint"
+          }
+        }
+      }
+    },
+    "people.metric.engineers": {
+      "comment": "Name of a people figure: how many engineers there are across teams. Shown above its number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engineers"
+          }
+        }
+      }
+    },
+    "people.metric.hiring": {
+      "comment": "Name of a people figure: how many candidates are being interviewed. Shown above its number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiring"
+          }
+        }
+      }
+    },
+    "people.metric.reviews_due": {
+      "comment": "Name of a people figure: how many performance or probation reviews are due. Shown above its number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reviews due"
+          }
+        }
+      }
+    },
+    "people.metric.single_points_of_knowledge": {
+      "comment": "Name of a people figure: how many parts of the system only one person understands. Shown above its number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Single points of knowledge"
+          }
+        }
+      }
+    },
+    "people.metric.succession_gaps": {
+      "comment": "Name of a people figure: how many critical roles have no successor named. Shown above its number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Succession gaps"
+          }
+        }
+      }
+    },
+    "people.metric.team_size": {
+      "comment": "Name of a people figure: how many people are in the team. Shown above its number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Team size"
+          }
+        }
+      }
+    },
+    "people.note.across_teams": {
+      "comment": "Under the succession gaps figure: how many teams have a gap. %lld is the number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Across %lld team"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Across %lld teams"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "people.note.ago": {
+      "comment": "Under a date: how long ago it was. %@ is a duration such as '3 weeks'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ago"
+          }
+        }
+      }
+    },
+    "people.note.at_interview": {
+      "comment": "Under the hiring figure: it counts candidates at the interview stage.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Candidates at interview"
+          }
+        }
+      }
+    },
+    "people.note.at_offer": {
+      "comment": "Under the candidates figure: how many have been made an offer. %lld is the number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld at offer"
+          }
+        }
+      }
+    },
+    "people.note.holiday": {
+      "comment": "Under the capacity: why it is lower. %@ is the holiday, such as 'Christmas'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Holiday over %@"
+          }
+        }
+      }
+    },
+    "people.note.joined": {
+      "comment": "Under how long a person has been in the team. %@ is the month they joined, such as 'July'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joined %@"
+          }
+        }
+      }
+    },
+    "people.note.leave_booked": {
+      "comment": "Under the leave left: how many days are already booked. %lld is the number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld day booked"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld days booked"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "people.note.no_leave_booked": {
+      "comment": "Under the leave left: no leave is booked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None booked"
+          }
+        }
+      }
+    },
+    "people.note.none": {
+      "comment": "Under a figure of zero.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None"
+          }
+        }
+      }
+    },
+    "people.note.open_roles": {
+      "comment": "Under the team size, and beside the hiring heading: how many jobs are not filled. %lld is the number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld open role"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld open roles"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "people.note.review": {
+      "comment": "Under the reviews due: the kind of review and its date. The first %@ is the kind such as 'Probation', the second the date such as '21 Dec'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@"
+          }
+        }
+      }
+    },
+    "people.note.write_up_not_started": {
+      "comment": "Under the probation review date: the written review has not been started.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write-up not started"
+          }
+        }
+      }
+    },
+    "people.note.write_up_started": {
+      "comment": "Under the probation review date: the written review has been started.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write-up started"
+          }
+        }
+      }
+    },
+    "people.panel.title": {
+      "comment": "Title of the panel beside a person's page. %@ is their first name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actions for %@"
+          }
+        }
+      }
+    },
+    "people.private_to_you": {
+      "comment": "Reminder that what is on screen can only be seen by the engineering manager. Used beside the People title, beside a table heading and at the top of a person's panel.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private to you"
+          }
+        }
+      }
+    },
+    "people.record.error_load_failed": {
+      "comment": "Shown when a person's record could not load.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load this person."
+          }
+        }
+      }
+    },
+    "people.record.error_not_found": {
+      "comment": "Shown when the person is no longer in the team.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This person is no longer in the team."
+          }
+        }
+      }
+    },
+    "people.record.loading": {
+      "comment": "Shown with a spinner while a person's record loads.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading person"
+          }
+        }
+      }
+    },
+    "people.record.metric.in_the_team": {
+      "comment": "Name of a figure on a person's page: how long they have been in the team.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the team"
+          }
+        }
+      }
+    },
+    "people.record.metric.last_one_to_one": {
+      "comment": "Name of a figure on a person's page: the date of the last one-to-one meeting.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last 1:1"
+          }
+        }
+      }
+    },
+    "people.record.metric.leave_left": {
+      "comment": "Name of a figure on a person's page: how many days of leave they have not used.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave left"
+          }
+        }
+      }
+    },
+    "people.record.metric.probation_review": {
+      "comment": "Name of a figure on a person's page: the date their probation review is due.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probation review"
+          }
+        }
+      }
+    },
+    "people.record.subtitle": {
+      "comment": "Beside a person's name. The first %@ is their job title, the second their GitHub handle without the @.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · @%@"
+          }
+        }
+      }
+    },
+    "people.record.value.days": {
+      "comment": "A length of time in days. %lld is the number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld day"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld days"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "people.record.value.months": {
+      "comment": "A length of time in months. %lld is the number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld month"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld months"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "people.review.probation": {
+      "comment": "A kind of review: the one at the end of a new starter's probation period.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probation"
+          }
+        }
+      }
+    },
+    "people.section.gaps": {
+      "comment": "Heading of the table of teams with critical roles that have no successor.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Succession gaps"
+          }
+        }
+      }
+    },
+    "people.section.growth_plan": {
+      "comment": "Heading of the table of goals a person is working towards.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Growth plan"
+          }
+        }
+      }
+    },
+    "people.section.hiring": {
+      "comment": "Heading of the table of candidates at each stage of hiring.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiring"
+          }
+        }
+      }
+    },
+    "people.section.notes": {
+      "comment": "Heading of the table of notes from one-to-one meetings.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1:1 notes"
+          }
+        }
+      }
+    },
+    "people.section.open_actions": {
+      "comment": "Heading of the list of things the manager has agreed to do for a person.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open actions"
+          }
+        }
+      }
+    },
+    "people.section.people": {
+      "comment": "Heading of the table of people in the team.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "People"
+          }
+        }
+      }
+    },
+    "people.section.succession": {
+      "comment": "Heading of the table of who could take over each critical role.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Succession"
+          }
+        }
+      }
+    },
+    "people.section.teams": {
+      "comment": "Heading of the table of teams with their size and skills.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teams"
+          }
+        }
+      }
+    },
+    "people.section.work": {
+      "comment": "Heading of the table of what a person is working on now.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current work"
+          }
+        }
+      }
+    },
+    "people.stage.interview": {
+      "comment": "A stage of hiring: the candidate is being interviewed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interview"
+          }
+        }
+      }
+    },
+    "people.stage.offer": {
+      "comment": "A stage of hiring: the candidate has been offered the job.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offer"
+          }
+        }
+      }
+    },
+    "people.stage.screening": {
+      "comment": "A stage of hiring: the first check of a candidate.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screening"
+          }
+        }
+      }
+    },
+    "people.subtitle.rollup": {
+      "comment": "Short description beside the People title for the Head of Engineering: only totals are shown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Totals only"
+          }
+        }
+      }
+    },
+    "people.succession.gap": {
+      "comment": "Shown when a role has nobody ready to take it over.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gap"
+          }
+        }
+      }
+    },
+    "people.succession.none": {
+      "comment": "Shown when nobody is named to take over a role.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None named"
+          }
+        }
+      }
+    },
+    "people.succession.ready_range": {
+      "comment": "How long until a successor is ready. The first %lld is the least number of months, the second the most.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld to %lld months"
+          }
+        }
+      }
+    },
+    "people.title": {
+      "comment": "Title of the People screen, at the top of the window.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "People"
+          }
+        }
+      }
+    },
+    "people.work.in_progress": {
+      "comment": "Status of a piece of work: someone is working on it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In progress"
+          }
+        }
+      }
+    },
+    "people.work.waiting": {
+      "comment": "Status of a piece of work: it is waiting for something. %@ is how long, such as '3 days'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting %@"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

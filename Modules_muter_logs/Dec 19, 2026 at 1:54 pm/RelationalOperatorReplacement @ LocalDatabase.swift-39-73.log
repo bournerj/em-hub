@@ -1,0 +1,26 @@
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite LocalDatabaseTests started.
+◇ Test modulesKeepSeparateVersions() started.
+◇ Test aTransactionHappensAllOrNothing() started.
+◇ Test migrationsRunOnceAndOnlyTheNewStepsRunLater() started.
+◇ Test storesAndReadsEveryKindOfValue() started.
+◇ Test aFailingMigrationChangesNothing() started.
+◇ Test aFileKeepsItsDataBetweenOpens() started.
+◇ Test oneTimeSetupRunsOnceForManyCallers() started.
+✔ Test oneTimeSetupRunsOnceForManyCallers() passed after 0.001 seconds.
+✔ Test modulesKeepSeparateVersions() passed after 0.001 seconds.
+✔ Test migrationsRunOnceAndOnlyTheNewStepsRunLater() passed after 0.001 seconds.
+✘ Test storesAndReadsEveryKindOfValue() recorded an issue at LocalDatabaseTests.swift:12:9: Expectation failed: row.text("a") == "x" && row.bool("b") && row.date("c") == Date(timeIntervalSince1970: 5) && row.text("d") == nil
+↳ row.text("a") == "x" && row.bool("b") && row.date("c") == Date(timeIntervalSince1970: 5) && row.text("d") == nil → false
+↳   row.text("a") == "x" && row.bool("b") && row.date("c") == Date(timeIntervalSince1970: 5) → false
+↳   row.text("d") == nil → <not evaluated>
+✘ Test storesAndReadsEveryKindOfValue() failed after 0.001 seconds with 1 issue.
+✔ Test aTransactionHappensAllOrNothing() passed after 0.002 seconds.
+✔ Test aFailingMigrationChangesNothing() passed after 0.002 seconds.
+✔ Test aFileKeepsItsDataBetweenOpens() passed after 0.007 seconds.
+✘ Suite LocalDatabaseTests failed after 0.008 seconds with 1 issue.
+✘ Test run with 7 tests in 1 suite failed after 0.008 seconds with 1 issue.
+Note: Some test targets reported failures:
+  - LocalStoreTests (Swift Testing)

@@ -1,0 +1,384 @@
+Fetching https://github.com/pointfreeco/swift-snapshot-testing from cache
+Fetching https://github.com/pointfreeco/swift-issue-reporting from cache
+Fetching https://github.com/pointfreeco/swift-custom-dump from cache
+Fetching https://github.com/swiftlang/swift-syntax from cache
+Fetched https://github.com/pointfreeco/swift-snapshot-testing from cache (0.02s)
+Fetched https://github.com/pointfreeco/swift-issue-reporting from cache (0.02s)
+Fetched https://github.com/pointfreeco/swift-custom-dump from cache (0.03s)
+Fetched https://github.com/swiftlang/swift-syntax from cache (0.04s)
+Creating working copy for https://github.com/pointfreeco/swift-custom-dump
+Creating working copy for https://github.com/swiftlang/swift-syntax
+Creating working copy for https://github.com/pointfreeco/swift-issue-reporting
+Creating working copy for https://github.com/pointfreeco/swift-snapshot-testing
+Working copy of https://github.com/pointfreeco/swift-snapshot-testing resolved at 1.19.7
+Working copy of https://github.com/pointfreeco/swift-custom-dump resolved at 1.7.3
+Working copy of https://github.com/pointfreeco/swift-issue-reporting resolved at 2.1.2
+Working copy of https://github.com/swiftlang/swift-syntax resolved at 604.0.0
+warning: 'modules_mutated': found 24 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/accountRows.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/accountRows.light.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/actionRows.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/actionRows.light.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/attentionRows.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/attentionRows.light.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/badges.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/badges.light.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/barChart.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/barChart.light.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/buttons.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/buttons.light.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/messagesAndLoading.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/messagesAndLoading.light.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/objective.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/objective.light.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/sidebarFooter.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/sidebarFooter.light.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/stats.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/stats.light.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/statusText.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/statusText.light.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/thread.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/thread.light.png
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 2532]
+[Planning 2133 / 2532]
+[Planning deferred tasks]
+[Constructing 1738 / 5479]
+[156 / 1231] RisksComponentTests-product
+[522 / 1231] Modules_SecurityUI
+[553 / 1231]
+[576 / 1231]
+[597 / 1231] Modules_ActionsUI
+[598 / 1231] Modules_DesignSystem
+[603 / 1231]
+[609 / 1239]
+[624 / 1246] EngineeringComponent
+[625 / 1282]
+[626 / 1282]
+[628 / 1282]
+[634 / 1362]
+[646 / 1491]
+[657 / 1491] DeliveryComponent
+[670 / 1502]
+[674 / 1502]
+[675 / 1502]
+[685 / 1502]
+[691 / 1502]
+[693 / 1502]
+[700 / 1502]
+[711 / 1502]
+[713 / 1502]
+[719 / 1502]
+[722 / 1502]
+[723 / 1502]
+[733 / 1502] LocalStore
+[779 / 1502]
+[801 / 1502] FinanceComponent
+[816 / 1502]
+[822 / 1502] ServiceComponentTests-product
+[825 / 1502]
+[826 / 1502]
+[827 / 1502]
+[828 / 1502]
+[829 / 1502]
+[830 / 1502]
+[831 / 1502]
+[840 / 1502] SecurityComponent
+[848 / 1502] SecurityComponent
+[855 / 1502] RisksComponent
+[860 / 1502] PeopleComponent
+[867 / 1502] PeopleComponent
+[873 / 1502] GoalsComponentTests-product
+[878 / 1502] FinanceComponent
+[883 / 1502] FinanceComponentTests-product
+[892 / 1502]
+[899 / 1502] EngineeringComponent
+[905 / 1502]
+[918 / 1502] DesignSystem
+[924 / 1502] SecurityUI
+[928 / 1502] DesignSystem
+[931 / 1502] SnapshotTesting
+[932 / 1502] SnapshotTesting
+[933 / 1502] SnapshotTesting
+[935 / 1502] SnapshotTesting
+[946 / 1502] DesignSystemTests-product
+[950 / 1502] DeliveryComponent
+[951 / 1502] DeliveryComponent
+[953 / 1502] DeliveryComponent
+[958 / 1502] DesignSystem
+[976 / 1502] GoalsComponent
+[990 / 1505] DesignSystemTests-product
+[998 / 1506] ServiceComponent-product
+[1004 / 1509]
+[1005 / 1509]
+[1010 / 1510] RisksComponentTests-product
+[1011 / 1511]
+[1016 / 1538] SnapshotTesting
+[1029 / 1570] SecurityUI
+[1037 / 1581] TodayComponent
+[1044 / 1581] RisksComponentTests-product
+[1053 / 1581] SnapshotTesting
+[1083 / 1581] ServiceUI
+[1099 / 1581] ServiceUI
+[1101 / 1581] ServiceComponentTests-product
+/Users/rb/code/rb/em-hub/Modules_mutated/Sources/TodayComponent/Data/Repository/EscalationStore.swift:217:48: [1;33mwarning: [1;39mimmutable value 'itemID' was never used; consider replacing with '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m215 |[0;0m         for row in rows {
+[0;36m216 |[0;0m             if __SwiftMutator.environment["EscalationStore_RemoveSideEffects_205_15_10216"] != nil {
+[0;36m217 |[0;0m             guard let id = row.text("id"), let itemID = row.text("item_id"), let title = row.text("title"),
+    [0;36m|[0;0m                                                `- [1;33mwarning: [1;39mimmutable value 'itemID' was never used; consider replacing with '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m218 |[0;0m                   let fromID = row.text("from_id"), let fromName = row.text("from_name"), let toID = row.text("to_id"), let toName = row.text("to_name"),
+[0;36m219 |[0;0m                   let escalatedAt = row.date("escalated_at") else { continue }
+
+/Users/rb/code/rb/em-hub/Modules_mutated/Sources/TodayComponent/Data/Repository/EscalationStore.swift:217:82: [1;33mwarning: [1;39mimmutable value 'title' was never used; consider replacing with '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m215 |[0;0m         for row in rows {
+[0;36m216 |[0;0m             if __SwiftMutator.environment["EscalationStore_RemoveSideEffects_205_15_10216"] != nil {
+[0;36m217 |[0;0m             guard let id = row.text("id"), let itemID = row.text("item_id"), let title = row.text("title"),
+    [0;36m|[0;0m                                                                                  `- [1;33mwarning: [1;39mimmutable value 'title' was never used; consider replacing with '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m218 |[0;0m                   let fromID = row.text("from_id"), let fromName = row.text("from_name"), let toID = row.text("to_id"), let toName = row.text("to_name"),
+[0;36m219 |[0;0m                   let escalatedAt = row.date("escalated_at") else { continue }
+
+/Users/rb/code/rb/em-hub/Modules_mutated/Sources/TodayComponent/Data/Repository/EscalationStore.swift:218:23: [1;33mwarning: [1;39mimmutable value 'fromID' was never used; consider replacing with '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m216 |[0;0m             if __SwiftMutator.environment["EscalationStore_RemoveSideEffects_205_15_10216"] != nil {
+[0;36m217 |[0;0m             guard let id = row.text("id"), let itemID = row.text("item_id"), let title = row.text("title"),
+[0;36m218 |[0;0m                   let fromID = row.text("from_id"), let fromName = row.text("from_name"), let toID = row.text("to_id"), let toName = row.text("to_name"),
+    [0;36m|[0;0m                       `- [1;33mwarning: [1;39mimmutable value 'fromID' was never used; consider replacing with '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m219 |[0;0m                   let escalatedAt = row.date("escalated_at") else { continue }
+[0;36m220 |[0;0m             let messages = try await database.query(
+
+/Users/rb/code/rb/em-hub/Modules_mutated/Sources/TodayComponent/Data/Repository/EscalationStore.swift:218:57: [1;33mwarning: [1;39mimmutable value 'fromName' was never used; consider replacing with '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m216 |[0;0m             if __SwiftMutator.environment["EscalationStore_RemoveSideEffects_205_15_10216"] != nil {
+[0;36m217 |[0;0m             guard let id = row.text("id"), let itemID = row.text("item_id"), let title = row.text("title"),
+[0;36m218 |[0;0m                   let fromID = row.text("from_id"), let fromName = row.text("from_name"), let toID = row.text("to_id"), let toName = row.text("to_name"),
+    [0;36m|[0;0m                                                         `- [1;33mwarning: [1;39mimmutable value 'fromName' was never used; consider replacing with '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m219 |[0;0m                   let escalatedAt = row.date("escalated_at") else { continue }
+[0;36m220 |[0;0m             let messages = try await database.query(
+
+/Users/rb/code/rb/em-hub/Modules_mutated/Sources/TodayComponent/Data/Repository/EscalationStore.swift:218:95: [1;33mwarning: [1;39mimmutable value 'toID' was never used; consider replacing with '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m216 |[0;0m             if __SwiftMutator.environment["EscalationStore_RemoveSideEffects_205_15_10216"] != nil {
+[0;36m217 |[0;0m             guard let id = row.text("id"), let itemID = row.text("item_id"), let title = row.text("title"),
+[0;36m218 |[0;0m                   let fromID = row.text("from_id"), let fromName = row.text("from_name"), let toID = row.text("to_id"), let toName = row.text("to_name"),
+    [0;36m|[0;0m                                                                                               `- [1;33mwarning: [1;39mimmutable value 'toID' was never used; consider replacing with '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m219 |[0;0m                   let escalatedAt = row.date("escalated_at") else { continue }
+[0;36m220 |[0;0m             let messages = try await database.query(
+
+/Users/rb/code/rb/em-hub/Modules_mutated/Sources/TodayComponent/Data/Repository/EscalationStore.swift:218:125: [1;33mwarning: [1;39mimmutable value 'toName' was never used; consider replacing with '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m216 |[0;0m             if __SwiftMutator.environment["EscalationStore_RemoveSideEffects_205_15_10216"] != nil {
+[0;36m217 |[0;0m             guard let id = row.text("id"), let itemID = row.text("item_id"), let title = row.text("title"),
+[0;36m218 |[0;0m                   let fromID = row.text("from_id"), let fromName = row.text("from_name"), let toID = row.text("to_id"), let toName = row.text("to_name"),
+    [0;36m|[0;0m                                                                                                                             `- [1;33mwarning: [1;39mimmutable value 'toName' was never used; consider replacing with '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m219 |[0;0m                   let escalatedAt = row.date("escalated_at") else { continue }
+[0;36m220 |[0;0m             let messages = try await database.query(
+
+/Users/rb/code/rb/em-hub/Modules_mutated/Sources/TodayComponent/Data/Repository/EscalationStore.swift:219:23: [1;33mwarning: [1;39mimmutable value 'escalatedAt' was never used; consider replacing with '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m217 |[0;0m             guard let id = row.text("id"), let itemID = row.text("item_id"), let title = row.text("title"),
+[0;36m218 |[0;0m                   let fromID = row.text("from_id"), let fromName = row.text("from_name"), let toID = row.text("to_id"), let toName = row.text("to_name"),
+[0;36m219 |[0;0m                   let escalatedAt = row.date("escalated_at") else { continue }
+    [0;36m|[0;0m                       `- [1;33mwarning: [1;39mimmutable value 'escalatedAt' was never used; consider replacing with '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m220 |[0;0m             let messages = try await database.query(
+[0;36m221 |[0;0m                 "SELECT * FROM escalation_messages WHERE escalation_id = ? ORDER BY created_at, rowid", [.text(id)]
+
+/Users/rb/code/rb/em-hub/Modules_mutated/Sources/TodayComponent/Data/Repository/EscalationStore.swift:220:17: [1;33mwarning: [1;39minitialization of immutable value 'messages' was never used; consider replacing with assignment to '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m218 |[0;0m                   let fromID = row.text("from_id"), let fromName = row.text("from_name"), let toID = row.text("to_id"), let toName = row.text("to_name"),
+[0;36m219 |[0;0m                   let escalatedAt = row.date("escalated_at") else { continue }
+[0;36m220 |[0;0m             let messages = try await database.query(
+    [0;36m|[0;0m                 `- [1;33mwarning: [1;39minitialization of immutable value 'messages' was never used; consider replacing with assignment to '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m221 |[0;0m                 "SELECT * FROM escalation_messages WHERE escalation_id = ? ORDER BY created_at, rowid", [.text(id)]
+[0;36m222 |[0;0m             )
+
+/Users/rb/code/rb/em-hub/Modules_mutated/Sources/TodayComponent/Data/Repository/EscalationStore.swift:272:18: [1;33mwarning: [1;39mimmutable value 'side' was never used; consider replacing with '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m270 |[0;0m         for message in record.thread {
+[0;36m271 |[0;0m             if __SwiftMutator.environment["EscalationStore_RemoveSideEffects_230_15_11580"] != nil {
+[0;36m272 |[0;0m             let (side, name): (String, String) = switch message.author {
+    [0;36m|[0;0m                  `- [1;33mwarning: [1;39mimmutable value 'side' was never used; consider replacing with '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m273 |[0;0m             case .headOfEngineering: ("head", "")
+[0;36m274 |[0;0m             case .manager(let name): ("manager", name)
+
+/Users/rb/code/rb/em-hub/Modules_mutated/Sources/TodayComponent/Data/Repository/EscalationStore.swift:272:24: [1;33mwarning: [1;39mimmutable value 'name' was never used; consider replacing with '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m270 |[0;0m         for message in record.thread {
+[0;36m271 |[0;0m             if __SwiftMutator.environment["EscalationStore_RemoveSideEffects_230_15_11580"] != nil {
+[0;36m272 |[0;0m             let (side, name): (String, String) = switch message.author {
+    [0;36m|[0;0m                        `- [1;33mwarning: [1;39mimmutable value 'name' was never used; consider replacing with '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m273 |[0;0m             case .headOfEngineering: ("head", "")
+[0;36m274 |[0;0m             case .manager(let name): ("manager", name)
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+[1108 / 1581] TodayComponent
+[1113 / 1581] SecurityUITests-product
+[1118 / 1581] SecurityComponentTests-product
+[1121 / 1581] RisksUI
+[1125 / 1581] RisksUI
+[1130 / 1581] ServiceComponentTests-product
+[1133 / 1581] PeopleUI
+[1137 / 1581] PeopleUI
+[1144 / 1581] TodayComponentTests-product
+[1159 / 1582]
+[1169 / 1585]
+[1171 / 1585] SessionComponent
+[1177 / 1586] LocalStoreTests-product
+[1183 / 1587]
+[1185 / 1588]
+[1187 / 1592] SecurityComponentTests-product
+[1189 / 1592] RisksComponentTests-product
+[1196 / 1614] NavigationUI
+[1205 / 1631] TodayComponentTests-product
+[1217 / 1631] TodayUI
+[1221 / 1631] GoalsUI
+[1236 / 1631] NavigationUI
+[1246 / 1631] TodayUI
+[1256 / 1631] TodayUITests-product
+[1260 / 1631] TodayUI
+[1266 / 1631] SessionComponentTests-product
+[1269 / 1631] GoalsUITests-product
+[1273 / 1631] GoalsUI
+[1286 / 1631] PeopleComponentTests-product
+[1303 / 1633]
+[1314 / 1636] EngineeringComponentTests-product
+[1318 / 1637]
+[1320 / 1637] SecurityUI
+[1324 / 1637] GoalsUI
+[1334 / 1641] TodayUITests-product
+[1340 / 1649] FinanceComponentTests-product
+[1343 / 1649] FinanceUI
+[1358 / 1681] EngineeringComponentTests-product
+[1359 / 1681] FinanceUI
+[1369 / 1686] TodayUITests-product
+[1392 / 1686] FinanceUI
+[1398 / 1686] TodayUITests-product
+[1404 / 1686] EngineeringUI
+[1408 / 1686] EngineeringUI
+[1411 / 1686] FinanceUI
+[1415 / 1686] EngineeringComponentTests-product
+[1419 / 1686] DeliveryUI
+[1422 / 1686] DeliveryUI
+[1430 / 1686] GoalsComponentTests-product
+[1448 / 1687]
+[1464 / 1690]
+[1470 / 1691] PeopleUI-product
+[1474 / 1691]
+[1477 / 1692]
+[1480 / 1693] FinanceUI
+[1481 / 1693]
+[1485 / 1693]
+[1495 / 1699] ServiceUITests-product
+[1496 / 1703] RisksUITests-product
+[1497 / 1703] ActionsComponent
+[1508 / 1715] RisksUITests-product
+[1524 / 1751]
+[1533 / 1751] PeopleUITests-product
+[1555 / 1751] ServiceUITests-product
+[1562 / 1751]
+[1566 / 1751] PeopleUITests-product
+[1572 / 1751] NavigationUITests-product
+[1574 / 1751] NavigationUITests-product
+[1576 / 1751] ServiceUITests-product
+[1582 / 1751] DesignSystemTests-product
+[1587 / 1751] NavigationUITests-product
+[1590 / 1751] PeopleUITests-product
+[1601 / 1751] GoalsUITests-product
+[1610 / 1751] FinanceComponentTests-product
+[1629 / 1751] SecurityUITests-product
+[1645 / 1754]
+[1650 / 1754]
+[1659 / 1756]
+[1661 / 1757] ActionsComponentTests-product
+[1662 / 1757]
+[1667 / 1757] DeliveryComponentTests-product
+[1671 / 1761] DeliveryComponentTests-product
+[1671 / 1761]
+[1683 / 1766] FinanceUITests-product
+[1686 / 1769] ActionsComponentTests-product
+[1694 / 1787] FinanceUITests-product
+[1703 / 1787] EngineeringUITests-product
+[1713 / 1787] FinanceUITests-product
+[1716 / 1787] DeliveryUITests-product
+[1724 / 1787] ActionsUI
+[1734 / 1787] EngineeringUITests-product
+[1739 / 1787] ActionsUITests-product
+[1753 / 1787] FinanceUITests-product
+[1758 / 1787] ActionsUI
+[1764 / 1788] EngineeringUITests-product
+[1771 / 1788] ActionsComponentTests-product
+[1774 / 1788] DeliveryUITests-product
+[1780 / 1792] ActionsUITests-product
+[1785 / 1792] ActionsUITests-product
+[1787 / 1792] ActionsUITests-product
+Build complete! (27.88 secs)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite SharedEscalationTests started.
+◇ Suite EscalateItemTests started.
+◇ Suite HeadItemActionUseCaseTests started.
+◇ Suite SampleTodayRepositoryTests started.
+◇ Suite LoadTodayRollupTests started.
+◇ Test theHeadSeesEscalationsLongestWaitingFirst() started.
+◇ Suite ReplyToEscalationTests started.
+◇ Suite TeamGlanceTests started.
+◇ Test theManagersReplyReachesTheHeadWithoutAcknowledging() started.
+◇ Test theHeadsAcknowledgementAndReplyReachTheManager() started.
+◇ Test eachManagerSeesOnlyTheirOwnEscalations() started.
+◇ Suite ObserveAttentionCountTests started.
+◇ Test twoManagersCanEscalateTheSameItem() started.
+◇ Test aHeadOfEngineeringCannotAnswerSomeoneElsesEscalation() started.
+◇ Test theManagersEscalationReachesTheHeadOfEngineering() started.
+◇ Test escalationsSurviveReopeningTheDatabaseFile() started.
+◇ Test rejectsAnItemThatIsNotThere() started.
+◇ Test replyingAddsYourMessageTrimmedAndAcknowledges() started.
+◇ Test anEmptyReplyIsRefused() started.
+◇ Test reportsWhenTheSourceCannotBeReached() started.
+◇ Test rejectsAnItemThatIsAlreadyEscalated() started.
+◇ Test passesTheTrimmedNoteToTheRepository() started.
+◇ Test unknownItemsAndFailuresAreMapped() started.
+◇ Test incidentsAndThresholdsCannotBeRespondedTo() started.
+◇ Test acknowledgingEscalationsSticks() started.
+◇ Test mapsRepositoryErrors() started.
+◇ Test teamsAreListedAlphabeticallyAndNeverRanked() started.
+◇ Test listsWhatNeedsTheHeadOfEngineeringAndEveryTeam() started.
+◇ Test loadsAfterTheFirstObserverArrives() started.
+◇ Test escalatingSomethingUnknownFails() started.
+◇ Test escalatingChangesTheItemForEveryObserver() started.
+◇ Test refusesAnItemThatIsNotThere() started.
+◇ Test passesTheTrimmedReplyOn() started.
+◇ Test tonesFollowTheThresholds() started.
+◇ Test refusesAnEmptyReply() started.
+◇ Test refusesAnItemThatWasNeverEscalated() started.
+◇ Test countsTheItemsOnceTodayHasLoaded() started.
+✔ Test reportsWhenTheSourceCannotBeReached() passed after 0.005 seconds.
+✔ Test rejectsAnItemThatIsNotThere() passed after 0.005 seconds.
+✔ Test rejectsAnItemThatIsAlreadyEscalated() passed after 0.005 seconds.
+✔ Test anEmptyReplyIsRefused() passed after 0.005 seconds.
+✔ Test passesTheTrimmedNoteToTheRepository() passed after 0.005 seconds.
+✔ Test passesTheTrimmedReplyOn() passed after 0.001 seconds.
+✔ Test mapsRepositoryErrors() passed after 0.005 seconds.
+✔ Test tonesFollowTheThresholds() passed after 0.001 seconds.
+✔ Test refusesAnItemThatIsNotThere() passed after 0.001 seconds.
+✔ Test refusesAnEmptyReply() passed after 0.001 seconds.
+✔ Test refusesAnItemThatWasNeverEscalated() passed after 0.001 seconds.
+✔ Suite EscalateItemTests passed after 0.006 seconds.
+✔ Suite ReplyToEscalationTests passed after 0.006 seconds.
+✔ Suite TeamGlanceTests passed after 0.006 seconds.
+✔ Test countsTheItemsOnceTodayHasLoaded() passed after 0.001 seconds.
+✔ Test theHeadSeesEscalationsLongestWaitingFirst() passed after 0.006 seconds.
+✔ Suite ObserveAttentionCountTests passed after 0.006 seconds.
+✔ Test teamsAreListedAlphabeticallyAndNeverRanked() passed after 0.006 seconds.
+✔ Test listsWhatNeedsTheHeadOfEngineeringAndEveryTeam() passed after 0.006 seconds.
+✔ Test loadsAfterTheFirstObserverArrives() passed after 0.001 seconds.
+✔ Test replyingAddsYourMessageTrimmedAndAcknowledges() passed after 0.007 seconds.
+✔ Suite LoadTodayRollupTests passed after 0.007 seconds.
+✔ Test escalatingChangesTheItemForEveryObserver() passed after 0.001 seconds.
+✔ Test theHeadsAcknowledgementAndReplyReachTheManager() passed after 0.007 seconds.
+✔ Test eachManagerSeesOnlyTheirOwnEscalations() passed after 0.007 seconds.
+✔ Test escalatingSomethingUnknownFails() passed after 0.002 seconds.
+✔ Test theManagersReplyReachesTheHeadWithoutAcknowledging() passed after 0.007 seconds.
+✔ Suite SampleTodayRepositoryTests passed after 0.007 seconds.
+✔ Test aHeadOfEngineeringCannotAnswerSomeoneElsesEscalation() passed after 0.007 seconds.
+✔ Test unknownItemsAndFailuresAreMapped() passed after 0.007 seconds.
+✔ Test theManagersEscalationReachesTheHeadOfEngineering() passed after 0.007 seconds.
+✔ Test acknowledgingEscalationsSticks() passed after 0.007 seconds.
+✔ Test twoManagersCanEscalateTheSameItem() passed after 0.007 seconds.
+✔ Test incidentsAndThresholdsCannotBeRespondedTo() passed after 0.007 seconds.
+✔ Suite HeadItemActionUseCaseTests passed after 0.007 seconds.
+✔ Test escalationsSurviveReopeningTheDatabaseFile() passed after 0.027 seconds.
+✔ Suite SharedEscalationTests passed after 0.027 seconds.
+✔ Test run with 29 tests in 8 suites passed after 0.027 seconds.

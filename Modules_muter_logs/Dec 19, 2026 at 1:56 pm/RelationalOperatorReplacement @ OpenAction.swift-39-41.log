@@ -1,0 +1,50 @@
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite CompleteActionTests started.
+◇ Suite LocalActionsTests started.
+◇ Suite LoadActionsTests started.
+◇ Suite OpenActionTests started.
+◇ Test completingTwiceFailsTheSecondTime() started.
+◇ Test completionSurvivesReopeningTheDatabaseFile() started.
+◇ Test completedActionsAreKeptWithWhenTheyWereDone() started.
+◇ Test completedActionsLeaveTheList() started.
+◇ Test mapsRepositoryErrors() started.
+◇ Test returnsActionsSoonestFirstAndGroupedByDueDate() started.
+◇ Test headOfEngineeringGetsTheirOwnList() started.
+◇ Test mapsRepositoryErrors() started.
+◇ Test completingTwiceOrSomethingUnknownIsNotFound() started.
+◇ Test twoAccountsCompleteTheirOwnCopiesIndependently() started.
+◇ Test completingAnUnknownActionFails() started.
+◇ Test dueDatesAreWorkedOutFromToday() started.
+◇ Test groupsFollowTheDueDate() started.
+◇ Test eachAccountHasItsOwnList() started.
+◇ Test overdueIsUrgentAndTodayNeedsAttention() started.
+✔ Test mapsRepositoryErrors() passed after 0.005 seconds.
+✔ Test mapsRepositoryErrors() passed after 0.005 seconds.
+✔ Test groupsFollowTheDueDate() passed after 0.005 seconds.
+✘ Test overdueIsUrgentAndTodayNeedsAttention() recorded an issue at ActionsUseCaseTests.swift:77:9: Expectation failed: action(dueIn: 0).tone == .warn
+↳ action(dueIn: 0).tone == .warn → false
+↳   action(dueIn: 0).tone → .neutral
+✘ Test overdueIsUrgentAndTodayNeedsAttention() recorded an issue at ActionsUseCaseTests.swift:78:9: Expectation failed: action(dueIn: 3).tone == .neutral
+↳ action(dueIn: 3).tone == .neutral → false
+↳   action(dueIn: 3).tone → .warn
+✘ Test overdueIsUrgentAndTodayNeedsAttention() failed after 0.010 seconds with 2 issues.
+✘ Suite OpenActionTests failed after 0.010 seconds with 2 issues.
+✔ Test completingAnUnknownActionFails() passed after 0.010 seconds.
+✔ Test completedActionsAreKeptWithWhenTheyWereDone() passed after 0.010 seconds.
+✔ Test completingTwiceFailsTheSecondTime() passed after 0.010 seconds.
+✔ Test dueDatesAreWorkedOutFromToday() passed after 0.010 seconds.
+✔ Test headOfEngineeringGetsTheirOwnList() passed after 0.010 seconds.
+✔ Test completedActionsLeaveTheList() passed after 0.010 seconds.
+✔ Test twoAccountsCompleteTheirOwnCopiesIndependently() passed after 0.010 seconds.
+✔ Test completingTwiceOrSomethingUnknownIsNotFound() passed after 0.010 seconds.
+✔ Suite CompleteActionTests passed after 0.010 seconds.
+✔ Test returnsActionsSoonestFirstAndGroupedByDueDate() passed after 0.010 seconds.
+✔ Suite LoadActionsTests passed after 0.010 seconds.
+✔ Test eachAccountHasItsOwnList() passed after 0.010 seconds.
+✔ Test completionSurvivesReopeningTheDatabaseFile() passed after 0.015 seconds.
+✔ Suite LocalActionsTests passed after 0.016 seconds.
+✘ Test run with 15 tests in 4 suites failed after 0.016 seconds with 2 issues.
+Note: Some test targets reported failures:
+  - ActionsComponentTests (Swift Testing)

@@ -1,0 +1,82 @@
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite LoadTodayRollupTests started.
+◇ Suite EscalateItemTests started.
+◇ Suite HeadItemActionUseCaseTests started.
+◇ Suite SampleTodayRepositoryTests started.
+◇ Suite SharedEscalationTests started.
+◇ Suite TeamGlanceTests started.
+◇ Suite ObserveAttentionCountTests started.
+◇ Test passesTheTrimmedNoteToTheRepository() started.
+◇ Test rejectsAnItemThatIsAlreadyEscalated() started.
+◇ Test teamsAreListedAlphabeticallyAndNeverRanked() started.
+◇ Test listsWhatNeedsTheHeadOfEngineeringAndEveryTeam() started.
+◇ Suite ReplyToEscalationTests started.
+◇ Test unknownItemsAndFailuresAreMapped() started.
+◇ Test incidentsAndThresholdsCannotBeRespondedTo() started.
+◇ Test rejectsAnItemThatIsNotThere() started.
+◇ Test reportsWhenTheSourceCannotBeReached() started.
+◇ Test replyingAddsYourMessageTrimmedAndAcknowledges() started.
+◇ Test anEmptyReplyIsRefused() started.
+◇ Test tonesFollowTheThresholds() started.
+◇ Test loadsAfterTheFirstObserverArrives() started.
+◇ Test mapsRepositoryErrors() started.
+◇ Test escalatingChangesTheItemForEveryObserver() started.
+◇ Test acknowledgingEscalationsSticks() started.
+◇ Test aHeadOfEngineeringCannotAnswerSomeoneElsesEscalation() started.
+◇ Test twoManagersCanEscalateTheSameItem() started.
+◇ Test escalatingSomethingUnknownFails() started.
+◇ Test theHeadSeesEscalationsLongestWaitingFirst() started.
+◇ Test eachManagerSeesOnlyTheirOwnEscalations() started.
+◇ Test theManagersEscalationReachesTheHeadOfEngineering() started.
+◇ Test escalationsSurviveReopeningTheDatabaseFile() started.
+◇ Test theManagersReplyReachesTheHeadWithoutAcknowledging() started.
+◇ Test theHeadsAcknowledgementAndReplyReachTheManager() started.
+◇ Test countsTheItemsOnceTodayHasLoaded() started.
+◇ Test refusesAnItemThatWasNeverEscalated() started.
+◇ Test refusesAnItemThatIsNotThere() started.
+◇ Test refusesAnEmptyReply() started.
+◇ Test passesTheTrimmedReplyOn() started.
+✔ Test passesTheTrimmedNoteToTheRepository() passed after 0.002 seconds.
+✔ Test rejectsAnItemThatIsNotThere() passed after 0.002 seconds.
+✔ Test reportsWhenTheSourceCannotBeReached() passed after 0.002 seconds.
+✔ Test tonesFollowTheThresholds() passed after 0.002 seconds.
+✔ Test rejectsAnItemThatIsAlreadyEscalated() passed after 0.002 seconds.
+✔ Test anEmptyReplyIsRefused() passed after 0.002 seconds.
+✔ Test passesTheTrimmedReplyOn() passed after 0.002 seconds.
+✔ Test refusesAnItemThatIsNotThere() passed after 0.002 seconds.
+✔ Test refusesAnEmptyReply() passed after 0.002 seconds.
+✔ Test refusesAnItemThatWasNeverEscalated() passed after 0.002 seconds.
+✔ Suite TeamGlanceTests passed after 0.003 seconds.
+✔ Suite EscalateItemTests passed after 0.003 seconds.
+✔ Test mapsRepositoryErrors() passed after 0.002 seconds.
+✔ Test countsTheItemsOnceTodayHasLoaded() passed after 0.002 seconds.
+✔ Suite ReplyToEscalationTests passed after 0.003 seconds.
+✔ Suite ObserveAttentionCountTests passed after 0.003 seconds.
+✔ Test listsWhatNeedsTheHeadOfEngineeringAndEveryTeam() passed after 0.004 seconds.
+✔ Test teamsAreListedAlphabeticallyAndNeverRanked() passed after 0.004 seconds.
+✔ Test loadsAfterTheFirstObserverArrives() passed after 0.004 seconds.
+✔ Test escalatingChangesTheItemForEveryObserver() passed after 0.004 seconds.
+✔ Test replyingAddsYourMessageTrimmedAndAcknowledges() passed after 0.004 seconds.
+✔ Test aHeadOfEngineeringCannotAnswerSomeoneElsesEscalation() passed after 0.004 seconds.
+✔ Test escalatingSomethingUnknownFails() passed after 0.004 seconds.
+✔ Test acknowledgingEscalationsSticks() passed after 0.004 seconds.
+✔ Test theManagersReplyReachesTheHeadWithoutAcknowledging() passed after 0.004 seconds.
+✔ Suite LoadTodayRollupTests passed after 0.004 seconds.
+✔ Suite SampleTodayRepositoryTests passed after 0.004 seconds.
+✔ Test theHeadsAcknowledgementAndReplyReachTheManager() passed after 0.004 seconds.
+✔ Test theHeadSeesEscalationsLongestWaitingFirst() passed after 0.004 seconds.
+✔ Test eachManagerSeesOnlyTheirOwnEscalations() passed after 0.004 seconds.
+✔ Test theManagersEscalationReachesTheHeadOfEngineering() passed after 0.004 seconds.
+✔ Test incidentsAndThresholdsCannotBeRespondedTo() passed after 0.004 seconds.
+✔ Test twoManagersCanEscalateTheSameItem() passed after 0.004 seconds.
+✘ Test unknownItemsAndFailuresAreMapped() recorded an issue at TodayRollupTests.swift:102:15: Expectation failed: expected error ".unavailable" of type HeadItemActionError, but ".notFound" of type HeadItemActionError was thrown instead
+↳ HeadItemActionError.unavailable → .notFound
+✘ Test unknownItemsAndFailuresAreMapped() failed after 0.005 seconds with 1 issue.
+✘ Suite HeadItemActionUseCaseTests failed after 0.005 seconds with 1 issue.
+✔ Test escalationsSurviveReopeningTheDatabaseFile() passed after 0.017 seconds.
+✔ Suite SharedEscalationTests passed after 0.017 seconds.
+✘ Test run with 29 tests in 8 suites failed after 0.017 seconds with 1 issue.
+Note: Some test targets reported failures:
+  - TodayComponentTests (Swift Testing)

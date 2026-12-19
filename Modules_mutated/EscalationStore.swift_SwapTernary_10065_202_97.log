@@ -1,0 +1,92 @@
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite TeamGlanceTests started.
+◇ Suite LoadTodayRollupTests started.
+◇ Suite ReplyToEscalationTests started.
+◇ Suite HeadItemActionUseCaseTests started.
+◇ Test refusesAnItemThatIsNotThere() started.
+◇ Suite ObserveAttentionCountTests started.
+◇ Test listsWhatNeedsTheHeadOfEngineeringAndEveryTeam() started.
+◇ Test refusesAnEmptyReply() started.
+◇ Suite EscalateItemTests started.
+◇ Test mapsRepositoryErrors() started.
+◇ Suite SampleTodayRepositoryTests started.
+◇ Test passesTheTrimmedReplyOn() started.
+◇ Test anEmptyReplyIsRefused() started.
+◇ Test refusesAnItemThatWasNeverEscalated() started.
+◇ Test unknownItemsAndFailuresAreMapped() started.
+◇ Suite SharedEscalationTests started.
+◇ Test tonesFollowTheThresholds() started.
+◇ Test incidentsAndThresholdsCannotBeRespondedTo() started.
+◇ Test acknowledgingEscalationsSticks() started.
+◇ Test replyingAddsYourMessageTrimmedAndAcknowledges() started.
+◇ Test countsTheItemsOnceTodayHasLoaded() started.
+◇ Test rejectsAnItemThatIsNotThere() started.
+◇ Test reportsWhenTheSourceCannotBeReached() started.
+◇ Test passesTheTrimmedNoteToTheRepository() started.
+◇ Test teamsAreListedAlphabeticallyAndNeverRanked() started.
+◇ Test rejectsAnItemThatIsAlreadyEscalated() started.
+◇ Test loadsAfterTheFirstObserverArrives() started.
+◇ Test escalatingChangesTheItemForEveryObserver() started.
+◇ Test escalatingSomethingUnknownFails() started.
+◇ Test eachManagerSeesOnlyTheirOwnEscalations() started.
+◇ Test twoManagersCanEscalateTheSameItem() started.
+◇ Test theManagersEscalationReachesTheHeadOfEngineering() started.
+◇ Test theHeadSeesEscalationsLongestWaitingFirst() started.
+◇ Test theHeadsAcknowledgementAndReplyReachTheManager() started.
+◇ Test escalationsSurviveReopeningTheDatabaseFile() started.
+◇ Test theManagersReplyReachesTheHeadWithoutAcknowledging() started.
+◇ Test aHeadOfEngineeringCannotAnswerSomeoneElsesEscalation() started.
+✔ Test passesTheTrimmedReplyOn() passed after 0.001 seconds.
+✔ Test tonesFollowTheThresholds() passed after 0.001 seconds.
+✔ Test refusesAnItemThatWasNeverEscalated() passed after 0.001 seconds.
+✔ Test refusesAnItemThatIsNotThere() passed after 0.001 seconds.
+✔ Test refusesAnEmptyReply() passed after 0.001 seconds.
+✔ Test passesTheTrimmedNoteToTheRepository() passed after 0.001 seconds.
+✔ Test reportsWhenTheSourceCannotBeReached() passed after 0.001 seconds.
+✔ Test rejectsAnItemThatIsNotThere() passed after 0.001 seconds.
+✔ Test rejectsAnItemThatIsAlreadyEscalated() passed after 0.001 seconds.
+✔ Test mapsRepositoryErrors() passed after 0.001 seconds.
+✔ Suite TeamGlanceTests passed after 0.001 seconds.
+✔ Test anEmptyReplyIsRefused() passed after 0.001 seconds.
+✔ Suite EscalateItemTests passed after 0.001 seconds.
+✔ Suite ReplyToEscalationTests passed after 0.001 seconds.
+✔ Test countsTheItemsOnceTodayHasLoaded() passed after 0.001 seconds.
+✔ Suite ObserveAttentionCountTests passed after 0.002 seconds.
+✔ Test teamsAreListedAlphabeticallyAndNeverRanked() passed after 0.002 seconds.
+✔ Test theHeadSeesEscalationsLongestWaitingFirst() passed after 0.002 seconds.
+✔ Test loadsAfterTheFirstObserverArrives() passed after 0.002 seconds.
+✔ Test listsWhatNeedsTheHeadOfEngineeringAndEveryTeam() passed after 0.003 seconds.
+✔ Test aHeadOfEngineeringCannotAnswerSomeoneElsesEscalation() passed after 0.002 seconds.
+✔ Test escalatingChangesTheItemForEveryObserver() passed after 0.002 seconds.
+✔ Suite LoadTodayRollupTests passed after 0.003 seconds.
+✔ Test eachManagerSeesOnlyTheirOwnEscalations() passed after 0.002 seconds.
+✔ Test theManagersEscalationReachesTheHeadOfEngineering() passed after 0.002 seconds.
+✔ Test acknowledgingEscalationsSticks() passed after 0.003 seconds.
+✘ Test theHeadsAcknowledgementAndReplyReachTheManager() recorded an issue at TodayRollupTests.swift:138:9: Expectation failed: item.response?.thread.last?.author == .headOfEngineering && item.response?.thread.last?.text == "Agreed."
+↳ item.response?.thread.last?.author == .headOfEngineering && item.response?.thread.last?.text == "Agreed." → false
+↳   item.response?.thread.last?.author == .headOfEngineering → false
+↳   item.response?.thread.last?.text == "Agreed." → <not evaluated>
+✔ Test escalatingSomethingUnknownFails() passed after 0.003 seconds.
+✔ Test incidentsAndThresholdsCannotBeRespondedTo() passed after 0.003 seconds.
+✘ Test theManagersReplyReachesTheHeadWithoutAcknowledging() recorded an issue at TodayRollupTests.swift:147:9: Expectation failed: item.thread.last?.author == .manager("Sam Okafor") && !item.isAcknowledged
+↳ item.thread.last?.author == .manager("Sam Okafor") && !item.isAcknowledged → false
+↳   item.thread.last?.author == .manager("Sam Okafor") → false
+↳   !item.isAcknowledged → <not evaluated>
+✘ Test replyingAddsYourMessageTrimmedAndAcknowledges() recorded an issue at TodayRollupTests.swift:79:9: Expectation failed: item.thread.last?.text == "Agreed." && item.thread.last?.author == .headOfEngineering
+↳ item.thread.last?.text == "Agreed." && item.thread.last?.author == .headOfEngineering → false
+↳   item.thread.last?.text == "Agreed." → true
+↳   item.thread.last?.author == .headOfEngineering → false
+✔ Suite SampleTodayRepositoryTests passed after 0.003 seconds.
+✘ Test theHeadsAcknowledgementAndReplyReachTheManager() failed after 0.002 seconds with 1 issue.
+✔ Test twoManagersCanEscalateTheSameItem() passed after 0.002 seconds.
+✘ Test theManagersReplyReachesTheHeadWithoutAcknowledging() failed after 0.002 seconds with 1 issue.
+✘ Test replyingAddsYourMessageTrimmedAndAcknowledges() failed after 0.003 seconds with 1 issue.
+✔ Test unknownItemsAndFailuresAreMapped() passed after 0.003 seconds.
+✘ Suite HeadItemActionUseCaseTests failed after 0.004 seconds with 1 issue.
+✔ Test escalationsSurviveReopeningTheDatabaseFile() passed after 0.012 seconds.
+✘ Suite SharedEscalationTests failed after 0.013 seconds with 2 issues.
+✘ Test run with 29 tests in 8 suites failed after 0.013 seconds with 3 issues.
+Note: Some test targets reported failures:
+  - TodayComponentTests (Swift Testing)

@@ -1,0 +1,280 @@
+Fetching https://github.com/swiftlang/swift-syntax from cache
+Fetching https://github.com/pointfreeco/swift-snapshot-testing from cache
+Fetching https://github.com/pointfreeco/swift-custom-dump from cache
+Fetching https://github.com/pointfreeco/swift-issue-reporting from cache
+Fetched https://github.com/pointfreeco/swift-snapshot-testing from cache (0.03s)
+Fetched https://github.com/pointfreeco/swift-issue-reporting from cache (0.03s)
+Fetched https://github.com/pointfreeco/swift-custom-dump from cache (0.03s)
+Fetched https://github.com/swiftlang/swift-syntax from cache (0.05s)
+Creating working copy for https://github.com/pointfreeco/swift-issue-reporting
+Creating working copy for https://github.com/pointfreeco/swift-custom-dump
+Creating working copy for https://github.com/swiftlang/swift-syntax
+Creating working copy for https://github.com/pointfreeco/swift-snapshot-testing
+Working copy of https://github.com/pointfreeco/swift-custom-dump resolved at 1.7.3
+Working copy of https://github.com/pointfreeco/swift-issue-reporting resolved at 2.1.2
+Working copy of https://github.com/pointfreeco/swift-snapshot-testing resolved at 1.19.7
+Working copy of https://github.com/swiftlang/swift-syntax resolved at 604.0.0
+warning: 'modules_mutated': found 24 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/accountRows.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/accountRows.light.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/actionRows.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/actionRows.light.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/attentionRows.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/attentionRows.light.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/badges.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/badges.light.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/barChart.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/barChart.light.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/buttons.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/buttons.light.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/messagesAndLoading.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/messagesAndLoading.light.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/objective.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/objective.light.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/sidebarFooter.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/sidebarFooter.light.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/stats.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/stats.light.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/statusText.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/statusText.light.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/thread.dark.png
+    /Users/rb/code/rb/em-hub/Modules_mutated/Tests/DesignSystemTests/__Snapshots__/SnapshotTests/thread.light.png
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 2532]
+[Planning 1147 / 2532]
+[Planning deferred tasks]
+[Constructing 198 / 5479]
+[Starting]
+[275 / 1231] Modules_ActionsUI
+[528 / 1231] Modules_NavigationUI
+[557 / 1231] Modules_FinanceUI
+[589 / 1231] Modules_GoalsUI
+[598 / 1231] Modules_DesignSystem
+[603 / 1231]
+[609 / 1239]
+[612 / 1239] EMCore
+[623 / 1245]
+[625 / 1281]
+[628 / 1288]
+[634 / 1289]
+[637 / 1290]
+[639 / 1297] DeliveryComponent
+[642 / 1338] DesignSystem
+[653 / 1502]
+[659 / 1502]
+[662 / 1502]
+[668 / 1502]
+[676 / 1502]
+[681 / 1502]
+[683 / 1502]
+[690 / 1502]
+[698 / 1502]
+[701 / 1502]
+[707 / 1502]
+[716 / 1502]
+[717 / 1502]
+[720 / 1502]
+[722 / 1502]
+[733 / 1502]
+[798 / 1502] ServiceComponent
+[803 / 1502] ServiceComponentTests-product
+[806 / 1502] ServiceComponent
+[808 / 1502]
+[809 / 1502]
+[811 / 1502]
+[813 / 1502]
+[814 / 1502]
+[815 / 1502]
+[816 / 1502] ServiceComponent
+[827 / 1502] SecurityComponent
+[837 / 1502] ServiceComponent
+[844 / 1502]
+[851 / 1502] PeopleComponent
+[857 / 1502] SecurityComponent
+[863 / 1502] PeopleComponent
+[868 / 1502] PeopleComponent
+[871 / 1502] LocalStore-product
+[876 / 1502] GoalsComponent
+[883 / 1502] PeopleComponent
+[884 / 1502] FinanceComponentTests-product
+[891 / 1502] EngineeringComponent
+[895 / 1502] EngineeringComponent
+[910 / 1502]
+[912 / 1502]
+[919 / 1502] DesignSystem
+[925 / 1502] ServiceUI
+[930 / 1502] DesignSystem
+[931 / 1502] SnapshotTesting
+[932 / 1502] DesignSystem
+[945 / 1502] SnapshotTesting-product
+[947 / 1502] DesignSystemTests-product
+[949 / 1502] DeliveryComponent
+[950 / 1502] DeliveryComponent
+[952 / 1502] DeliveryComponent
+[958 / 1502] DeliveryComponent
+[965 / 1503] ServiceComponentTests-product
+[990 / 1504]
+[1006 / 1508] SecurityComponent-product
+[1012 / 1511] FinanceUI
+[1013 / 1512] TodayComponent
+[1014 / 1523] ServiceComponentTests-product
+[1020 / 1539] TodayComponent
+[1028 / 1539] TodayComponent
+[1043 / 1598]
+[1045 / 1598] SecurityComponentTests-product
+[1067 / 1598] TodayComponent
+[1094 / 1598] PeopleUI
+[1108 / 1598] TodayComponent
+[1113 / 1598] ServiceComponentTests-product
+[1116 / 1598] SecurityUI
+[1118 / 1598] SecurityUITests-product
+[1124 / 1598] ServiceUI
+[1130 / 1598] RisksUITests-product
+[1133 / 1598] RisksUI
+[1144 / 1598] PeopleUI
+[1150 / 1598] NavigationUI
+[1153 / 1598] SecurityComponentTests-product
+[1154 / 1598] GoalsUI
+[1160 / 1598] FinanceUI
+[1164 / 1598] PeopleUI
+[1170 / 1598] SecurityComponentTests-product
+[1176 / 1599]
+[1186 / 1600] RisksComponentTests-product
+[1205 / 1602] EngineeringUI
+[1210 / 1603] TodayComponentTests-product
+[1218 / 1604]
+[1222 / 1606]
+[1227 / 1608] GoalsComponentTests-product
+[1228 / 1619] TodayUI
+[1241 / 1635] GoalsComponentTests-product
+[1246 / 1670] LocalStoreTests-product
+[1264 / 1670] TodayUI
+[1280 / 1670] TodayComponentTests-product
+[1292 / 1670] TodayComponentTests-product
+[1296 / 1670] TodayComponentTests-product
+[1313 / 1670] NavigationUI
+[1315 / 1670] NavigationUI
+[1320 / 1670] NavigationUI
+[1321 / 1670] NavigationUI
+[1326 / 1670] PeopleComponentTests-product
+[1330 / 1670] GoalsComponentTests-product
+[1333 / 1670] SessionComponentTests-product
+[1337 / 1670] EngineeringUI
+[1345 / 1670] PeopleComponentTests-product
+[1349 / 1670] RisksComponentTests-product
+[1351 / 1670] DeliveryUITests-product
+[1355 / 1670] DeliveryUI
+[1368 / 1670] TodayComponentTests-product
+[1387 / 1671] LocalStoreTests-product
+[1403 / 1673] RisksUI
+[1408 / 1673] EngineeringUI
+[1424 / 1676] DesignSystemTests-product
+[1431 / 1677]
+[1437 / 1681] RisksUI-product
+[1439 / 1685] EngineeringComponentTests-product
+[1441 / 1692] EngineeringComponentTests-product
+[1448 / 1692] FinanceComponentTests-product
+[1457 / 1697] TodayUITests-product
+[1463 / 1707] EngineeringComponentTests-product
+[1467 / 1731] ServiceUITests-product
+[1482 / 1731] TodayUITests-product
+[1490 / 1731]
+[1494 / 1731]
+[1500 / 1731] ServiceUITests-product
+[1505 / 1731]
+[1507 / 1731] SecurityUITests-product
+[1515 / 1731] DesignSystemTests-product
+[1520 / 1731] ServiceUITests-product
+[1522 / 1731] DesignSystemTests-product
+[1525 / 1731] ActionsUI
+[1528 / 1731] SecurityUITests-product
+[1534 / 1731]
+[1552 / 1733]
+[1564 / 1734] DeliveryComponentTests-product
+[1571 / 1735] TodayUITests-product
+[1575 / 1735]
+[1578 / 1736]
+[1582 / 1737]
+[1584 / 1737] FinanceUITests-product
+[1586 / 1737]
+[1593 / 1738]
+[1597 / 1738] DesignSystem-product
+[1601 / 1742] RisksUITests-product
+[1602 / 1747] PeopleUITests-product
+[1604 / 1754] NavigationUITests-product
+[1604 / 1758] RisksUITests-product
+[1607 / 1763] FinanceUITests-product
+[1635 / 1768] DeliveryComponentTests-product
+[1638 / 1768] NavigationUITests-product
+[1646 / 1768] EngineeringUITests-product
+[1656 / 1768] FinanceUITests-product
+[1659 / 1768] EngineeringUITests-product
+[1662 / 1768] EngineeringUITests-product
+[1668 / 1768] PeopleUITests-product
+[1669 / 1768] DeliveryComponentTests-product
+[1669 / 1768] RisksUITests-product
+[1670 / 1768]
+[1676 / 1768] EngineeringComponentTests-product
+[1682 / 1768]
+[1691 / 1770]
+[1696 / 1770] ActionsComponentTests-product
+[1700 / 1771] GoalsUITests-product
+[1701 / 1771]
+[1703 / 1771]
+[1705 / 1771] GoalsUITests-product
+[1706 / 1771] FinanceUITests-product
+[1720 / 1782] DeliveryUITests-product
+[1722 / 1787] DeliveryUITests-product
+[1734 / 1787] ActionsUI
+[1735 / 1787] EngineeringUITests-product
+[1749 / 1787]
+[1756 / 1787] ActionsUI
+[1764 / 1788] DeliveryUITests-product
+[1766 / 1788] ActionsComponentTests-product
+[1772 / 1792] DeliveryUITests-product
+[1785 / 1792] ActionsUITests-product
+[1787 / 1792] ActionsUITests-product
+Build complete! (32.86 secs)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite OpenActionTests started.
+◇ Suite LocalActionsTests started.
+◇ Suite LoadActionsTests started.
+◇ Suite CompleteActionTests started.
+◇ Test groupsFollowTheDueDate() started.
+◇ Test completedActionsAreKeptWithWhenTheyWereDone() started.
+◇ Test eachAccountHasItsOwnList() started.
+◇ Test dueDatesAreWorkedOutFromToday() started.
+◇ Test completingTwiceOrSomethingUnknownIsNotFound() started.
+◇ Test overdueIsUrgentAndTodayNeedsAttention() started.
+◇ Test completionSurvivesReopeningTheDatabaseFile() started.
+◇ Test headOfEngineeringGetsTheirOwnList() started.
+◇ Test returnsActionsSoonestFirstAndGroupedByDueDate() started.
+◇ Test mapsRepositoryErrors() started.
+◇ Test completingAnUnknownActionFails() started.
+◇ Test completedActionsLeaveTheList() started.
+◇ Test twoAccountsCompleteTheirOwnCopiesIndependently() started.
+◇ Test completingTwiceFailsTheSecondTime() started.
+◇ Test mapsRepositoryErrors() started.
+✔ Test groupsFollowTheDueDate() passed after 0.001 seconds.
+✔ Test mapsRepositoryErrors() passed after 0.001 seconds.
+✔ Test mapsRepositoryErrors() passed after 0.001 seconds.
+✔ Test overdueIsUrgentAndTodayNeedsAttention() passed after 0.001 seconds.
+✔ Suite OpenActionTests passed after 0.003 seconds.
+✔ Test completedActionsAreKeptWithWhenTheyWereDone() passed after 0.009 seconds.
+✔ Test completingAnUnknownActionFails() passed after 0.009 seconds.
+✔ Test dueDatesAreWorkedOutFromToday() passed after 0.009 seconds.
+✔ Test headOfEngineeringGetsTheirOwnList() passed after 0.009 seconds.
+✔ Test completedActionsLeaveTheList() passed after 0.009 seconds.
+✔ Test twoAccountsCompleteTheirOwnCopiesIndependently() passed after 0.009 seconds.
+✔ Test completingTwiceFailsTheSecondTime() passed after 0.009 seconds.
+✔ Suite CompleteActionTests passed after 0.009 seconds.
+✔ Test returnsActionsSoonestFirstAndGroupedByDueDate() passed after 0.009 seconds.
+✔ Suite LoadActionsTests passed after 0.009 seconds.
+✔ Test completingTwiceOrSomethingUnknownIsNotFound() passed after 0.009 seconds.
+✔ Test eachAccountHasItsOwnList() passed after 0.009 seconds.
+✔ Test completionSurvivesReopeningTheDatabaseFile() passed after 0.019 seconds.
+✔ Suite LocalActionsTests passed after 0.019 seconds.
+✔ Test run with 15 tests in 4 suites passed after 0.019 seconds.

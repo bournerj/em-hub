@@ -1,0 +1,51 @@
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite LocalActionsTests started.
+◇ Suite CompleteActionTests started.
+◇ Suite LoadActionsTests started.
+◇ Suite OpenActionTests started.
+◇ Test completedActionsAreKeptWithWhenTheyWereDone() started.
+◇ Test completingAnUnknownActionFails() started.
+◇ Test eachAccountHasItsOwnList() started.
+◇ Test twoAccountsCompleteTheirOwnCopiesIndependently() started.
+◇ Test completionSurvivesReopeningTheDatabaseFile() started.
+◇ Test mapsRepositoryErrors() started.
+◇ Test completingTwiceFailsTheSecondTime() started.
+◇ Test completedActionsLeaveTheList() started.
+◇ Test returnsActionsSoonestFirstAndGroupedByDueDate() started.
+◇ Test overdueIsUrgentAndTodayNeedsAttention() started.
+◇ Test mapsRepositoryErrors() started.
+◇ Test groupsFollowTheDueDate() started.
+◇ Test headOfEngineeringGetsTheirOwnList() started.
+◇ Test completingTwiceOrSomethingUnknownIsNotFound() started.
+◇ Test dueDatesAreWorkedOutFromToday() started.
+✔ Test overdueIsUrgentAndTodayNeedsAttention() passed after 0.003 seconds.
+✔ Test mapsRepositoryErrors() passed after 0.003 seconds.
+✔ Test mapsRepositoryErrors() passed after 0.003 seconds.
+✔ Test groupsFollowTheDueDate() passed after 0.003 seconds.
+✔ Suite OpenActionTests passed after 0.008 seconds.
+✔ Test completingAnUnknownActionFails() passed after 0.008 seconds.
+✔ Test completedActionsAreKeptWithWhenTheyWereDone() passed after 0.008 seconds.
+✔ Test completingTwiceFailsTheSecondTime() passed after 0.008 seconds.
+✔ Test completingTwiceOrSomethingUnknownIsNotFound() passed after 0.008 seconds.
+✔ Test dueDatesAreWorkedOutFromToday() passed after 0.008 seconds.
+✔ Test twoAccountsCompleteTheirOwnCopiesIndependently() passed after 0.009 seconds.
+✔ Test completedActionsLeaveTheList() passed after 0.009 seconds.
+✔ Suite CompleteActionTests passed after 0.009 seconds.
+✔ Test returnsActionsSoonestFirstAndGroupedByDueDate() passed after 0.009 seconds.
+✘ Test eachAccountHasItsOwnList() recorded an issue at ActionsUseCaseTests.swift:95:9: Expectation failed: try await morgan.openActions().count == 3
+↳ try await morgan.openActions().count == 3 → <not evaluated>
+✘ Test headOfEngineeringGetsTheirOwnList() recorded an issue at ActionsUseCaseTests.swift:35:9: Expectation failed: overview.actions.count == 3
+↳ overview.actions.count == 3 → false
+↳   overview.actions.count → 1
+✘ Test headOfEngineeringGetsTheirOwnList() failed after 0.009 seconds with 1 issue.
+✘ Suite LoadActionsTests failed after 0.009 seconds with 1 issue.
+✘ Test eachAccountHasItsOwnList() recorded an issue at ActionsUseCaseTests.swift:98:9: Expectation failed: try await morgan.openActions().count == 3
+↳ try await morgan.openActions().count == 3 → <not evaluated>
+✘ Test eachAccountHasItsOwnList() failed after 0.009 seconds with 2 issues.
+✔ Test completionSurvivesReopeningTheDatabaseFile() passed after 0.015 seconds.
+✘ Suite LocalActionsTests failed after 0.015 seconds with 2 issues.
+✘ Test run with 15 tests in 4 suites failed after 0.015 seconds with 3 issues.
+Note: Some test targets reported failures:
+  - ActionsComponentTests (Swift Testing)

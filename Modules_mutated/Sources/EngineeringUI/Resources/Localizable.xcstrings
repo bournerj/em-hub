@@ -1,0 +1,1230 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "engineering.action.try_again": {
+      "comment": "Button that tries loading again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        }
+      }
+    },
+    "engineering.build.failed": {
+      "comment": "A finished build that failed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed"
+          }
+        }
+      }
+    },
+    "engineering.build.failing": {
+      "comment": "The main branch fails to build or its tests fail.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failing"
+          }
+        }
+      }
+    },
+    "engineering.build.passed": {
+      "comment": "A finished build that passed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passed"
+          }
+        }
+      }
+    },
+    "engineering.build.passing": {
+      "comment": "The main branch builds and its tests pass.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passing"
+          }
+        }
+      }
+    },
+    "engineering.cell.with_change": {
+      "comment": "A table cell with its change. The first %@ is the value such as '3.0 days', the second the change such as '-0.2'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (%@)"
+          }
+        }
+      }
+    },
+    "engineering.column.author": {
+      "comment": "Column heading: who wrote it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Author"
+          }
+        }
+      }
+    },
+    "engineering.column.change_failures": {
+      "comment": "Column heading: the share of releases that caused a failure.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change failures"
+          }
+        }
+      }
+    },
+    "engineering.column.commit": {
+      "comment": "Column heading: the message of a code change.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commit"
+          }
+        }
+      }
+    },
+    "engineering.column.deadline": {
+      "comment": "Column heading: when something must be done by.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deadline"
+          }
+        }
+      }
+    },
+    "engineering.column.deploys": {
+      "comment": "Column heading: how often a team releases to production.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deploys"
+          }
+        }
+      }
+    },
+    "engineering.column.dxi": {
+      "comment": "Column heading: the team's score in the developer experience survey.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DXI"
+          }
+        }
+      }
+    },
+    "engineering.column.failed": {
+      "comment": "Column heading: how often a test failed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed"
+          }
+        }
+      }
+    },
+    "engineering.column.flaky_tests": {
+      "comment": "Column heading: how many tests fail at random.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flaky tests"
+          }
+        }
+      }
+    },
+    "engineering.column.focus": {
+      "comment": "Column heading: what a person mainly works on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Focus"
+          }
+        }
+      }
+    },
+    "engineering.column.github": {
+      "comment": "Column heading: a person's GitHub username.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub"
+          }
+        }
+      }
+    },
+    "engineering.column.item": {
+      "comment": "Column heading: a dependency or tool.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Item"
+          }
+        }
+      }
+    },
+    "engineering.column.lead_time": {
+      "comment": "Column heading: how long changes take to reach production.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lead time"
+          }
+        }
+      }
+    },
+    "engineering.column.main_build": {
+      "comment": "Column heading: whether the main branch builds.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Main build"
+          }
+        }
+      }
+    },
+    "engineering.column.name": {
+      "comment": "Column heading: a person's name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+      }
+    },
+    "engineering.column.open_pull_requests": {
+      "comment": "Column heading: how many pull requests are open. Short.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open PRs"
+          }
+        }
+      }
+    },
+    "engineering.column.pull_request": {
+      "comment": "Column heading: a pull request, with its repository.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pull request"
+          }
+        }
+      }
+    },
+    "engineering.column.recovery": {
+      "comment": "Column heading: how long a team takes to recover from a failure.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recovery"
+          }
+        }
+      }
+    },
+    "engineering.column.repository": {
+      "comment": "Column heading: the name of a repository.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repository"
+          }
+        }
+      }
+    },
+    "engineering.column.result": {
+      "comment": "Column heading: whether a build passed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Result"
+          }
+        }
+      }
+    },
+    "engineering.column.status": {
+      "comment": "Column heading: where a dependency or tool stands.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status"
+          }
+        }
+      }
+    },
+    "engineering.column.team": {
+      "comment": "Column heading: a team.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Team"
+          }
+        }
+      }
+    },
+    "engineering.column.test": {
+      "comment": "Column heading: the name of an automated test.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test"
+          }
+        }
+      }
+    },
+    "engineering.column.time": {
+      "comment": "Column heading: when something happened.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time"
+          }
+        }
+      }
+    },
+    "engineering.column.title": {
+      "comment": "Column heading: the title of a pull request.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Title"
+          }
+        }
+      }
+    },
+    "engineering.column.waiting": {
+      "comment": "Column heading: how long it has waited.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting"
+          }
+        }
+      }
+    },
+    "engineering.deadline.before_migration": {
+      "comment": "A deadline: it must be done before the current migration ends.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before migration ends"
+          }
+        }
+      }
+    },
+    "engineering.error.load_failed": {
+      "comment": "Shown when the Engineering screen could not load.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load Engineering."
+          }
+        }
+      }
+    },
+    "engineering.github.handle": {
+      "comment": "A GitHub username with its @. %@ is the username without the @.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "@%@"
+          }
+        }
+      }
+    },
+    "engineering.health.fix_in": {
+      "comment": "A security fix is due. %@ is a length of time such as '2 days'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fix in %@"
+          }
+        }
+      }
+    },
+    "engineering.health.knowledge": {
+      "comment": "Label of the row naming the people who know the code well.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "People who know it well"
+          }
+        }
+      }
+    },
+    "engineering.loading.screen": {
+      "comment": "Shown with a spinner while the Engineering screen loads.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading engineering"
+          }
+        }
+      }
+    },
+    "engineering.meta.across_all_teams": {
+      "comment": "Beside a heading: the list covers every team.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Across all teams"
+          }
+        }
+      }
+    },
+    "engineering.meta.change_on_previous": {
+      "comment": "Beside a heading: the figure in brackets is the change on the previous 90 days.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change on the previous 90 days in brackets"
+          }
+        }
+      }
+    },
+    "engineering.meta.joined": {
+      "comment": "Joins two short notes beside a heading, such as '14 repos · 3 shown'. Each %@ is one note.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@"
+          }
+        }
+      }
+    },
+    "engineering.meta.next_90_days": {
+      "comment": "Beside a heading: the list looks at the next 90 days.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next 90 days"
+          }
+        }
+      }
+    },
+    "engineering.meta.oldest_first": {
+      "comment": "Beside a heading: the list is sorted with the longest wait first.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oldest first"
+          }
+        }
+      }
+    },
+    "engineering.meta.worst_first": {
+      "comment": "Beside a heading: the list is sorted with the worst first.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Worst first"
+          }
+        }
+      }
+    },
+    "engineering.metric.change_failure_rate": {
+      "comment": "Name of a performance measure, with its group in front: 'Quality · Change failure rate'. Shown above its figure.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quality · Change failure rate"
+          }
+        }
+      }
+    },
+    "engineering.metric.deployment_frequency": {
+      "comment": "Name of a performance measure, with its group in front: 'DORA · Deployment frequency'. Shown above its figure.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DORA · Deployment frequency"
+          }
+        }
+      }
+    },
+    "engineering.metric.diffs_per_engineer": {
+      "comment": "Name of a performance measure, with its group in front: 'Speed · Diffs per engineer'. Shown above its figure.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speed · Diffs per engineer"
+          }
+        }
+      }
+    },
+    "engineering.metric.dxi_survey": {
+      "comment": "Name of a performance measure, with its group in front: 'Effectiveness · DXI survey'. Shown above its figure.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effectiveness · DXI survey"
+          }
+        }
+      }
+    },
+    "engineering.metric.lead_time": {
+      "comment": "Name of a performance measure, with its group in front: 'Speed · Lead time for changes'. Shown above its figure.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speed · Lead time for changes"
+          }
+        }
+      }
+    },
+    "engineering.metric.new_capability_work": {
+      "comment": "Name of a performance measure, with its group in front: 'Impact · New capability work'. Shown above its figure.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impact · New capability work"
+          }
+        }
+      }
+    },
+    "engineering.metric.recovery_time": {
+      "comment": "Name of a performance measure, with its group in front: 'Quality · Recovery time'. Shown above its figure.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quality · Recovery time"
+          }
+        }
+      }
+    },
+    "engineering.note.level": {
+      "comment": "Under a figure that has not changed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level with last month"
+          }
+        }
+      }
+    },
+    "engineering.note.lowered_from": {
+      "comment": "Under a figure that has gone down. %@ is the earlier value, such as '2.3 days'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Down from %@"
+          }
+        }
+      }
+    },
+    "engineering.note.raised_from": {
+      "comment": "Under a figure that has gone up. %@ is the earlier value, such as '3.1' or '6%'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up from %@"
+          }
+        }
+      }
+    },
+    "engineering.note.raised_since": {
+      "comment": "Under a survey score that has risen. The first %lld is the points gained, the second the quarter number, such as 3 for Q3.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up %lld since Q%lld"
+          }
+        }
+      }
+    },
+    "engineering.note.target": {
+      "comment": "Under a figure that has a target. %@ is the target, such as '60%'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Target %@"
+          }
+        }
+      }
+    },
+    "engineering.pull_request.in_repository": {
+      "comment": "A pull request in the review table: the repository, then the title. The first %@ is the repository, the second the title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@"
+          }
+        }
+      }
+    },
+    "engineering.repositories.count": {
+      "comment": "How many repositories the team has, such as '14 repos'. %lld is the number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld repo"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld repos"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "engineering.repositories.shown": {
+      "comment": "How many repositories the table shows, such as '3 shown'. %lld is the number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld shown"
+          }
+        }
+      }
+    },
+    "engineering.repository.error_load_failed": {
+      "comment": "Shown when a repository could not load.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load this repository."
+          }
+        }
+      }
+    },
+    "engineering.repository.error_not_found": {
+      "comment": "Shown when the repository no longer exists.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This repository no longer exists."
+          }
+        }
+      }
+    },
+    "engineering.repository.failed_of_runs": {
+      "comment": "How often a test failed. The first %lld is the failures, the second the runs.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of %lld"
+          }
+        }
+      }
+    },
+    "engineering.repository.loading": {
+      "comment": "Shown with a spinner while a repository loads.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading repository"
+          }
+        }
+      }
+    },
+    "engineering.repository.meta_dependencies_ownership": {
+      "comment": "Beside the health heading.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dependencies and ownership"
+          }
+        }
+      }
+    },
+    "engineering.repository.meta_main_branch": {
+      "comment": "Beside the recent builds heading: they are builds of the main branch.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Main branch"
+          }
+        }
+      }
+    },
+    "engineering.repository.note_failing_since": {
+      "comment": "Under a failing build: when it started failing. %@ is a time such as '08:40'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Since %@ today"
+          }
+        }
+      }
+    },
+    "engineering.repository.note_fix_due": {
+      "comment": "Under the vulnerability count: how long is left to fix it. %@ is a length of time such as '2 days'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fix due in %@"
+          }
+        }
+      }
+    },
+    "engineering.repository.note_flaky_up_from": {
+      "comment": "Under the flaky test count: it has gone up. %lld is the earlier count.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up from %lld"
+          }
+        }
+      }
+    },
+    "engineering.repository.note_last_deploy": {
+      "comment": "Under the deploy rate: when it last deployed. %@ is a day and time such as 'yesterday 16:05'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last: %@"
+          }
+        }
+      }
+    },
+    "engineering.repository.note_waiting_over_target": {
+      "comment": "Under the open pull requests: how many have waited past the 48-hour review target. %lld is the number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld waiting over 48 hours"
+          }
+        }
+      }
+    },
+    "engineering.repository.owned_by": {
+      "comment": "Under a repository's name: which team owns it. %@ is the team's name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Owned by %@"
+          }
+        }
+      }
+    },
+    "engineering.repository.pull_requests_shown": {
+      "comment": "Beside the pull requests heading. The first %lld is how many are shown, the second how many are open.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of %lld shown"
+          }
+        }
+      }
+    },
+    "engineering.repository.section_builds": {
+      "comment": "Heading of a repository's table of recent builds.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recent builds"
+          }
+        }
+      }
+    },
+    "engineering.repository.section_flaky_tests": {
+      "comment": "Heading of a repository's table of tests that fail at random.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flaky tests"
+          }
+        }
+      }
+    },
+    "engineering.repository.section_health": {
+      "comment": "Heading of a repository's table of dependencies and ownership.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Health"
+          }
+        }
+      }
+    },
+    "engineering.repository.section_pull_requests": {
+      "comment": "Heading of a repository's table of open pull requests.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pull requests"
+          }
+        }
+      }
+    },
+    "engineering.section.engineers": {
+      "comment": "Heading of the table of engineers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engineers"
+          }
+        }
+      }
+    },
+    "engineering.section.performance": {
+      "comment": "Heading above the seven performance figures.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Performance"
+          }
+        }
+      }
+    },
+    "engineering.section.performance_by_team": {
+      "comment": "Heading of the table of delivery measures for each team.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Performance by team"
+          }
+        }
+      }
+    },
+    "engineering.section.repositories": {
+      "comment": "Heading of the table of repositories.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repositories"
+          }
+        }
+      }
+    },
+    "engineering.section.review": {
+      "comment": "Heading of the table of pull requests waiting for review.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for review"
+          }
+        }
+      }
+    },
+    "engineering.section.tech_debt": {
+      "comment": "Heading of the table of old software that must be replaced or upgraded.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tech debt and end of life"
+          }
+        }
+      }
+    },
+    "engineering.section.tooling": {
+      "comment": "Heading of the table of dependencies and tooling.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dependencies and tooling"
+          }
+        }
+      }
+    },
+    "engineering.stat.deploys": {
+      "comment": "Name of the figure showing how often it is deployed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deploys"
+          }
+        }
+      }
+    },
+    "engineering.stat.flaky_tests": {
+      "comment": "Name of the figure showing how many tests fail at random.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flaky tests"
+          }
+        }
+      }
+    },
+    "engineering.stat.high_vulnerabilities": {
+      "comment": "Name of the figure showing how many serious security weaknesses it has.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "High vulnerabilities"
+          }
+        }
+      }
+    },
+    "engineering.stat.main_build": {
+      "comment": "Name of the figure showing whether the main branch builds.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Main build"
+          }
+        }
+      }
+    },
+    "engineering.stat.open_pull_requests": {
+      "comment": "Name of the figure showing how many pull requests are open.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open pull requests"
+          }
+        }
+      }
+    },
+    "engineering.subtitle": {
+      "comment": "Short description beside the Engineering title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Performance, code and people who ship it"
+          }
+        }
+      }
+    },
+    "engineering.subtitle.rollup": {
+      "comment": "Short description beside the Engineering title for the Head of Engineering: each team is compared only with its own past.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each team against its own trend"
+          }
+        }
+      }
+    },
+    "engineering.time.earlier": {
+      "comment": "Shown in place of a time for something that happened before yesterday. %@ is a short date.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@"
+          }
+        }
+      }
+    },
+    "engineering.time.yesterday": {
+      "comment": "Shown in place of a time for something that happened yesterday.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yesterday"
+          }
+        }
+      }
+    },
+    "engineering.title": {
+      "comment": "Title of the Engineering screen, at the top of the window.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engineering"
+          }
+        }
+      }
+    },
+    "engineering.tooling.adoption": {
+      "comment": "How many engineers use something. The first %lld is how many, the second how many engineers there are.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of %lld engineers"
+          }
+        }
+      }
+    },
+    "engineering.tooling.assistant": {
+      "comment": "How many engineers use the AI assistant each week.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI assistant use, weekly active"
+          }
+        }
+      }
+    },
+    "engineering.tooling.end_of_life": {
+      "comment": "The vendor will soon stop supporting it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End of life soon"
+          }
+        }
+      }
+    },
+    "engineering.tooling.runtime": {
+      "comment": "A runtime or database in use. The first %@ is its name and version, such as 'Node 22', the second the repository that uses it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ on %@"
+          }
+        }
+      }
+    },
+    "engineering.tooling.upgrade_by": {
+      "comment": "Something must be upgraded by a date. %@ is a month, such as 'April'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upgrade by %@"
+          }
+        }
+      }
+    },
+    "engineering.unit.days": {
+      "comment": "A length of time in days, such as '1.8 days'. %@ is the number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ days"
+          }
+        }
+      }
+    },
+    "engineering.unit.minutes": {
+      "comment": "A length of time in minutes, such as '42 min'. %@ is the number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ min"
+          }
+        }
+      }
+    },
+    "engineering.unit.per_day": {
+      "comment": "A rate per day, such as '4.2 / day'. %@ is the number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ / day"
+          }
+        }
+      }
+    },
+    "engineering.unit.per_week": {
+      "comment": "A rate per week, such as '3.4 / wk'. %@ is the number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ / wk"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
