@@ -47,6 +47,15 @@ struct ComponentSnapshotTests {
         }, width: 560)
     }
 
+    @Test func formControls() {
+        assertAppearances(of: VStack(alignment: .leading, spacing: 12) {
+            DSSegmentedControl("Level", selection: 1, options: [(0, "Low"), (1, "Medium"), (2, "High")]) { _ in }
+            DSSegmentedControl("Level", selection: 2, options: [(0, "Low"), (1, "Medium"), (2, "High")], isWorking: true) { _ in }
+            DSTextField("What will be done?", text: .constant("")) {}
+            DSTextField("What will be done?", text: .constant("Call the vendor"), isWorking: true) {}
+        }, width: 360)
+    }
+
     @Test func stats() {
         assertAppearances(of: DSStatStrip {
             DSStat(label: "Uptime", value: "99.97%", caption: "Above target", tone: .good)

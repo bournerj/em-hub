@@ -14,6 +14,9 @@ public enum RisksSource: Sendable {
 /// Wires up this component's internals and exposes only its use cases.
 public final class RisksComponentAssembler: Sendable {
     public let loadRisks: any LoadRisks
+    public let changeRiskLevel: any ChangeRiskLevel
+    public let addRiskMitigation: any AddRiskMitigation
+    public let acknowledgeRisk: any AcknowledgeRisk
 
     /// - Parameter audience: who is looking; it decides what comes back.
     public init(source: RisksSource, audience: RisksAudience) {
@@ -25,5 +28,8 @@ public final class RisksComponentAssembler: Sendable {
             LocalRisksRepository(database: database, delay: delay)
         }
         loadRisks = LoadRisksUseCase(repository: repository, audience: audience)
+        changeRiskLevel = ChangeRiskLevelUseCase(repository: repository, audience: audience)
+        addRiskMitigation = AddRiskMitigationUseCase(repository: repository, audience: audience)
+        acknowledgeRisk = AcknowledgeRiskUseCase(repository: repository, audience: audience)
     }
 }

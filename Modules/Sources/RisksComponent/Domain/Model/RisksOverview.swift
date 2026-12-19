@@ -117,4 +117,10 @@ public struct RisksOverview: Hashable, Sendable {
 
 public enum RisksError: Error, Equatable, Sendable {
     case unavailable
+    /// No such risk, or not one the viewer can see.
+    case notFound
+    /// The viewer can see it but this change is not theirs to make.
+    case notAllowed
+    /// What was entered can't be saved, such as an empty step.
+    case invalid
 }

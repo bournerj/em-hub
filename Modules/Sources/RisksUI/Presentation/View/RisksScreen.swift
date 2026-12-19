@@ -11,9 +11,12 @@ struct RisksScreen<ViewModel: RisksViewModel>: View {
             .navigationSubtitle(Text(subtitle))
             .dsInspector(hasSelection: viewModel.selectedRisk != nil, onDismiss: { viewModel.select(riskID: nil) }) {
                 if let risk = viewModel.selectedRisk {
-                    RiskPanel(risk: risk) { viewModel.select(riskID: nil) }
+                    RiskPanel(risk: risk, viewModel: viewModel, isHeadOfEngineering: isHeadOfEngineering) {
+                        viewModel.select(riskID: nil)
+                    }
                 }
             }
+            .dsAnnouncing(viewModel.announcement)
             .task { await viewModel.load() }
     }
 
@@ -36,6 +39,9 @@ struct RisksScreen<ViewModel: RisksViewModel>: View {
                 DSButton(RisksStrings.tryAgain, kind: .secondary) { Task { await viewModel.reload() } }
             }
         case .loaded(let overview):
+            if let failure = viewModel.editFailure {
+                DSMessage(failure.text) { EmptyView() }
+            }
             if overview.audience == .headOfEngineering {
                 sharedRisks(overview)
                 decisions(overview, showsReason: false)
@@ -89,7 +95,9 @@ struct RisksScreen<ViewModel: RisksViewModel>: View {
             ) {
                 ForEach(overview.risks) { risk in
                     DSTableRow {
-                        DSTableText(risk.title, isFirstColumn: true)
+                        DSTableLink(risk.title, isSelected: risk.id == viewModel.selectedRiskID) {
+                            viewModel.select(riskID: risk.id)
+                        }
                         DSTableText(risk.teamsText, secondary: true)
                         levelCell(risk)
                         DSTableText(risk.owner, secondary: true)
@@ -145,22 +153,50 @@ struct RisksScreen<ViewModel: RisksViewModel>: View {
     }
 }
 
-/// The side panel for one risk.
-struct RiskPanel: View {
+/// The side panel for one risk. An engineering manager can change the level and
+/// add steps; the Head of Engineering can acknowledge.
+struct RiskPanel<ViewModel: RisksViewModel>: View {
     let risk: Risk
+    let viewModel: ViewModel
+    let isHeadOfEngineering: Bool
     let onClose: () -> Void
+    @State private var newStep = ""
+
+    private var levelOptions: [(value: RiskLevel, title: LocalizedStringResource)] {
+        [(.low, RisksStrings.levelLow), (.medium, RisksStrings.levelMedium), (.high, RisksStrings.levelHigh)]
+    }
 
     var body: some View {
         DSDetailPanel {
             DSInspectorHeader(eyebrow: risk.eyebrow, eyebrowTone: risk.level.tone.designTone, title: risk.title, onClose: onClose)
             Text(risk.summary).dsTextStyle(.body)
             DSFactList(risk.facts)
+            if !isHeadOfEngineering {
+                DSSectionHeader(RisksStrings.sectionLevel)
+                DSSegmentedControl(
+                    RisksStrings.sectionLevel, selection: risk.level, options: levelOptions, isWorking: viewModel.isSaving
+                ) { level in Task { await viewModel.changeLevel(riskID: risk.id, to: level) } }
+            }
             if !risk.mitigationLines.isEmpty {
                 DSSectionHeader(RisksStrings.sectionMitigation)
                 ForEach(risk.mitigationLines, id: \.self) { line in
                     Text(line).dsTextStyle(.callout, .secondary)
                 }
             }
+            if isHeadOfEngineering {
+                if risk.acknowledged == nil {
+                    DSButton(RisksStrings.acknowledge, kind: .secondary, isLoading: viewModel.isSaving) {
+                        Task { await viewModel.acknowledge(riskID: risk.id) }
+                    }
+                }
+            } else {
+                DSSectionHeader(RisksStrings.sectionAddStep)
+                DSTextField(RisksStrings.addStepField, text: $newStep, isWorking: viewModel.isSaving) {
+                    let text = newStep
+                    Task { if await viewModel.addStep(riskID: risk.id, text: text) { newStep = "" } }
+                }
+            }
         }
+        .onChange(of: risk.id) { newStep = "" }
     }
 }

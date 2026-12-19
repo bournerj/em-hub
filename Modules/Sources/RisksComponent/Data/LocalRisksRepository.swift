@@ -64,24 +64,64 @@ struct LocalRisksRepository: RisksRepository {
         try? await Task.sleep(for: delay)
         do {
             try await setup.run()
-            let calendar = Calendar.current
-            let today = calendar.startOfDay(for: now())
-            return try await database.query("SELECT * FROM risks").compactMap { row in
-                guard let id = row.text("id"), let title = row.text("title"), let summary = row.text("summary"),
-                      let level = row.integer("level").flatMap({ RiskLevel(rawValue: Int($0)) }),
-                      let owner = row.text("owner"), let sharing = RiskSharing(stored: row.text("sharing") ?? ""),
-                      let raised = row.date("raised"), let review = row.date("review") else { return nil }
-                let days = calendar.dateComponents([.day], from: today, to: calendar.startOfDay(for: review)).day ?? 0
-                return Risk(
-                    id: id, title: title, summary: summary, level: level, owner: owner,
-                    teams: [String](stored: row.text("teams")), sharing: sharing, raised: raised, review: review,
-                    reviewIn: .seconds(days * 86400), service: row.text("service"),
-                    mitigation: [String](stored: row.text("mitigation")), acknowledged: row.date("acknowledged")
-                )
-            }
+            return try await database.query("SELECT * FROM risks").compactMap(risk(from:))
         } catch {
             throw .unavailable
         }
+    }
+
+    func risk(id: String) async throws(RisksRepositoryError) -> Risk? {
+        do {
+            try await setup.run()
+            return try await database.query("SELECT * FROM risks WHERE id = ?", [.text(id)]).compactMap(risk(from:)).first
+        } catch {
+            throw .unavailable
+        }
+    }
+
+    func setLevel(id: String, level: RiskLevel) async throws(RisksRepositoryError) {
+        try await change(id, "UPDATE risks SET level = ? WHERE id = ?", [.integer(Int64(level.rawValue)), .text(id)])
+    }
+
+    func addMitigation(id: String, step: String) async throws(RisksRepositoryError) {
+        guard let current = try await risk(id: id) else { throw .notFound }
+        try await change(id, "UPDATE risks SET mitigation = ? WHERE id = ?", [.text((current.mitigation + [step]).stored), .text(id)])
+    }
+
+    func acknowledge(id: String) async throws(RisksRepositoryError) {
+        try await change(id, "UPDATE risks SET acknowledged = ? WHERE id = ?", [.date(now()), .text(id)])
+    }
+
+    /// Runs an update for one risk, after the same pause a network would take.
+    private func change(_ id: String, _ sql: String, _ parameters: [SQLValue]) async throws(RisksRepositoryError) {
+        try? await Task.sleep(for: delay / 2)
+        do {
+            try await setup.run()
+            guard !(try await database.query("SELECT id FROM risks WHERE id = ?", [.text(id)])).isEmpty else {
+                throw RisksRepositoryError.notFound
+            }
+            try await database.execute(sql, parameters)
+        } catch let error as RisksRepositoryError {
+            throw error
+        } catch {
+            throw .unavailable
+        }
+    }
+
+    /// A stored row as a risk, with the time to its review worked out from the clock.
+    private func risk(from row: SQLRow) -> Risk? {
+        let calendar = Calendar.current
+        guard let id = row.text("id"), let title = row.text("title"), let summary = row.text("summary"),
+              let level = row.integer("level").flatMap({ RiskLevel(rawValue: Int($0)) }),
+              let owner = row.text("owner"), let sharing = RiskSharing(stored: row.text("sharing") ?? ""),
+              let raised = row.date("raised"), let review = row.date("review") else { return nil }
+        let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: now()), to: calendar.startOfDay(for: review)).day ?? 0
+        return Risk(
+            id: id, title: title, summary: summary, level: level, owner: owner,
+            teams: [String](stored: row.text("teams")), sharing: sharing, raised: raised, review: review,
+            reviewIn: .seconds(days * 86400), service: row.text("service"),
+            mitigation: [String](stored: row.text("mitigation")), acknowledged: row.date("acknowledged")
+        )
     }
 
     func decisions() async throws(RisksRepositoryError) -> [Decision] {

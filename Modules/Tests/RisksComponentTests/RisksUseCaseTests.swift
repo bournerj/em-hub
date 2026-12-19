@@ -16,6 +16,15 @@ private struct FakeRisksRepository: RisksRepository {
         if fails { throw .unavailable }
         return SampleRisksData.decisions(now: now)
     }
+
+    func risk(id: String) async throws(RisksRepositoryError) -> Risk? {
+        if fails { throw .unavailable }
+        return SampleRisksData.risks(now: now).first { $0.id == id }
+    }
+
+    func setLevel(id: String, level: RiskLevel) async throws(RisksRepositoryError) { throw .unavailable }
+    func addMitigation(id: String, step: String) async throws(RisksRepositoryError) { throw .unavailable }
+    func acknowledge(id: String) async throws(RisksRepositoryError) { throw .unavailable }
 }
 
 /// 17 December 2026, midday.

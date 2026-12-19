@@ -11,7 +11,10 @@ public struct RisksUIAssembler {
     }
 
     public func makeRisksScreen() -> some View {
-        RisksRoot(loadRisks: risksComponentAssembler.loadRisks)
+        RisksRoot(
+            loadRisks: risksComponentAssembler.loadRisks, changeRiskLevel: risksComponentAssembler.changeRiskLevel,
+            addRiskMitigation: risksComponentAssembler.addRiskMitigation, acknowledgeRisk: risksComponentAssembler.acknowledgeRisk
+        )
     }
 }
 
@@ -19,8 +22,14 @@ public struct RisksUIAssembler {
 private struct RisksRoot: View {
     @State private var viewModel: RealRisksViewModel
 
-    init(loadRisks: any LoadRisks) {
-        _viewModel = State(initialValue: RealRisksViewModel(loadRisks: loadRisks))
+    init(
+        loadRisks: any LoadRisks, changeRiskLevel: any ChangeRiskLevel, addRiskMitigation: any AddRiskMitigation,
+        acknowledgeRisk: any AcknowledgeRisk
+    ) {
+        _viewModel = State(initialValue: RealRisksViewModel(
+            loadRisks: loadRisks, changeRiskLevel: changeRiskLevel, addRiskMitigation: addRiskMitigation,
+            acknowledgeRisk: acknowledgeRisk
+        ))
     }
 
     var body: some View {

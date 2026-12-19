@@ -1,6 +1,18 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "risks.action.acknowledge": {
+      "comment": "Button in a risk's panel for the Head of Engineering to say they have seen the risk.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acknowledge"
+          }
+        }
+      }
+    },
     "risks.action.try_again": {
       "comment": "Button that tries loading again.",
       "extractionState": "manual",
@@ -9,6 +21,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Try again"
+          }
+        }
+      }
+    },
+    "risks.announce.acknowledged": {
+      "comment": "Said by the screen reader after the Head of Engineering acknowledges a risk. %@ is the risk's title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acknowledged: %@"
+          }
+        }
+      }
+    },
+    "risks.announce.level_changed": {
+      "comment": "Said by the screen reader after a risk's level changes. The first %@ is the risk's title, the second the new level such as 'High'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is now %@"
+          }
+        }
+      }
+    },
+    "risks.announce.step_added": {
+      "comment": "Said by the screen reader after a step is added to a risk. %@ is the risk's title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step added to: %@"
           }
         }
       }
@@ -141,6 +189,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "No open risks."
+          }
+        }
+      }
+    },
+    "risks.error.acknowledge_failed": {
+      "comment": "Shown when acknowledging a risk did not work. %@ is the risk's title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't acknowledge: %@"
+          }
+        }
+      }
+    },
+    "risks.error.add_step_failed": {
+      "comment": "Shown when adding a step to a risk did not work. %@ is the risk's title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't add the step to: %@"
+          }
+        }
+      }
+    },
+    "risks.error.change_level_failed": {
+      "comment": "Shown when changing how serious a risk is did not work. %@ is the risk's title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't change the level of: %@"
           }
         }
       }
@@ -301,6 +385,18 @@
         }
       }
     },
+    "risks.panel.add_step_field": {
+      "comment": "Hint inside the box for typing a new step to what is being done about a risk.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What will be done?"
+          }
+        }
+      }
+    },
     "risks.panel.eyebrow": {
       "comment": "Small line at the top of the risk panel for a risk that is not shared. %@ is the level such as 'High'.",
       "extractionState": "manual",
@@ -325,6 +421,18 @@
         }
       }
     },
+    "risks.section.add_step": {
+      "comment": "Heading in a risk's panel above the box for adding a step to what is being done.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a step"
+          }
+        }
+      }
+    },
     "risks.section.decisions": {
       "comment": "Heading of the table of decisions the team has made.",
       "extractionState": "manual",
@@ -333,6 +441,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Decisions"
+          }
+        }
+      }
+    },
+    "risks.section.level": {
+      "comment": "Heading in a risk's panel above the choice of how serious it is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level"
           }
         }
       }

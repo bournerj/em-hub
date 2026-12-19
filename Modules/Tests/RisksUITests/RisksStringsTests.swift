@@ -49,4 +49,10 @@ struct RisksStringsTests {
         #expect(RiskLevel.high.text == "High")
         #expect(RiskLevel.low.text == "Low")
     }
+
+    @Test func editFailuresNameTheRisk() {
+        #expect(String(localized: RiskEditFailure.level(title: "T").text) == "Couldn't change the level of: T")
+        #expect(String(localized: RiskEditFailure.step(title: "T").text) == "Couldn't add the step to: T")
+        #expect(String(localized: RiskEditFailure.acknowledge(title: "T").text) == "Couldn't acknowledge: T")
+    }
 }

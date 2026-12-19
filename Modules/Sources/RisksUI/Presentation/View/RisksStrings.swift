@@ -20,6 +20,94 @@ enum RisksStrings {
         comment: "Title of the Risks and decisions screen, at the top of the window."
     )
 
+    /// Heading in a risk's panel above the choice of how serious it is.
+    static let sectionLevel = LocalizedStringResource(
+        "risks.section.level",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Heading in a risk's panel above the choice of how serious it is."
+    )
+
+    /// Heading in a risk's panel above the box for adding a step to what is being done.
+    static let sectionAddStep = LocalizedStringResource(
+        "risks.section.add_step",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Heading in a risk's panel above the box for adding a step to what is being done."
+    )
+
+    /// Hint inside the box for typing a new step to what is being done about a risk.
+    static let addStepField = LocalizedStringResource(
+        "risks.panel.add_step_field",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Hint inside the box for typing a new step to what is being done about a risk."
+    )
+
+    /// Button in a risk's panel for the Head of Engineering to say they have seen the risk.
+    static let acknowledge = LocalizedStringResource(
+        "risks.action.acknowledge",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Button in a risk's panel for the Head of Engineering to say they have seen the risk."
+    )
+
+    /// Shown when changing how serious a risk is did not work. %@ is the risk's title.
+    static func changeLevelFailed(_ a: String) -> LocalizedStringResource {
+        LocalizedStringResource(
+            "risks.error.change_level_failed",
+            defaultValue: "\(a)",
+            bundle: .atURL(Bundle.module.bundleURL),
+            comment: "Shown when changing how serious a risk is did not work. %@ is the risk's title."
+        )
+    }
+
+    /// Shown when adding a step to a risk did not work. %@ is the risk's title.
+    static func addStepFailed(_ a: String) -> LocalizedStringResource {
+        LocalizedStringResource(
+            "risks.error.add_step_failed",
+            defaultValue: "\(a)",
+            bundle: .atURL(Bundle.module.bundleURL),
+            comment: "Shown when adding a step to a risk did not work. %@ is the risk's title."
+        )
+    }
+
+    /// Shown when acknowledging a risk did not work. %@ is the risk's title.
+    static func acknowledgeFailed(_ a: String) -> LocalizedStringResource {
+        LocalizedStringResource(
+            "risks.error.acknowledge_failed",
+            defaultValue: "\(a)",
+            bundle: .atURL(Bundle.module.bundleURL),
+            comment: "Shown when acknowledging a risk did not work. %@ is the risk's title."
+        )
+    }
+
+    /// Said by the screen reader after a risk's level changes. The first %@ is the risk's title, the second the new level such as 'High'.
+    static func levelChanged(_ a: String, _ b: String) -> LocalizedStringResource {
+        LocalizedStringResource(
+            "risks.announce.level_changed",
+            defaultValue: "\(a) \(b)",
+            bundle: .atURL(Bundle.module.bundleURL),
+            comment: "Said by the screen reader after a risk's level changes. The first %@ is the risk's title, the second the new level such as 'High'."
+        )
+    }
+
+    /// Said by the screen reader after a step is added to a risk. %@ is the risk's title.
+    static func stepAdded(_ a: String) -> LocalizedStringResource {
+        LocalizedStringResource(
+            "risks.announce.step_added",
+            defaultValue: "\(a)",
+            bundle: .atURL(Bundle.module.bundleURL),
+            comment: "Said by the screen reader after a step is added to a risk. %@ is the risk's title."
+        )
+    }
+
+    /// Said by the screen reader after the Head of Engineering acknowledges a risk. %@ is the risk's title.
+    static func acknowledgedAnnounce(_ a: String) -> LocalizedStringResource {
+        LocalizedStringResource(
+            "risks.announce.acknowledged",
+            defaultValue: "\(a)",
+            bundle: .atURL(Bundle.module.bundleURL),
+            comment: "Said by the screen reader after the Head of Engineering acknowledges a risk. %@ is the risk's title."
+        )
+    }
+
     /// Short description beside the title for an engineering manager: the screen is their team's log.
     static let subtitleTeam = LocalizedStringResource(
         "risks.subtitle.team",
