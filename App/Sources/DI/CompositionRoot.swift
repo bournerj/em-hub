@@ -64,7 +64,7 @@ final class CompositionRoot {
 
     private lazy var engineeringComponentAssembler = EngineeringComponentAssembler(source: .sample(delay: .seconds(1)))
 
-    private lazy var serviceComponentAssembler = ServiceComponentAssembler(source: .sample(delay: .seconds(1)))
+    private lazy var serviceComponentAssembler = ServiceComponentAssembler(source: .local(database, delay: .milliseconds(600)))
 
     /// Personal information goes only to the engineering manager. The Head of
     /// Engineering's People data would be rolled-up gaps with no names, which is

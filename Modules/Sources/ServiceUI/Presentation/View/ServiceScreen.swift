@@ -41,6 +41,16 @@ struct ServiceScreen<ViewModel: ServiceViewModel>: View {
                     )
                 }
             }
+            if let history = overview.uptimeHistory, !history.downtimeMinutes.isEmpty {
+                DSBarChart(
+                    title: String(localized: ServiceStrings.uptimeChartTitle),
+                    values: history.values,
+                    startLabel: history.startLabel,
+                    endLabel: history.endLabel,
+                    summary: history.summary,
+                    height: 120
+                )
+            }
             tickets(overview)
             HStack(alignment: .top, spacing: DSSpacing.x32) {
                 incidents(overview)

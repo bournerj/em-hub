@@ -16,13 +16,45 @@ enum SampleServiceData {
         return Calendar.current.date(from: DateComponents(year: year, month: month, day: day, hour: hour, minute: minute)) ?? now
     }
 
-    static func overview(now: Date) -> ServiceOverview {
+    /// The uptime the website has to meet.
+    static let webUptimeTarget = 0.999
+
+    /// How many days of website downtime the headline figure covers.
+    static let uptimeWindowDays = 30
+
+    /// Minutes of downtime on an ordinary day, repeating.
+    private static let ordinaryDowntime = [0, 0, 1, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+
+    /// The part of the payment timeouts incident that took the website down.
+    static let incidentWebDowntime = 14
+
+    /// Minutes the website was made up as down on a day: a few on ordinary days,
+    /// and more on the day of the payment timeouts incident.
+    static func webDowntimeMinutes(on day: Date, now: Date) -> Int {
+        let calendar = Calendar.current
+        if let incident = incidents(now: now).first(where: { $0.id == "inc-timeouts" }),
+           calendar.isDate(incident.started, inSameDayAs: day) {
+            return incidentWebDowntime
+        }
+        return ordinaryDowntime[calendar.ordinality(of: .day, in: .year, for: day).map { $0 % ordinaryDowntime.count } ?? 0]
+    }
+
+    /// The first and last day of the uptime window: the 30 days ending yesterday.
+    static func uptimeWindow(now: Date) -> (first: Date, last: Date) {
+        let calendar = Calendar.current
+        let last = calendar.date(byAdding: .day, value: -1, to: calendar.startOfDay(for: now)) ?? now
+        return (calendar.date(byAdding: .day, value: -(uptimeWindowDays - 1), to: last) ?? last, last)
+    }
+
+    /// - Parameter uptime: The kept history to take the web uptime figure from; the
+    ///   figure is made up if nil.
+    static func overview(now: Date, uptime: UptimeHistory? = nil) -> ServiceOverview {
         ServiceOverview(
             metrics: [
                 .init(kind: .ticketsWithinSla, measure: .percent(0.94, decimals: 0), note: .target(.percent(0.95, decimals: 0)), tone: .warn),
                 .init(kind: .crashFreeSessions, measure: .percent(0.997, decimals: 1), note: .mobileLevel, tone: .neutral),
                 .init(kind: .apiResponseP95, measure: .milliseconds(240), note: .loweredFrom(.milliseconds(290)), tone: .good),
-                .init(kind: .webUptime, measure: .percent(0.9996, decimals: 2), note: .target(.percent(0.999, decimals: 1)), tone: .good),
+                webUptimeMetric(uptime),
                 .init(kind: .errorBudgetLeft, measure: .percent(0.62, decimals: 0), note: .service("Payments API"), tone: .neutral),
                 .init(kind: .appStoreRating, measure: .rating(4.6), note: .newReviews(12), tone: .neutral),
             ],
@@ -34,7 +66,17 @@ enum SampleServiceData {
                 OnCallShift(id: "now", start: .thisWeek, primary: "Tom B.", secondary: "Aisha K."),
                 OnCallShift(id: "next", start: .from(date(month: 12, day: 21, now: now)), primary: "Priya N.", secondary: "Leo M."),
             ],
-            pagesOutOfHoursThisWeek: 3
+            pagesOutOfHoursThisWeek: 3,
+            uptimeHistory: uptime
+        )
+    }
+
+    private static func webUptimeMetric(_ history: UptimeHistory?) -> ServiceMetric {
+        let target = ServiceNote.target(.percent(webUptimeTarget, decimals: 1))
+        guard let history else { return .init(kind: .webUptime, measure: .percent(0.9996, decimals: 2), note: target, tone: .good) }
+        return .init(
+            kind: .webUptime, measure: .percent(history.uptime, decimals: 2), note: target,
+            tone: history.meets(target: webUptimeTarget) ? .good : .warn
         )
     }
 

@@ -135,6 +135,48 @@ public struct OnCallShift: Identifiable, Hashable, Sendable {
     }
 }
 
+/// How long the website was down on each of the last days, from which its
+/// uptime is worked out. The headline figure and the chart read the same days,
+/// so they can't disagree.
+public struct UptimeHistory: Hashable, Sendable {
+    public static let minutesPerDay = 24 * 60
+
+    /// The first day in the history.
+    public let firstDay: Date
+    /// Whole minutes down on each day, oldest first, ending yesterday.
+    public let downtimeMinutes: [Int]
+
+    public init(firstDay: Date, downtimeMinutes: [Int]) {
+        self.firstDay = firstDay
+        self.downtimeMinutes = downtimeMinutes
+    }
+
+    public var lastDay: Date {
+        Calendar.current.date(byAdding: .day, value: max(downtimeMinutes.count - 1, 0), to: firstDay) ?? firstDay
+    }
+
+    public var totalDowntimeMinutes: Int { downtimeMinutes.reduce(0, +) }
+
+    /// The share of the whole period the site was up. 0.9996 is 99.96%. 1 with no history.
+    public var uptime: Double {
+        guard !downtimeMinutes.isEmpty else { return 1 }
+        return 1 - Double(totalDowntimeMinutes) / Double(downtimeMinutes.count * Self.minutesPerDay)
+    }
+
+    /// How many days had any downtime.
+    public var daysWithDowntime: Int { downtimeMinutes.filter { $0 > 0 }.count }
+
+    /// The day with the most downtime, if any day had some. The earliest wins a tie.
+    public var worstDay: (day: Date, minutes: Int)? {
+        guard let minutes = downtimeMinutes.max(), minutes > 0, let index = downtimeMinutes.firstIndex(of: minutes),
+              let day = Calendar.current.date(byAdding: .day, value: index, to: firstDay) else { return nil }
+        return (day, minutes)
+    }
+
+    /// Whether the uptime meets a target such as 0.999.
+    public func meets(target: Double) -> Bool { uptime >= target }
+}
+
 /// Everything the Service screen shows for one team.
 public struct ServiceOverview: Hashable, Sendable {
     public let metrics: [ServiceMetric]
@@ -143,11 +185,14 @@ public struct ServiceOverview: Hashable, Sendable {
     public let incidents: [IncidentSummary]
     public let onCall: [OnCallShift]
     public let pagesOutOfHoursThisWeek: Int
+    /// The last days of website downtime, when that history is kept.
+    public let uptimeHistory: UptimeHistory?
 
     public init(
         metrics: [ServiceMetric], tickets: [SupportTicket], incidents: [IncidentSummary],
-        onCall: [OnCallShift], pagesOutOfHoursThisWeek: Int
+        onCall: [OnCallShift], pagesOutOfHoursThisWeek: Int, uptimeHistory: UptimeHistory? = nil
     ) {
+        self.uptimeHistory = uptimeHistory
         self.metrics = metrics
         self.tickets = tickets
         self.incidents = incidents

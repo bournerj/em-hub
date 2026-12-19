@@ -23,6 +23,28 @@ struct ServiceStringsTests {
         #expect(ServiceNote.newReviews(12).text == "12 new reviews")
     }
 
+    private let december1 = Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 1))!
+
+    @Test func theDowntimeChartNamesTheWorstDay() {
+        let history = UptimeHistory(firstDay: december1, downtimeMinutes: [0, 1, 14, 2])
+        #expect(history.endLabel == "Worst day: 3 Dec, 14 minutes")
+        #expect(history.startLabel == "1 Dec")
+        #expect(history.values == [0, 1, 14, 2])
+        #expect(history.summary == "Minutes of downtime for each of the last 4 days, oldest first. Worst day: 3 Dec, 14 minutes")
+    }
+
+    @Test func oneMinuteAndOneDayAreSingular() {
+        let history = UptimeHistory(firstDay: december1, downtimeMinutes: [1])
+        #expect(history.endLabel == "Worst day: 1 Dec, 1 minute")
+        #expect(history.summary.hasPrefix("Minutes of downtime for the last 1 day, oldest first."))
+    }
+
+    @Test func noDowntimeSaysSo() {
+        let history = UptimeHistory(firstDay: december1, downtimeMinutes: [0, 0, 0])
+        #expect(history.endLabel == "No downtime")
+        #expect(history.summary.hasSuffix("No downtime"))
+    }
+
     @Test func countsUseTheRightPluralForm() {
         #expect(String(localized: ServiceStrings.pagesOutOfHours(1)) == "1 page out of hours this week")
         #expect(String(localized: ServiceStrings.pagesOutOfHours(3)) == "3 pages out of hours this week")

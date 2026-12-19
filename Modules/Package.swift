@@ -100,8 +100,8 @@ let package = Package(
         .testTarget(name: "EngineeringComponentTests", dependencies: ["EngineeringComponent", "EMCore"]),
 
         // Support tickets, reliability figures, incidents and on call.
-        .target(name: "ServiceComponent", dependencies: ["EMCore"]),
-        .testTarget(name: "ServiceComponentTests", dependencies: ["ServiceComponent", "EMCore"]),
+        .target(name: "ServiceComponent", dependencies: ["EMCore", "LocalStore"]),
+        .testTarget(name: "ServiceComponentTests", dependencies: ["ServiceComponent", "EMCore", "LocalStore"]),
 
         // The team's people, growth plans, succession and hiring. Personal
         // information: only the engineering manager may load it.

@@ -166,3 +166,17 @@ extension ServiceRollupNote {
         }
     }
 }
+
+extension UptimeHistory {
+    var values: [Double] { downtimeMinutes.map(Double.init) }
+
+    var startLabel: String { firstDay.shortDateText }
+
+    /// The label under the last bar: the worst day, or that there was none.
+    var endLabel: String {
+        guard let worst = worstDay else { return String(localized: ServiceStrings.uptimeEndNone) }
+        return String(localized: ServiceStrings.uptimeEndWorst(worst.day.shortDateText, worst.minutes))
+    }
+
+    var summary: String { String(localized: ServiceStrings.uptimeSummary(downtimeMinutes.count, endLabel)) }
+}

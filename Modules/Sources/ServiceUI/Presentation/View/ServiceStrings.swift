@@ -20,6 +20,40 @@ enum ServiceStrings {
         comment: "Title of the Service screen, at the top of the window."
     )
 
+    /// Title of the chart of how long the website was down on each day.
+    static let uptimeChartTitle = LocalizedStringResource(
+        "service.chart.uptime_title",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Title of the chart of how long the website was down on each day."
+    )
+
+    /// Under the last bar of the downtime chart: the day with the most downtime. %@ is the date such as '3 Dec', %lld is the minutes down.
+    static func uptimeEndWorst(_ a: String, _ b: Int) -> LocalizedStringResource {
+        LocalizedStringResource(
+            "service.chart.uptime_end_worst",
+            defaultValue: "\(a) \(b)",
+            bundle: .atURL(Bundle.module.bundleURL),
+            comment: "Under the last bar of the downtime chart: the day with the most downtime. %@ is the date such as '3 Dec', %lld is the minutes down."
+        )
+    }
+
+    /// Under the last bar of the downtime chart when the website had no downtime in the period.
+    static let uptimeEndNone = LocalizedStringResource(
+        "service.chart.uptime_end_none",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Under the last bar of the downtime chart when the website had no downtime in the period."
+    )
+
+    /// Read aloud for the downtime chart, after its title. %lld is how many days the chart covers; the %@ is a sentence about the worst day.
+    static func uptimeSummary(_ a: Int, _ b: String) -> LocalizedStringResource {
+        LocalizedStringResource(
+            "service.chart.uptime_summary",
+            defaultValue: "\(a) \(b)",
+            bundle: .atURL(Bundle.module.bundleURL),
+            comment: "Read aloud for the downtime chart, after its title. %lld is how many days the chart covers; the %@ is a sentence about the worst day."
+        )
+    }
+
     /// Short description beside the Service title for the Head of Engineering.
     static let subtitleRollup = LocalizedStringResource(
         "service.subtitle.rollup",

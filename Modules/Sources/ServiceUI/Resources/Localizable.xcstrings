@@ -25,6 +25,78 @@
         }
       }
     },
+    "service.chart.uptime_end_none": {
+      "comment": "Under the last bar of the downtime chart when the website had no downtime in the period.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No downtime"
+          }
+        }
+      }
+    },
+    "service.chart.uptime_end_worst": {
+      "comment": "Under the last bar of the downtime chart: the day with the most downtime. %@ is the date such as '3 Dec', %lld is the minutes down.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Worst day: %@, %lld minute"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Worst day: %@, %lld minutes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "service.chart.uptime_summary": {
+      "comment": "Read aloud for the downtime chart, after its title. %lld is how many days the chart covers; the %@ is a sentence about the worst day.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Minutes of downtime for the last %lld day, oldest first. %@"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Minutes of downtime for each of the last %lld days, oldest first. %@"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "service.chart.uptime_title": {
+      "comment": "Title of the chart of how long the website was down on each day.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Website downtime by day"
+          }
+        }
+      }
+    },
     "service.column.action": {
       "comment": "Column heading: a piece of follow-up work.",
       "extractionState": "manual",

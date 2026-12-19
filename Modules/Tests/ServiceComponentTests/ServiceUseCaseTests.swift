@@ -1,4 +1,5 @@
 import Foundation
+import LocalStore
 import Testing
 
 @testable import ServiceComponent
@@ -81,8 +82,8 @@ struct IncidentDetailTests {
     }
 }
 
-struct SampleServiceRepositoryTests {
-    private let repository = SampleServiceRepository(delay: .zero, now: { .now })
+struct LocalServiceRepositoryBasicsTests {
+    private let repository = LocalServiceRepository(database: try! LocalDatabase(), delay: .zero)
 
     @Test func everyIncidentInTheOverviewCanBeOpened() async throws {
         let overview = try await repository.overview()
