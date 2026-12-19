@@ -20,6 +20,7 @@ private struct FailingRepository: ActionsRepository {
     func openActions() async throws(ActionsRepositoryError) -> [OpenAction] { throw .unavailable }
     func doneActions(limit: Int) async throws(ActionsRepositoryError) -> [DoneAction] { throw .unavailable }
     func complete(id: String) async throws(ActionsRepositoryError) { throw .unavailable }
+    func reopen(id: String) async throws(ActionsRepositoryError) { throw .unavailable }
 }
 
 struct LoadActionsTests {
@@ -191,5 +192,61 @@ struct DoneActionsTests {
         await #expect(throws: ActionsError.unavailable) {
             try await LoadActionsUseCase(repository: FailingRepository(), audience: .engineeringManager)()
         }
+    }
+}
+
+struct ReopenActionTests {
+    @Test func aReopenedActionLeavesDoneAndIsOpenAgain() async throws {
+        let repository = repository()
+        try await CompleteActionUseCase(repository: repository)(id: "pay-482")
+        try await ReopenActionUseCase(repository: repository)(id: "pay-482")
+        let overview = try await LoadActionsUseCase(repository: repository, audience: .engineeringManager)()
+        #expect(overview.done.isEmpty)
+        #expect(overview.actions.count == 5)
+        #expect(overview.actions.contains { $0.id == "pay-482" })
+    }
+
+    @Test func itComesBackWithItsOriginalDueDateAndSource() async throws {
+        let repository = repository()
+        let before = try await repository.openActions().first { $0.id == "leo-review" }
+        try await repository.complete(id: "leo-review")
+        try await repository.reopen(id: "leo-review")
+        #expect(try await repository.openActions().first { $0.id == "leo-review" } == before)
+    }
+
+    @Test func itCanBeCompletedAgain() async throws {
+        let repository = repository()
+        try await repository.complete(id: "pay-482")
+        try await repository.reopen(id: "pay-482")
+        try await repository.complete(id: "pay-482")
+        #expect(try await repository.doneActions(limit: 10).map(\.id) == ["pay-482"])
+    }
+
+    @Test func anActionThatIsStillOpenOrUnknownIsNotFound() async throws {
+        let useCase = ReopenActionUseCase(repository: repository())
+        await #expect(throws: ActionsError.notFound) { try await useCase(id: "pay-482") }
+        await #expect(throws: ActionsError.notFound) { try await useCase(id: "missing") }
+    }
+
+    @Test func reopeningTwiceFailsTheSecondTime() async throws {
+        let repository = repository()
+        try await repository.complete(id: "pay-482")
+        let useCase = ReopenActionUseCase(repository: repository)
+        try await useCase(id: "pay-482")
+        await #expect(throws: ActionsError.notFound) { try await useCase(id: "pay-482") }
+    }
+
+    @Test func onlyTheOwnersCopyIsReopened() async throws {
+        let database = try LocalDatabase()
+        let sam = repository(owner: "sam", database: database)
+        let ines = repository(owner: "ines", database: database)
+        try await sam.complete(id: "pay-482")
+        try await ines.complete(id: "pay-482")
+        try await sam.reopen(id: "pay-482")
+        #expect(try await ines.doneActions(limit: 10).map(\.id) == ["pay-482"])
+    }
+
+    @Test func mapsRepositoryErrors() async {
+        await #expect(throws: ActionsError.unavailable) { try await ReopenActionUseCase(repository: FailingRepository())(id: "x") }
     }
 }

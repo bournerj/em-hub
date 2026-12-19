@@ -33,6 +33,9 @@ struct ActionsScreen<ViewModel: ActionsViewModel>: View {
             if let title = viewModel.failedCompletionTitle {
                 DSMessage(ActionsStrings.completeFailed(title)) { EmptyView() }
             }
+            if let title = viewModel.failedReopenTitle {
+                DSMessage(ActionsStrings.reopenFailed(title)) { EmptyView() }
+            }
             if overview.actions.isEmpty {
                 DSMessage(ActionsStrings.noActions) { EmptyView() }
             } else if overview.audience == .headOfEngineering {
@@ -64,13 +67,17 @@ struct ActionsScreen<ViewModel: ActionsViewModel>: View {
         DSTable(
             ActionsStrings.sectionDone,
             meta: String(localized: ActionsStrings.metaMostRecentFirst),
-            columns: [ActionsStrings.columnAction, ActionsStrings.columnFrom, ActionsStrings.columnDone]
+            columns: [ActionsStrings.columnAction, ActionsStrings.columnFrom, ActionsStrings.columnDone, ActionsStrings.columnChange]
         ) {
             ForEach(done) { action in
                 DSTableRow {
                     DSTableText(action.title, isFirstColumn: true)
                     DSTableText(action.source.text, secondary: true)
                     DSTableText(action.completedText, secondary: true)
+                    DSTableButton(
+                        ActionsStrings.reopen, accessibilityLabel: action.reopenLabel,
+                        isWorking: viewModel.reopeningIDs.contains(action.id)
+                    ) { Task { await viewModel.reopen(actionID: action.id) } }
                 }
             }
         }

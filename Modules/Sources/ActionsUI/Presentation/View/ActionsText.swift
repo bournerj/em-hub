@@ -63,4 +63,6 @@ extension OpenAction {
 extension DoneAction {
     /// "21 Dec".
     var completedText: String { completed.formatted(.dateTime.day().month(.abbreviated)) }
+
+    var reopenLabel: String { String(localized: ActionsStrings.reopenLabel(title)) }
 }

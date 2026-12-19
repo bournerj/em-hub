@@ -20,6 +20,50 @@ enum ActionsStrings {
         comment: "Title of the My actions screen, at the top of the window."
     )
 
+    /// Column heading: the button that changes a finished action.
+    static let columnChange = LocalizedStringResource(
+        "actions.column.change",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Column heading: the button that changes a finished action."
+    )
+
+    /// Button on a finished action that makes it open again.
+    static let reopen = LocalizedStringResource(
+        "actions.action.reopen",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Button on a finished action that makes it open again."
+    )
+
+    /// Spoken label of the Reopen button on a finished action. %@ is the action's title.
+    static func reopenLabel(_ a: String) -> LocalizedStringResource {
+        LocalizedStringResource(
+            "actions.action.reopen_label",
+            defaultValue: "\(a)",
+            bundle: .atURL(Bundle.module.bundleURL),
+            comment: "Spoken label of the Reopen button on a finished action. %@ is the action's title."
+        )
+    }
+
+    /// Shown when making a finished action open again did not work. %@ is the action's title.
+    static func reopenFailed(_ a: String) -> LocalizedStringResource {
+        LocalizedStringResource(
+            "actions.error.reopen_failed",
+            defaultValue: "\(a)",
+            bundle: .atURL(Bundle.module.bundleURL),
+            comment: "Shown when making a finished action open again did not work. %@ is the action's title."
+        )
+    }
+
+    /// Said by the screen reader after a finished action is opened again. %@ is the action's title.
+    static func reopened(_ a: String) -> LocalizedStringResource {
+        LocalizedStringResource(
+            "actions.announce.reopened",
+            defaultValue: "\(a)",
+            bundle: .atURL(Bundle.module.bundleURL),
+            comment: "Said by the screen reader after a finished action is opened again. %@ is the action's title."
+        )
+    }
+
     /// Heading of the table of actions already marked done.
     static let sectionDone = LocalizedStringResource(
         "actions.section.done",

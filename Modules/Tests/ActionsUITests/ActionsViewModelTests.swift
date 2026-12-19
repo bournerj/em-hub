@@ -20,6 +20,24 @@ private struct StubCompleteAction: CompleteAction {
     }
 }
 
+private struct StubReopenAction: ReopenAction {
+    var fails = false
+    var onReopen: @Sendable (String) -> Void = { _ in }
+
+    func callAsFunction(id: String) async throws(ActionsError) {
+        if fails { throw .unavailable }
+        onReopen(id)
+    }
+}
+
+/// Answers with the overview it was given, which a test can change when a stubbed save happens.
+private final class MutableLoad: LoadActions, @unchecked Sendable {
+    var overview: ActionsOverview
+    init(_ overview: ActionsOverview) { self.overview = overview }
+
+    func callAsFunction() async throws(ActionsError) -> ActionsOverview { overview }
+}
+
 private let first = OpenAction(id: "a1", title: "First", source: .escalation, due: .now, dueIn: .zero)
 private let second = OpenAction(id: "a2", title: "Second", source: .area(.people), due: .now, dueIn: .seconds(86400))
 private let finishedEarlier = DoneAction(id: "d0", title: "Earlier", source: .area(.goals), completed: .distantPast)
@@ -30,7 +48,8 @@ private nonisolated let completedAt = Date(timeIntervalSince1970: 1_800_000_000)
 struct ActionsViewModelTests {
     private func viewModel(fails: Bool = false) -> RealActionsViewModel {
         RealActionsViewModel(
-            loadActions: StubLoadActions(result: .success(overview)), completeAction: StubCompleteAction(fails: fails), now: { completedAt }
+            loadActions: StubLoadActions(result: .success(overview)), completeAction: StubCompleteAction(fails: fails),
+            reopenAction: StubReopenAction(), now: { completedAt }
         )
     }
 
@@ -43,7 +62,8 @@ struct ActionsViewModelTests {
 
     @Test func showsAFailure() async {
         let viewModel = RealActionsViewModel(
-            loadActions: StubLoadActions(result: .failure(.unavailable)), completeAction: StubCompleteAction()
+            loadActions: StubLoadActions(result: .failure(.unavailable)), completeAction: StubCompleteAction(),
+            reopenAction: StubReopenAction()
         )
         await viewModel.load()
         #expect(viewModel.state == .failed(.unavailable))
@@ -108,5 +128,53 @@ struct ActionsViewModelTests {
         let firstID = viewModel.announcement?.id
         await viewModel.complete(actionID: "a2")
         #expect(viewModel.announcement?.id != firstID)
+    }
+
+    @Test func reopeningPutsTheActionBackOnTheOpenList() async {
+        let reopened = OpenAction(id: "d0", title: "Earlier", source: .area(.goals), due: .now, dueIn: .seconds(-86400))
+        let after = ActionsOverview(audience: .engineeringManager, actions: [reopened, first, second], done: [])
+        let load = MutableLoad(overview)
+        let viewModel = RealActionsViewModel(
+            loadActions: load, completeAction: StubCompleteAction(),
+            reopenAction: StubReopenAction(onReopen: { _ in load.overview = after }), now: { completedAt }
+        )
+        await viewModel.load()
+        await viewModel.reopen(actionID: "d0")
+        #expect(viewModel.state == .loaded(after))
+        #expect(viewModel.announcement?.text == "Reopened: Earlier")
+        #expect(viewModel.reopeningIDs.isEmpty)
+        #expect(viewModel.failedReopenTitle == nil)
+    }
+
+    @Test func aFailedReopenKeepsTheDoneActionAndSaysSo() async {
+        let viewModel = RealActionsViewModel(
+            loadActions: StubLoadActions(result: .success(overview)), completeAction: StubCompleteAction(),
+            reopenAction: StubReopenAction(fails: true), now: { completedAt }
+        )
+        await viewModel.load()
+        await viewModel.reopen(actionID: "d0")
+        #expect(viewModel.state == .loaded(overview))
+        #expect(viewModel.failedReopenTitle == "Earlier")
+        #expect(viewModel.announcement?.text == "Couldn't reopen: Earlier")
+        #expect(viewModel.reopeningIDs.isEmpty)
+    }
+
+    @Test func reopeningSomethingNotInTheDoneListDoesNothing() async {
+        let viewModel = viewModel()
+        await viewModel.load()
+        await viewModel.reopen(actionID: "a1")
+        #expect(viewModel.state == .loaded(overview))
+        #expect(viewModel.announcement == nil)
+    }
+
+    @Test func startingAnotherChangeClearsAnOldReopenFailure() async {
+        let viewModel = RealActionsViewModel(
+            loadActions: StubLoadActions(result: .success(overview)), completeAction: StubCompleteAction(),
+            reopenAction: StubReopenAction(fails: true), now: { completedAt }
+        )
+        await viewModel.load()
+        await viewModel.reopen(actionID: "d0")
+        await viewModel.complete(actionID: "a1")
+        #expect(viewModel.failedReopenTitle == nil)
     }
 }

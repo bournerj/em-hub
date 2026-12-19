@@ -14,6 +14,7 @@ public enum ActionsSource: Sendable {
 public final class ActionsComponentAssembler: Sendable {
     public let loadActions: any LoadActions
     public let completeAction: any CompleteAction
+    public let reopenAction: any ReopenAction
 
     /// - Parameter audience: who is looking; it decides whose list this is.
     public init(source: ActionsSource, audience: ActionsAudience) {
@@ -26,5 +27,6 @@ public final class ActionsComponentAssembler: Sendable {
         }
         loadActions = LoadActionsUseCase(repository: repository, audience: audience)
         completeAction = CompleteActionUseCase(repository: repository)
+        reopenAction = ReopenActionUseCase(repository: repository)
     }
 }

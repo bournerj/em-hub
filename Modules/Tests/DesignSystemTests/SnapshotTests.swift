@@ -32,6 +32,21 @@ struct ComponentSnapshotTests {
         })
     }
 
+    @Test func tableWithButtonCells() {
+        assertAppearances(of: DSTable("Done", meta: "Most recent first", columns: ["Action", "Done", "Change"]) {
+            DSTableRow {
+                DSTableText("Write the review", isFirstColumn: true)
+                DSTableText("21 Dec", secondary: true)
+                DSTableButton("Reopen", accessibilityLabel: "Reopen: Write the review", isWorking: false) {}
+            }
+            DSTableRow {
+                DSTableText("Book the offsite", isFirstColumn: true)
+                DSTableText("20 Dec", secondary: true)
+                DSTableButton("Reopen", accessibilityLabel: "Reopen: Book the offsite", isWorking: true) {}
+            }
+        }, width: 560)
+    }
+
     @Test func stats() {
         assertAppearances(of: DSStatStrip {
             DSStat(label: "Uptime", value: "99.97%", caption: "Above target", tone: .good)

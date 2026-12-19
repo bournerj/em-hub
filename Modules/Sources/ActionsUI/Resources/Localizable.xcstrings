@@ -13,6 +13,30 @@
         }
       }
     },
+    "actions.action.reopen": {
+      "comment": "Button on a finished action that makes it open again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reopen"
+          }
+        }
+      }
+    },
+    "actions.action.reopen_label": {
+      "comment": "Spoken label of the Reopen button on a finished action. %@ is the action's title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reopen: %@"
+          }
+        }
+      }
+    },
     "actions.action.try_again": {
       "comment": "Button that tries loading again.",
       "extractionState": "manual",
@@ -37,6 +61,18 @@
         }
       }
     },
+    "actions.announce.reopened": {
+      "comment": "Said by the screen reader after a finished action is opened again. %@ is the action's title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reopened: %@"
+          }
+        }
+      }
+    },
     "actions.column.action": {
       "comment": "Column heading: something to do.",
       "extractionState": "manual",
@@ -45,6 +81,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Action"
+          }
+        }
+      }
+    },
+    "actions.column.change": {
+      "comment": "Column heading: the button that changes a finished action.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change"
           }
         }
       }
@@ -141,6 +189,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't load your actions."
+          }
+        }
+      }
+    },
+    "actions.error.reopen_failed": {
+      "comment": "Shown when making a finished action open again did not work. %@ is the action's title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't reopen: %@"
           }
         }
       }

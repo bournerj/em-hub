@@ -10,6 +10,12 @@ public protocol CompleteAction: Sendable {
     func callAsFunction(id: String) async throws(ActionsError)
 }
 
+/// Makes a done action open again, by the id in the done list. It comes back
+/// with its original due date, so it may be late.
+public protocol ReopenAction: Sendable {
+    func callAsFunction(id: String) async throws(ActionsError)
+}
+
 private func mapped(_ error: ActionsRepositoryError) -> ActionsError {
     switch error {
     case .unavailable: .unavailable
@@ -42,5 +48,13 @@ struct CompleteActionUseCase: CompleteAction {
 
     func callAsFunction(id: String) async throws(ActionsError) {
         do { try await repository.complete(id: id) } catch { throw mapped(error) }
+    }
+}
+
+struct ReopenActionUseCase: ReopenAction {
+    let repository: any ActionsRepository
+
+    func callAsFunction(id: String) async throws(ActionsError) {
+        do { try await repository.reopen(id: id) } catch { throw mapped(error) }
     }
 }

@@ -153,3 +153,39 @@ struct DSRule: View {
             .accessibilityHidden(true)
     }
 }
+
+/// A cell with a text button, for something to do to the row. While `isWorking`
+/// it shows a spinner and ignores clicks. `accessibilityLabel` says which row
+/// it is for, such as "Reopen: Write the review".
+public struct DSTableButton: View {
+    private let title: LocalizedStringResource
+    private let accessibilityLabel: String
+    private let isWorking: Bool
+    private let action: () -> Void
+
+    public init(_ title: LocalizedStringResource, accessibilityLabel: String, isWorking: Bool, action: @escaping () -> Void) {
+        self.title = title
+        self.accessibilityLabel = accessibilityLabel
+        self.isWorking = isWorking
+        self.action = action
+    }
+
+    public var body: some View {
+        let button = Button(action: action) {
+            HStack(spacing: DSSpacing.x4) {
+                if isWorking { ProgressView().controlSize(.small) }
+                Text(title).dsTextStyle(.body, .accent)
+            }
+            .frame(minHeight: DSSize.control)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(isWorking)
+        .accessibilityLabel(accessibilityLabel)
+        if isWorking {
+            button.accessibilityValue(Text(DSStrings.inProgress))
+        } else {
+            button
+        }
+    }
+}

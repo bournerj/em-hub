@@ -34,6 +34,11 @@ struct ActionsStringsTests {
         #expect(done.completedText.contains("21"))
     }
 
+    @Test func reopenButtonHasASpokenLabel() {
+        let done = DoneAction(id: "a", title: "Write the review", source: .escalation, completed: .now)
+        #expect(done.reopenLabel == "Reopen: Write the review")
+    }
+
     @Test func everyGroupHasATitle() {
         for group in ActionGroup.allCases {
             #expect(!String(localized: group.title).contains("group."))

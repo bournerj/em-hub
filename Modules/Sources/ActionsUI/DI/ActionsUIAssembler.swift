@@ -11,7 +11,10 @@ public struct ActionsUIAssembler {
     }
 
     public func makeActionsScreen() -> some View {
-        ActionsRoot(loadActions: actionsComponentAssembler.loadActions, completeAction: actionsComponentAssembler.completeAction)
+        ActionsRoot(
+            loadActions: actionsComponentAssembler.loadActions, completeAction: actionsComponentAssembler.completeAction,
+            reopenAction: actionsComponentAssembler.reopenAction
+        )
     }
 }
 
@@ -19,8 +22,8 @@ public struct ActionsUIAssembler {
 private struct ActionsRoot: View {
     @State private var viewModel: RealActionsViewModel
 
-    init(loadActions: any LoadActions, completeAction: any CompleteAction) {
-        _viewModel = State(initialValue: RealActionsViewModel(loadActions: loadActions, completeAction: completeAction))
+    init(loadActions: any LoadActions, completeAction: any CompleteAction, reopenAction: any ReopenAction) {
+        _viewModel = State(initialValue: RealActionsViewModel(loadActions: loadActions, completeAction: completeAction, reopenAction: reopenAction))
     }
 
     var body: some View {

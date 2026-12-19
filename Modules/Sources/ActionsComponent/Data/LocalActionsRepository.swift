@@ -97,6 +97,24 @@ struct LocalActionsRepository: ActionsRepository {
             throw .unavailable
         }
     }
+
+    func reopen(id: String) async throws(ActionsRepositoryError) {
+        try? await Task.sleep(for: delay / 2)
+        do {
+            try await setup.run()
+            let match = try await database.query(
+                "SELECT id FROM actions WHERE owner_id = ? AND action_id = ? AND completed_at IS NOT NULL", [.text(ownerID), .text(id)]
+            )
+            guard !match.isEmpty else { throw ActionsRepositoryError.notFound }
+            try await database.execute(
+                "UPDATE actions SET completed_at = NULL WHERE owner_id = ? AND action_id = ?", [.text(ownerID), .text(id)]
+            )
+        } catch let error as ActionsRepositoryError {
+            throw error
+        } catch {
+            throw .unavailable
+        }
+    }
 }
 
 private extension ActionSource {
