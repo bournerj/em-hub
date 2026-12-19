@@ -13,6 +13,31 @@ struct DeliveryStringsTests {
         milestone: "Checkout 4.2", blocker: Blocker(waitingOn: "Identity team", age: .seconds(4 * 86400))
     )
 
+    private let september21 = Calendar.current.date(from: DateComponents(year: 2026, month: 9, day: 21))!
+
+    @Test func daysReadWithOneDecimal() {
+        #expect(DeliveryMeasure.days(3.4).text == "3.4 days")
+        #expect(DeliveryMeasure.days(4).text == "4.0 days")
+        #expect(DeliveryMeasure.days(3.46).text == "3.5 days")
+    }
+
+    @Test func leadTimeNotesAreWorded() {
+        #expect(DeliveryNote.leadTimeUp(from: 3.4).text == "Up from 3.4 days")
+        #expect(DeliveryNote.leadTimeDown(from: 4.1).text == "Down from 4.1 days")
+        #expect(DeliveryNote.leadTimeSteady.text == "Steady against the weeks before")
+        #expect(DeliveryNote.leadTimeWeeks(1).text == "Median over 1 week")
+        #expect(DeliveryNote.leadTimeWeeks(6).text == "Median over 6 weeks")
+    }
+
+    @Test func theLeadTimeChartShowsLastWeekAndIsSummarisedForVoiceOver() {
+        let history = LeadTimeHistory(firstWeek: september21, medianDays: [3.4, 3.1, 3.8])
+        #expect(history.values == [3.4, 3.1, 3.8])
+        #expect(history.startLabel == "21 Sep")
+        #expect(history.endLabel == "Last week: 3.8 days")
+        #expect(history.summary == "Median days from first commit to production for each of the last 3 weeks, oldest first. Last week: 3.8 days")
+        #expect(LeadTimeHistory(firstWeek: september21, medianDays: [3.4]).summary.contains("the last 1 week,"))
+    }
+
     @Test func notesAreWorded() {
         #expect(DeliveryNote.pointsDone(done: 21, total: 31).text == "21 of 31 points done")
         #expect(DeliveryNote.blockedItem(key: "PAY-482", age: .seconds(4 * 86400)).text == "PAY-482, 4 days")

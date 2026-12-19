@@ -113,8 +113,8 @@ let package = Package(
         .testTarget(name: "FinanceComponentTests", dependencies: ["FinanceComponent", "EMCore", "LocalStore"]),
 
         // Sprint progress, the board, roadmap milestones and dependencies.
-        .target(name: "DeliveryComponent", dependencies: ["EMCore"]),
-        .testTarget(name: "DeliveryComponentTests", dependencies: ["DeliveryComponent", "EMCore"]),
+        .target(name: "DeliveryComponent", dependencies: ["EMCore", "LocalStore"]),
+        .testTarget(name: "DeliveryComponentTests", dependencies: ["DeliveryComponent", "EMCore", "LocalStore"]),
 
         // Vulnerabilities, expiring certificates and secrets, access reviews and audits.
         .target(name: "SecurityComponent", dependencies: ["EMCore"]),

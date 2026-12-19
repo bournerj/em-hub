@@ -46,6 +46,16 @@ struct DeliveryScreen<ViewModel: DeliveryViewModel>: View {
                 }
             }
             board(overview)
+            if let history = overview.leadTime, history.medianDays.count > 1 {
+                DSBarChart(
+                    title: String(localized: DeliveryStrings.leadTimeChartTitle),
+                    values: history.values,
+                    startLabel: history.startLabel,
+                    endLabel: history.endLabel,
+                    summary: history.summary,
+                    height: 120
+                )
+            }
             HStack(alignment: .top, spacing: DSSpacing.x32) {
                 milestones(overview)
                 dependencies(overview)

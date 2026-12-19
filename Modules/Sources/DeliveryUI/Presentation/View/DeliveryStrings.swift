@@ -20,6 +20,67 @@ enum DeliveryStrings {
         comment: "Title of the Delivery screen, at the top of the window."
     )
 
+    /// Name of a delivery figure: how long work takes from its first commit to running in production. Shown above the figure.
+    static let metricLeadTime = LocalizedStringResource(
+        "delivery.metric.lead_time",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Name of a delivery figure: how long work takes from its first commit to running in production. Shown above the figure."
+    )
+
+    /// A length of time in days. %@ is the number such as '3.4'.
+    static func valueDays(_ a: String) -> LocalizedStringResource {
+        LocalizedStringResource(
+            "delivery.value.days",
+            defaultValue: "\(a)",
+            bundle: .atURL(Bundle.module.bundleURL),
+            comment: "A length of time in days. %@ is the number such as '3.4'."
+        )
+    }
+
+    /// Under the lead time figure: about the same as the weeks before.
+    static let noteLeadTimeSteady = LocalizedStringResource(
+        "delivery.note.lead_time_steady",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Under the lead time figure: about the same as the weeks before."
+    )
+
+    /// Under the lead time figure when there is too little history to compare. %lld is how many weeks it covers.
+    static func noteLeadTimeWeeks(_ a: Int) -> LocalizedStringResource {
+        LocalizedStringResource(
+            "delivery.note.lead_time_weeks",
+            defaultValue: "\(a)",
+            bundle: .atURL(Bundle.module.bundleURL),
+            comment: "Under the lead time figure when there is too little history to compare. %lld is how many weeks it covers."
+        )
+    }
+
+    /// Title of the chart of lead time week by week.
+    static let leadTimeChartTitle = LocalizedStringResource(
+        "delivery.chart.lead_time_title",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Title of the chart of lead time week by week."
+    )
+
+    /// Under the last bar of the lead time chart: last week's figure. %@ is the length such as '3.4 days'.
+    static func leadTimeChartEnd(_ a: String) -> LocalizedStringResource {
+        LocalizedStringResource(
+            "delivery.chart.lead_time_end",
+            defaultValue: "\(a)",
+            bundle: .atURL(Bundle.module.bundleURL),
+            comment: "Under the last bar of the lead time chart: last week's figure. %@ is the length such as '3.4 days'."
+        )
+    }
+
+    /// Read aloud for the lead time chart, after its title. %lld is how many weeks it covers; %@ is a sentence about last week.
+    static func leadTimeChartSummary(_ a: Int, _ b: String) -> LocalizedStringResource {
+        LocalizedStringResource(
+            "delivery.chart.lead_time_summary",
+            defaultValue: "\(a) \(b)",
+            bundle: .atURL(Bundle.module.bundleURL),
+            comment: "Read aloud for the lead time chart, after its title. %lld is how many weeks it covers; %@ is a sentence about last week."
+        )
+    }
+
     /// Short description beside the Delivery title for the Head of Engineering.
     static let subtitleRollup = LocalizedStringResource(
         "delivery.subtitle.rollup",

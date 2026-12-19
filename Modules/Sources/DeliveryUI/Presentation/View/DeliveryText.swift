@@ -36,6 +36,7 @@ extension DeliveryMeasure {
         case .percent(let value): value.formatted(.percent.precision(.fractionLength(0)))
         case .count(let value): value.formatted()
         case .date(let date): date.shortDateText
+        case .days(let value): String(localized: DeliveryStrings.valueDays(value.formatted(.number.precision(.fractionLength(1)))))
         }
     }
 }
@@ -48,6 +49,7 @@ extension DeliveryMetricKind {
         case .unplannedWork: DeliveryStrings.metricUnplannedWork
         case .carriedOver: DeliveryStrings.metricCarriedOver
         case .nextRelease: DeliveryStrings.metricNextRelease
+        case .leadTime: DeliveryStrings.metricLeadTime
         }
     }
 }
@@ -71,6 +73,10 @@ extension DeliveryNote {
         case .downFrom(let value): String(localized: DeliveryStrings.noteDownFrom(DeliveryMeasure.percent(value).text))
         case .fromSprint(let number): String(localized: DeliveryStrings.noteFromSprint(number))
         case .release(let name, let status): String(localized: DeliveryStrings.noteRelease(name, status.text))
+        case .leadTimeUp(let value): String(localized: DeliveryStrings.noteUpFrom(DeliveryMeasure.days(value).text))
+        case .leadTimeDown(let value): String(localized: DeliveryStrings.noteDownFrom(DeliveryMeasure.days(value).text))
+        case .leadTimeSteady: String(localized: DeliveryStrings.noteLeadTimeSteady)
+        case .leadTimeWeeks(let weeks): String(localized: DeliveryStrings.noteLeadTimeWeeks(weeks))
         }
     }
 }
@@ -183,4 +189,18 @@ extension Date {
     var monthText: String { formatted(.dateTime.month(.wide)) }
     /// "15 December".
     var longDateText: String { formatted(.dateTime.day().month(.wide)) }
+}
+
+extension LeadTimeHistory {
+    var values: [Double] { medianDays }
+
+    var startLabel: String { firstWeek.shortDateText }
+
+    /// The label under the last bar: last week's figure.
+    var endLabel: String {
+        guard let last = medianDays.last else { return "" }
+        return String(localized: DeliveryStrings.leadTimeChartEnd(DeliveryMeasure.days(last).text))
+    }
+
+    var summary: String { String(localized: DeliveryStrings.leadTimeChartSummary(medianDays.count, endLabel)) }
 }

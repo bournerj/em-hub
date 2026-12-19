@@ -85,6 +85,54 @@
         }
       }
     },
+    "delivery.chart.lead_time_end": {
+      "comment": "Under the last bar of the lead time chart: last week's figure. %@ is the length such as '3.4 days'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last week: %@"
+          }
+        }
+      }
+    },
+    "delivery.chart.lead_time_summary": {
+      "comment": "Read aloud for the lead time chart, after its title. %lld is how many weeks it covers; %@ is a sentence about last week.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Median days from first commit to production for the last %lld week, oldest first. %@"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Median days from first commit to production for each of the last %lld weeks, oldest first. %@"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "delivery.chart.lead_time_title": {
+      "comment": "Title of the chart of lead time week by week.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lead time by week"
+          }
+        }
+      }
+    },
     "delivery.column.age": {
       "comment": "Column heading: how long something has been waiting.",
       "extractionState": "manual",
@@ -337,6 +385,18 @@
         }
       }
     },
+    "delivery.metric.lead_time": {
+      "comment": "Name of a delivery figure: how long work takes from its first commit to running in production. Shown above the figure.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lead time"
+          }
+        }
+      }
+    },
     "delivery.metric.next_release": {
       "comment": "Name of a delivery figure: the date of the next release. Shown above the date.",
       "extractionState": "manual",
@@ -405,6 +465,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "From sprint %lld"
+          }
+        }
+      }
+    },
+    "delivery.note.lead_time_steady": {
+      "comment": "Under the lead time figure: about the same as the weeks before.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steady against the weeks before"
+          }
+        }
+      }
+    },
+    "delivery.note.lead_time_weeks": {
+      "comment": "Under the lead time figure when there is too little history to compare. %lld is how many weeks it covers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Median over %lld week"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Median over %lld weeks"
+                }
+              }
+            }
           }
         }
       }
@@ -621,6 +717,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Delivery"
+          }
+        }
+      }
+    },
+    "delivery.value.days": {
+      "comment": "A length of time in days. %@ is the number such as '3.4'.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ days"
           }
         }
       }

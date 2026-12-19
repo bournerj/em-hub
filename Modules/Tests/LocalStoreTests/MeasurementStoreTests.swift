@@ -113,3 +113,43 @@ struct MeasurementPeriodTests {
         #expect(MeasurementPeriod.date(ofDay: "", calendar: calendar) == nil)
     }
 }
+
+struct MeasurementWeekTests {
+    private let calendar = Calendar(identifier: .gregorian)
+
+    private func date(_ year: Int, _ month: Int, _ day: Int) -> Date {
+        calendar.date(from: DateComponents(year: year, month: month, day: day, hour: 15))!
+    }
+
+    @Test func aWeekIsNamedByItsIsoNumber() {
+        #expect(MeasurementPeriod.week(date(2026, 12, 17), calendar: calendar) == "2026-W51")
+        #expect(MeasurementPeriod.week(date(2026, 1, 1), calendar: calendar) == "2026-W01")
+    }
+
+    @Test func weeksStartOnMonday() {
+        #expect(MeasurementPeriod.week(date(2026, 12, 13), calendar: calendar) == "2026-W50")  // Sunday
+        #expect(MeasurementPeriod.week(date(2026, 12, 14), calendar: calendar) == "2026-W51")  // Monday
+    }
+
+    @Test func theLastDaysOfDecemberCanBelongToTheNextYearsFirstWeek() {
+        #expect(MeasurementPeriod.week(date(2025, 12, 29), calendar: calendar) == "2026-W01")
+        #expect(MeasurementPeriod.week(date(2027, 1, 1), calendar: calendar) == "2026-W53")
+    }
+
+    @Test func weeksSortInDateOrderAcrossNewYear() {
+        let weeks = [date(2027, 1, 12), date(2026, 12, 20), date(2026, 3, 2)].map { MeasurementPeriod.week($0, calendar: calendar) }
+        #expect(weeks.sorted() == ["2026-W10", "2026-W51", "2027-W02"])
+    }
+
+    @Test func aWeekReadsBackAsItsMonday() {
+        let monday = MeasurementPeriod.date(ofWeek: "2026-W51", calendar: calendar)
+        #expect(monday == calendar.date(from: DateComponents(year: 2026, month: 12, day: 14)))
+        #expect(MeasurementPeriod.date(ofWeek: "2026-W01", calendar: calendar) == calendar.date(from: DateComponents(year: 2025, month: 12, day: 29)))
+    }
+
+    @Test func textThatIsNotAWeekIsNil() {
+        #expect(MeasurementPeriod.date(ofWeek: "2026-12-17", calendar: calendar) == nil)
+        #expect(MeasurementPeriod.date(ofWeek: "2026-W5", calendar: calendar) == nil)
+        #expect(MeasurementPeriod.date(ofWeek: "", calendar: calendar) == nil)
+    }
+}

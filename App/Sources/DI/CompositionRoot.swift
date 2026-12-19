@@ -81,7 +81,7 @@ final class CompositionRoot {
 
     private lazy var financeComponentAssembler = FinanceComponentAssembler(source: .local(database, delay: .milliseconds(600)))
 
-    private lazy var deliveryComponentAssembler = DeliveryComponentAssembler(source: .sample(delay: .seconds(1)))
+    private lazy var deliveryComponentAssembler = DeliveryComponentAssembler(source: .local(database, delay: .milliseconds(600)))
 
     /// The engineering manager sees their own team's log; the Head of
     /// Engineering sees only what was shared or escalated.

@@ -190,8 +190,9 @@ public struct CostTrend: Hashable, Sendable {
 
     /// Ten percent more than last month needs attention.
     public var tone: Tone {
-        guard let change, change >= 0.10 else { return .neutral }
-        return .warn
+        guard let change else { return .neutral }
+        // Rounded so that exactly 10% isn't lost to the way fractions are stored.
+        return (change * 10_000).rounded() / 10_000 >= 0.10 ? .warn : .neutral
     }
 }
 

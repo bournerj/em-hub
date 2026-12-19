@@ -35,7 +35,53 @@ enum SampleDeliveryData {
         return Milestone(id: id, name: name, target: due, forecast: forecastDate, targetIn: .days(days))
     }
 
-    static func overview(now: Date) -> DeliveryOverview {
+    // MARK: Lead time
+
+    /// How many weeks of lead time are kept and shown.
+    static let leadTimeWeeks = 12
+
+    /// Made-up weekly medians in days, repeating by week of the year.
+    private static let leadTimePattern = [3.4, 3.1, 3.8, 3.5, 3.2, 3.6, 4.1, 3.7, 3.3, 3.9, 4.4, 3.6]
+
+    private static let isoCalendar = Calendar(identifier: .iso8601)
+
+    /// The Monday of the week a date is in.
+    static func weekStart(_ date: Date) -> Date {
+        isoCalendar.dateInterval(of: .weekOfYear, for: date)?.start ?? isoCalendar.startOfDay(for: date)
+    }
+
+    /// The Mondays of the last twelve whole weeks, oldest first. This week is
+    /// left out because it isn't over.
+    static func leadTimeWeekStarts(now: Date) -> [Date] {
+        let thisWeek = weekStart(now)
+        return (1...leadTimeWeeks).reversed().compactMap { isoCalendar.date(byAdding: .weekOfYear, value: -$0, to: thisWeek) }
+    }
+
+    /// What the median lead time was made up as for a week, in days.
+    static func leadTimeDays(weekStarting monday: Date) -> Double {
+        leadTimePattern[(isoCalendar.component(.weekOfYear, from: monday)) % leadTimePattern.count]
+    }
+
+    static func leadTimeHistory(now: Date) -> LeadTimeHistory {
+        let weeks = leadTimeWeekStarts(now: now)
+        return LeadTimeHistory(firstWeek: weeks.first ?? now, medianDays: weeks.map(leadTimeDays(weekStarting:)))
+    }
+
+    static func leadTimeMetric(_ history: LeadTimeHistory) -> DeliveryMetric {
+        let note: DeliveryNote
+        if let change = history.change, let earlier = history.earlier {
+            if change >= 0.1 { note = .leadTimeUp(from: earlier) }
+            else if change <= -0.1 { note = .leadTimeDown(from: earlier) }
+            else { note = .leadTimeSteady }
+        } else {
+            note = .leadTimeWeeks(history.medianDays.count)
+        }
+        return DeliveryMetric(kind: .leadTime, measure: .days(history.recent ?? 0), note: note, tone: history.tone)
+    }
+
+    /// - Parameter leadTime: The kept history to take the lead time figure from; made up if nil.
+    static func overview(now: Date, leadTime given: LeadTimeHistory? = nil) -> DeliveryOverview {
+        let leadTime = given ?? leadTimeHistory(now: now)
         let items = items(now: now)
         let milestones = milestones(now: now)
         let dependencies = dependencies()
@@ -58,10 +104,12 @@ enum SampleDeliveryData {
                 .init(kind: .nextRelease, measure: .date(release?.target ?? now),
                       note: .release(name: release?.name ?? "", status: release.map { $0.slip > .zero ? .atRisk : .onTrack } ?? .onTrack),
                       tone: release.map { $0.slip > .zero ? .warn : .good } ?? .neutral),
+                leadTimeMetric(leadTime),
             ],
             items: items,
             milestones: milestones,
-            dependencies: dependencies
+            dependencies: dependencies,
+            leadTime: leadTime
         )
     }
 

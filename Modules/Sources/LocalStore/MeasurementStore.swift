@@ -43,6 +43,31 @@ public enum MeasurementPeriod {
     }
 }
 
+extension MeasurementPeriod {
+    /// The calendar weeks are counted in: ISO 8601, so weeks start on Monday and
+    /// week 1 is the one with the year's first Thursday.
+    private static func isoCalendar(like calendar: Calendar) -> Calendar {
+        var iso = Calendar(identifier: .iso8601)
+        iso.timeZone = calendar.timeZone
+        return iso
+    }
+
+    /// The week a date is in, such as "2026-W50". Weeks sort in date order, also across new year.
+    public static func week(_ date: Date, calendar: Calendar = .current) -> String {
+        let iso = isoCalendar(like: calendar)
+        let parts = iso.dateComponents([.yearForWeekOfYear, .weekOfYear], from: date)
+        return String(format: "%04d-W%02d", parts.yearForWeekOfYear ?? 0, parts.weekOfYear ?? 0)
+    }
+
+    /// The Monday a week starts on, or nil if the period isn't a week.
+    public static func date(ofWeek period: String, calendar: Calendar = .current) -> Date? {
+        let pieces = period.split(separator: "-W")
+        guard pieces.count == 2, period.count == 8, let year = Int(pieces[0]), let week = Int(pieces[1]) else { return nil }
+        let iso = isoCalendar(like: calendar)
+        return iso.date(from: DateComponents(weekday: 2, weekOfYear: week, yearForWeekOfYear: year))
+    }
+}
+
 /// The history of measurements: figures kept per period so screens can show
 /// how things are changing. Screens query this rather than keeping figures
 /// of their own, so two screens can't disagree. Several components share the
