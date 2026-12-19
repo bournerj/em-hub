@@ -109,8 +109,8 @@ let package = Package(
         .testTarget(name: "PeopleComponentTests", dependencies: ["PeopleComponent", "EMCore"]),
 
         // Running costs, forecasts, licences and each service's cost and health.
-        .target(name: "FinanceComponent", dependencies: ["EMCore"]),
-        .testTarget(name: "FinanceComponentTests", dependencies: ["FinanceComponent", "EMCore"]),
+        .target(name: "FinanceComponent", dependencies: ["EMCore", "LocalStore"]),
+        .testTarget(name: "FinanceComponentTests", dependencies: ["FinanceComponent", "EMCore", "LocalStore"]),
 
         // Sprint progress, the board, roadmap milestones and dependencies.
         .target(name: "DeliveryComponent", dependencies: ["EMCore"]),

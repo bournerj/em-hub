@@ -17,12 +17,38 @@ enum SampleFinanceData {
 
     private static func dayCount(_ now: Date) -> Int { calendar.component(.day, from: yesterday(now)) }
 
-    /// A run of ordinary days, repeating `pattern`, then a last day costing `last`.
-    private static func series(pattern: [Decimal], last: Decimal, now: Date) -> CostSeries {
-        let days = dayCount(now)
-        let ordinary = (0..<max(days - 1, 0)).map { pattern[$0 % pattern.count] }
-        return CostSeries(firstDay: firstDay(now), costs: ordinary + [last])
+    /// How a made-up cost behaves: ordinary days repeat `pattern`, and the last
+    /// day, when the figures were first made up, costs `last`.
+    struct CostProfile {
+        let pattern: [Decimal]
+        let last: Decimal
+
+        /// What an ordinary day costs. `day` counts from 1.
+        func ordinary(day: Int) -> Decimal { pattern[(day - 1) % pattern.count] }
     }
+
+    static let totalProfile = CostProfile(
+        pattern: [1290, 1310, 1350, 1280, 1240, 1220, 1360, 1220, 1330, 1370, 1390, 1280, 1260, 1370, 1400, 1300], last: 1940
+    )
+
+    static let serviceProfiles: [String: CostProfile] = [
+        "payments-api": CostProfile(pattern: [700, 715, 730, 705, 690, 685, 725, 740, 720, 735], last: 735),
+        "checkout-web": CostProfile(pattern: [400, 415, 420, 405, 395, 390, 425, 410, 405, 415], last: 398),
+        "ledger-service": CostProfile(pattern: [234, 236, 240, 228, 224, 220, 244, 252, 240, 248, 252, 232, 228, 248, 252], last: 612),
+    ]
+
+    /// A run of ordinary days, then a last day costing the profile's `last`.
+    private static func series(_ profile: CostProfile, now: Date) -> CostSeries {
+        let days = dayCount(now)
+        let ordinary = (0..<max(days - 1, 0)).map { profile.pattern[$0 % profile.pattern.count] }
+        return CostSeries(firstDay: firstDay(now), costs: ordinary + [profile.last])
+    }
+
+    /// The first day of the month the cost figures are for: the month yesterday is in.
+    static func monthStart(now: Date) -> Date { firstDay(now) }
+
+    /// Yesterday, the last day with a cost figure.
+    static func lastCostDay(now: Date) -> Date { yesterday(now) }
 
     private static func date(_ now: Date, day: Int, hour: Int, minute: Int) -> Date {
         var parts = calendar.dateComponents([.year, .month], from: yesterday(now))
@@ -41,16 +67,16 @@ enum SampleFinanceData {
         return (due, calendar.dateComponents([.day], from: start, to: due).day ?? 0)
     }
 
-    static func overview(now: Date) -> FinanceOverview {
-        let total = series(
-            pattern: [1290, 1310, 1350, 1280, 1240, 1220, 1360, 1220, 1330, 1370, 1390, 1280, 1260, 1370, 1400, 1300],
-            last: 1940, now: now
-        )
+    /// - Parameters:
+    ///   - total: The cost series to use for the whole bill; made up if nil.
+    ///   - serviceSeries: Cost series by service id; made up for any not given.
+    static func overview(now: Date, total givenTotal: CostSeries? = nil, serviceSeries: [String: CostSeries] = [:]) -> FinanceOverview {
+        let total = givenTotal ?? series(totalProfile, now: now)
         let daysInMonth = calendar.range(of: .day, in: .month, for: total.firstDay)?.count ?? 30
         let forecast = total.forecast(daysInMonth: daysInMonth)
         let budget = gbp(41_000)
 
-        let services = records(now: now)
+        let services = records(now: now, series: serviceSeries)
             .map { ServiceCost(id: $0.id, name: $0.name, average: $0.series.average, yesterday: $0.series.yesterday, monthToDate: $0.series.monthToDate) }
             .sorted { $0.monthToDate.amount > $1.monthToDate.amount }
 
@@ -78,7 +104,7 @@ enum SampleFinanceData {
         return Licence(id: id, product: product, yearly: gbp(yearly), renews: due.date, renewsIn: .seconds(due.days * 86400))
     }
 
-    static func records(now: Date) -> [ServiceRecord] {
+    static func records(now: Date, series stored: [String: CostSeries] = [:]) -> [ServiceRecord] {
         [
             ServiceRecord(
                 id: "payments-api", name: "payments-api", team: "Payments",
@@ -89,7 +115,7 @@ enum SampleFinanceData {
                     .init(kind: .responseP95, measure: .milliseconds(240), note: .level, tone: .neutral),
                     .init(kind: .errorBudgetLeft, measure: .percent(0.62, decimals: 0), note: .thisMonth, tone: .neutral),
                 ],
-                series: series(pattern: [700, 715, 730, 705, 690, 685, 725, 740, 720, 735], last: 735, now: now),
+                series: stored["payments-api"] ?? series(serviceProfiles["payments-api"]!, now: now),
                 drivers: [], events: []
             ),
             ServiceRecord(
@@ -101,7 +127,7 @@ enum SampleFinanceData {
                     .init(kind: .responseP95, measure: .milliseconds(310), note: .level, tone: .neutral),
                     .init(kind: .errorBudgetLeft, measure: .percent(0.88, decimals: 0), note: .thisMonth, tone: .good),
                 ],
-                series: series(pattern: [400, 415, 420, 405, 395, 390, 425, 410, 405, 415], last: 398, now: now),
+                series: stored["checkout-web"] ?? series(serviceProfiles["checkout-web"]!, now: now),
                 drivers: [], events: []
             ),
             ServiceRecord(
@@ -113,7 +139,7 @@ enum SampleFinanceData {
                     .init(kind: .responseP95, measure: .milliseconds(180), note: .level, tone: .neutral),
                     .init(kind: .errorBudgetLeft, measure: .percent(0.81, decimals: 0), note: .thisMonth, tone: .good),
                 ],
-                series: series(pattern: [234, 236, 240, 228, 224, 220, 244, 252, 240, 248, 252, 232, 228, 248, 252], last: 612, now: now),
+                series: stored["ledger-service"] ?? series(serviceProfiles["ledger-service"]!, now: now),
                 drivers: [
                     CostDriver(id: "compute", resource: "Database compute", average: gbp(130), yesterday: gbp(455)),
                     CostDriver(id: "storage", resource: "Storage", average: gbp(60), yesterday: gbp(62)),

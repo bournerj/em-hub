@@ -79,7 +79,7 @@ final class CompositionRoot {
         }()
     )
 
-    private lazy var financeComponentAssembler = FinanceComponentAssembler(source: .sample(delay: .seconds(1)))
+    private lazy var financeComponentAssembler = FinanceComponentAssembler(source: .local(database, delay: .milliseconds(600)))
 
     private lazy var deliveryComponentAssembler = DeliveryComponentAssembler(source: .sample(delay: .seconds(1)))
 
