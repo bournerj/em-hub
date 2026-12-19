@@ -20,10 +20,10 @@ sources() {
   esac
 }
 
-modules=(${@:-localstore session today actions})
-for name in $modules; do
+targets=(${@:-localstore session today actions})
+for name in $targets; do
   args=()
-  for file in $(find "$(sources $name)" -name "*.swift" | grep -v "Sample\|Assembler"); do
+  for file in $(find "$(sources $name)" -name "*.swift" | grep -v "Data.swift\|Assembler"); do
     args+=(--files-to-mutate "$file")
   done
   echo "== $name =="

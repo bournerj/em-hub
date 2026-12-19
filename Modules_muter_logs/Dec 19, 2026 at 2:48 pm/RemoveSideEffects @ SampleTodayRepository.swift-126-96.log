@@ -1,0 +1,71 @@
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite UrgencyTests started.
+◇ Suite HeadItemActionUseCaseTests started.
+◇ Suite EscalationRecordTests started.
+◇ Suite SampleTodayRepositoryTests started.
+◇ Suite ObserveAttentionCountTests started.
+◇ Suite SharedEscalationTests started.
+◇ Suite TeamGlanceTests started.
+◇ Suite LoadTodayRollupTests started.
+◇ Suite EscalateItemTests started.
+◇ Suite ReplacingItemsTests started.
+◇ Suite ReplyToEscalationTests started.
+◇ Test incidentsAndThresholdsCannotBeRespondedTo() started.
+◇ Test loadsAfterTheFirstObserverArrives() started.
+◇ Test onlyNowAndIncidentAreUrgent(level:) started.
+◇ Test replyingAddsYourMessageTrimmedAndAcknowledges() started.
+◇ Test unknownItemsAndFailuresAreMapped() started.
+◇ Suite ReplyErrorMappingTests started.
+◇ Test acknowledgingEscalationsSticks() started.
+◇ Test escalatingChangesTheItemForEveryObserver() started.
+◇ Test escalatingSomethingUnknownFails() started.
+◇ Test anEmptyReplyIsRefused() started.
+◇ Suite ManagerRepositoryBehaviourTests started.
+◇ Test theManagersEscalationReachesTheHeadOfEngineering() started.
+◇ Test twoManagersCanEscalateTheSameItem() started.
+◇ Test aHeadOfEngineeringCannotAnswerSomeoneElsesEscalation() started.
+◇ Test theHeadsAcknowledgementAndReplyReachTheManager() started.
+◇ Test escalationsSurviveReopeningTheDatabaseFile() started.
+◇ Test theManagersReplyReachesTheHeadWithoutAcknowledging() started.
+◇ Test eachManagerSeesOnlyTheirOwnEscalations() started.
+◇ Test theHeadSeesEscalationsLongestWaitingFirst() started.
+◇ Test anEscalationOwnsItsRecipientByName() started.
+◇ Test countsTheItemsOnceTodayHasLoaded() started.
+◇ Test waitingNeverGoesNegativeIfTheClockIsBehind() started.
+◇ Test waitingCountsWholeSecondsSinceEscalation() started.
+◇ Test anEscalationWithNoRecipientIsUnassigned() started.
+◇ Test case passing 1 argument level → .now to onlyNowAndIncidentAreUrgent(level:) started.
+◇ Test case passing 1 argument level → .today to onlyNowAndIncidentAreUrgent(level:) started.
+◇ Test case passing 1 argument level → .soon to onlyNowAndIncidentAreUrgent(level:) started.
+◇ Test case passing 1 argument level → .escalated to onlyNowAndIncidentAreUrgent(level:) started.
+◇ Test case passing 1 argument level → .incident to onlyNowAndIncidentAreUrgent(level:) started.
+◇ Test mapsRepositoryErrors() started.
+◇ Test listsWhatNeedsTheHeadOfEngineeringAndEveryTeam() started.
+◇ Test teamsAreListedAlphabeticallyAndNeverRanked() started.
+◇ Test rejectsAnItemThatIsAlreadyEscalated() started.
+◇ Test rejectsAnItemThatIsNotThere() started.
+◇ Test reportsWhenTheSourceCannotBeReached() started.
+◇ Test swapsOnlyTheMatchingItemAndKeepsTheOrder() started.
+◇ Test case passing 1 argument level → .threshold to onlyNowAndIncidentAreUrgent(level:) started.
+◇ Test tonesFollowTheThresholds() started.
+◇ Test refusesAnItemThatIsNotThere() started.
+◇ Test refusesAnEmptyReply() started.
+◇ Test passesTheTrimmedReplyOn() started.
+◇ Test refusesAnItemThatWasNeverEscalated() started.
+◇ Test anyOtherFailureWhileReplyingIsUnavailable() started.
+◇ Test anItemThatIsNotThereChangesNothing() started.
+◇ Test passesTheTrimmedNoteToTheRepository() started.
+◇ Test anItemThatVanishesWhileReplyingIsNotFound() started.
+◇ Test refreshingShowsLoadingThenTheNewData() started.
+◇ Test escalatingWithoutANoteKeepsTheItemsOwnWords() started.
+◇ Test escalatingSendsTheNoteAsTheSummary() started.
+✔ Test onlyNowAndIncidentAreUrgent(level:) with 6 test cases passed after 0.002 seconds.
+◇ Test replyingChangesOnlyThatItem() started.
+✔ Test anEmptyReplyIsRefused() passed after 0.002 seconds.
+✔ Test waitingNeverGoesNegativeIfTheClockIsBehind() passed after 0.002 seconds.
+✔ Test anEscalationOwnsItsRecipientByName() passed after 0.002 seconds.
+✔ Test waitingCountsWholeSecondsSinceEscalation() passed after 0.002 seconds.
+✔ Test anEscalationWithNoRecipientIsUnassigned() passed after 0.002 seconds.
+✔ Tes

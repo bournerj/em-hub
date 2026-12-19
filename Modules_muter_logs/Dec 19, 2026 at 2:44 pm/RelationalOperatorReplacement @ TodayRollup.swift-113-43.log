@@ -1,0 +1,130 @@
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite EscalationRecordTests started.
+◇ Suite UrgencyTests started.
+◇ Suite ReplacingItemsTests started.
+◇ Suite ObserveAttentionCountTests started.
+◇ Suite SampleTodayRepositoryTests started.
+◇ Suite ReplyToEscalationTests started.
+◇ Suite ReplyErrorMappingTests started.
+◇ Suite EscalateItemTests started.
+◇ Suite HeadItemActionUseCaseTests started.
+◇ Suite TeamGlanceTests started.
+◇ Suite SharedEscalationTests started.
+◇ Test onlyNowAndIncidentAreUrgent(level:) started.
+◇ Suite ManagerRepositoryBehaviourTests started.
+◇ Test countsTheItemsOnceTodayHasLoaded() started.
+◇ Test waitingNeverGoesNegativeIfTheClockIsBehind() started.
+◇ Test swapsOnlyTheMatchingItemAndKeepsTheOrder() started.
+◇ Test loadsAfterTheFirstObserverArrives() started.
+◇ Test anEscalationOwnsItsRecipientByName() started.
+◇ Suite LoadTodayRollupTests started.
+◇ Test waitingCountsWholeSecondsSinceEscalation() started.
+◇ Test escalatingSomethingUnknownFails() started.
+◇ Test refusesAnItemThatIsNotThere() started.
+◇ Test rejectsAnItemThatIsAlreadyEscalated() started.
+◇ Test anItemThatVanishesWhileReplyingIsNotFound() started.
+◇ Test refusesAnItemThatWasNeverEscalated() started.
+◇ Test rejectsAnItemThatIsNotThere() started.
+◇ Test passesTheTrimmedNoteToTheRepository() started.
+◇ Test anyOtherFailureWhileReplyingIsUnavailable() started.
+◇ Test reportsWhenTheSourceCannotBeReached() started.
+◇ Test anEmptyReplyIsRefused() started.
+◇ Test unknownItemsAndFailuresAreMapped() started.
+◇ Test replyingAddsYourMessageTrimmedAndAcknowledges() started.
+◇ Test incidentsAndThresholdsCannotBeRespondedTo() started.
+◇ Test escalatingChangesTheItemForEveryObserver() started.
+◇ Test anEscalationWithNoRecipientIsUnassigned() started.
+◇ Test acknowledgingEscalationsSticks() started.
+◇ Test anItemThatIsNotThereChangesNothing() started.
+◇ Test passesTheTrimmedReplyOn() started.
+◇ Test refusesAnEmptyReply() started.
+◇ Test case passing 1 argument level → .escalated to onlyNowAndIncidentAreUrgent(level:) started.
+◇ Test case passing 1 argument level → .now to onlyNowAndIncidentAreUrgent(level:) started.
+◇ Test case passing 1 argument level → .incident to onlyNowAndIncidentAreUrgent(level:) started.
+◇ Test case passing 1 argument level → .threshold to onlyNowAndIncidentAreUrgent(level:) started.
+◇ Test case passing 1 argument level → .today to onlyNowAndIncidentAreUrgent(level:) started.
+◇ Test case passing 1 argument level → .soon to onlyNowAndIncidentAreUrgent(level:) started.
+◇ Test tonesFollowTheThresholds() started.
+◇ Test eachManagerSeesOnlyTheirOwnEscalations() started.
+◇ Test theManagersEscalationReachesTheHeadOfEngineering() started.
+◇ Test theManagersReplyReachesTheHeadWithoutAcknowledging() started.
+◇ Test escalationsSurviveReopeningTheDatabaseFile() started.
+◇ Test theHeadSeesEscalationsLongestWaitingFirst() started.
+◇ Test theHeadsAcknowledgementAndReplyReachTheManager() started.
+◇ Test twoManagersCanEscalateTheSameItem() started.
+◇ Test aHeadOfEngineeringCannotAnswerSomeoneElsesEscalation() started.
+◇ Test escalatingWithoutANoteKeepsTheItemsOwnWords() started.
+◇ Test refreshingShowsLoadingThenTheNewData() started.
+◇ Test replyingChangesOnlyThatItem() started.
+◇ Test escalatingSendsTheNoteAsTheSummary() started.
+✔ Test waitingNeverGoesNegativeIfTheClockIsBehind() passed after 0.001 seconds.
+✔ Test onlyNowAndIncidentAreUrgent(level:) with 6 test cases passed after 0.001 seconds.
+◇ Test listsWhatNeedsTheHeadOfEngineeringAndEveryTeam() started.
+◇ Test teamsAreListedAlphabeticallyAndNeverRanked() started.
+◇ Test mapsRepositoryErrors() started.
+✔ Test anEscalationOwnsItsRecipientByName() passed after 0.001 seconds.
+✔ Test swapsOnlyTheMatchingItemAndKeepsTheOrder() passed after 0.001 seconds.
+✔ Test reportsWhenTheSourceCannotBeReached() passed after 0.001 seconds.
+✔ Test waitingCountsWholeSecondsSinceEscalation() passed after 0.001 seconds.
+✔ Test rejectsAnItemThatIsAlreadyEscalated() passed after 0.001 seconds.
+✔ Test anItemThatVanishesWhileReplyingIsNotFound() passed after 0.001 seconds.
+✘ Test tonesFollowTheThresholds() recorded an issue at TodayRollupTests.swift:62:9: Expectation failed: team.delivery.tone == .warn && team.slaTone == .warn && team.securityTone == .bad && team.spend.tone == .warn
+↳ team.delivery.tone == .warn && team.slaTone == .warn && team.securityTone == .bad && team.spend.tone == .warn → false
+↳   team.delivery.tone == .warn && team.slaTone == .warn && team.securityTone == .bad → false
+↳   team.spend.tone == .warn → <not evaluated>
+✘ Test tonesFollowTheThresholds() recorded an issue at TodayRollupTests.swift:64:9: Expectation failed: calm.delivery.tone == .neutral && calm.slaTone == .neutral && calm.securityTone == .neutral && calm.spend.tone == .neutral
+↳ calm.delivery.tone == .neutral && calm.slaTone == .neutral && calm.securityTone == .neutral && calm.spend.tone == .neutral → false
+↳   calm.delivery.tone == .neutral && calm.slaTone == .neutral && calm.securityTone == .neutral → false
+↳   calm.spend.tone == .neutral → <not evaluated>
+✔ Test refusesAnItemThatIsNotThere() passed after 0.002 seconds.
+✔ Test refusesAnItemThatWasNeverEscalated() passed after 0.002 seconds.
+✔ Test anyOtherFailureWhileReplyingIsUnavailable() passed after 0.002 seconds.
+✔ Test rejectsAnItemThatIsNotThere() passed after 0.002 seconds.
+✔ Test passesTheTrimmedNoteToTheRepository() passed after 0.002 seconds.
+✔ Test anItemThatIsNotThereChangesNothing() passed after 0.003 seconds.
+✔ Test refusesAnEmptyReply() passed after 0.003 seconds.
+✔ Test passesTheTrimmedReplyOn() passed after 0.002 seconds.
+✔ Test anEscalationWithNoRecipientIsUnassigned() passed after 0.002 seconds.
+✘ Test tonesFollowTheThresholds() failed after 0.002 seconds with 2 issues.
+✔ Test anEmptyReplyIsRefused() passed after 0.003 seconds.
+✔ Suite UrgencyTests passed after 0.003 seconds.
+✔ Suite ReplacingItemsTests passed after 0.003 seconds.
+✔ Suite EscalateItemTests passed after 0.003 seconds.
+✔ Suite ReplyErrorMappingTests passed after 0.004 seconds.
+✔ Test countsTheItemsOnceTodayHasLoaded() passed after 0.003 seconds.
+✔ Suite ReplyToEscalationTests passed after 0.003 seconds.
+✔ Suite EscalationRecordTests passed after 0.004 seconds.
+✘ Suite TeamGlanceTests failed after 0.003 seconds with 2 issues.
+✔ Suite ObserveAttentionCountTests passed after 0.004 seconds.
+✔ Test aHeadOfEngineeringCannotAnswerSomeoneElsesEscalation() passed after 0.004 seconds.
+✔ Test listsWhatNeedsTheHeadOfEngineeringAndEveryTeam() passed after 0.003 seconds.
+✔ Test theHeadSeesEscalationsLongestWaitingFirst() passed after 0.004 seconds.
+✔ Test teamsAreListedAlphabeticallyAndNeverRanked() passed after 0.004 seconds.
+✔ Test loadsAfterTheFirstObserverArrives() passed after 0.005 seconds.
+✔ Test replyingAddsYourMessageTrimmedAndAcknowledges() passed after 0.005 seconds.
+✔ Test incidentsAndThresholdsCannotBeRespondedTo() passed after 0.005 seconds.
+✔ Test theHeadsAcknowledgementAndReplyReachTheManager() passed after 0.004 seconds.
+✔ Test escalatingSomethingUnknownFails() passed after 0.006 seconds.
+✔ Test refreshingShowsLoadingThenTheNewData() passed after 0.004 seconds.
+✔ Test replyingChangesOnlyThatItem() passed after 0.004 seconds.
+✔ Test escalatingWithoutANoteKeepsTheItemsOwnWords() passed after 0.004 seconds.
+✔ Test mapsRepositoryErrors() passed after 0.004 seconds.
+✔ Suite LoadTodayRollupTests passed after 0.006 seconds.
+✔ Test eachManagerSeesOnlyTheirOwnEscalations() passed after 0.005 seconds.
+✔ Test theManagersEscalationReachesTheHeadOfEngineering() passed after 0.005 seconds.
+✔ Test theManagersReplyReachesTheHeadWithoutAcknowledging() passed after 0.005 seconds.
+✔ Test unknownItemsAndFailuresAreMapped() passed after 0.006 seconds.
+✔ Test escalatingSendsTheNoteAsTheSummary() passed after 0.005 seconds.
+✔ Suite ManagerRepositoryBehaviourTests passed after 0.007 seconds.
+✔ Test twoManagersCanEscalateTheSameItem() passed after 0.005 seconds.
+✔ Test escalatingChangesTheItemForEveryObserver() passed after 0.007 seconds.
+✔ Suite SampleTodayRepositoryTests passed after 0.007 seconds.
+✔ Test acknowledgingEscalationsSticks() passed after 0.006 seconds.
+✔ Suite HeadItemActionUseCaseTests passed after 0.007 seconds.
+✔ Test escalationsSurviveReopeningTheDatabaseFile() passed after 0.012 seconds.
+✔ Suite SharedEscalationTests passed after 0.013 seconds.
+✘ Test run with 42 tests in 13 suites failed after 0.014 seconds with 2 issues.
+Note: Some test targets reported failures:
+  - TodayComponentTests (Swift Testing)

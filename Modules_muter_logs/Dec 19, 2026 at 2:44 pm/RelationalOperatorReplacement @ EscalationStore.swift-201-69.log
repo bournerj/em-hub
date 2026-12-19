@@ -1,0 +1,134 @@
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ManagerRepositoryBehaviourTests started.
+◇ Suite ReplyErrorMappingTests started.
+◇ Suite ObserveAttentionCountTests started.
+◇ Suite UrgencyTests started.
+◇ Suite LoadTodayRollupTests started.
+◇ Suite EscalateItemTests started.
+◇ Test countsTheItemsOnceTodayHasLoaded() started.
+◇ Suite EscalationRecordTests started.
+◇ Test listsWhatNeedsTheHeadOfEngineeringAndEveryTeam() started.
+◇ Suite SampleTodayRepositoryTests started.
+◇ Suite HeadItemActionUseCaseTests started.
+◇ Suite ReplyToEscalationTests started.
+◇ Test teamsAreListedAlphabeticallyAndNeverRanked() started.
+◇ Suite ReplacingItemsTests started.
+◇ Test mapsRepositoryErrors() started.
+◇ Suite SharedEscalationTests started.
+◇ Suite TeamGlanceTests started.
+◇ Test passesTheTrimmedNoteToTheRepository() started.
+◇ Test onlyNowAndIncidentAreUrgent(level:) started.
+◇ Test rejectsAnItemThatIsNotThere() started.
+◇ Test rejectsAnItemThatIsAlreadyEscalated() started.
+◇ Test anyOtherFailureWhileReplyingIsUnavailable() started.
+◇ Test reportsWhenTheSourceCannotBeReached() started.
+◇ Test anItemThatVanishesWhileReplyingIsNotFound() started.
+◇ Test refreshingShowsLoadingThenTheNewData() started.
+◇ Test escalatingChangesTheItemForEveryObserver() started.
+◇ Test escalatingWithoutANoteKeepsTheItemsOwnWords() started.
+◇ Test unknownItemsAndFailuresAreMapped() started.
+◇ Test escalatingSomethingUnknownFails() started.
+◇ Test replyingChangesOnlyThatItem() started.
+◇ Test loadsAfterTheFirstObserverArrives() started.
+◇ Test incidentsAndThresholdsCannotBeRespondedTo() started.
+◇ Test anEmptyReplyIsRefused() started.
+◇ Test escalatingSendsTheNoteAsTheSummary() started.
+◇ Test waitingCountsWholeSecondsSinceEscalation() started.
+◇ Test replyingAddsYourMessageTrimmedAndAcknowledges() started.
+◇ Test anEscalationOwnsItsRecipientByName() started.
+◇ Test waitingNeverGoesNegativeIfTheClockIsBehind() started.
+◇ Test refusesAnEmptyReply() started.
+◇ Test refusesAnItemThatIsNotThere() started.
+◇ Test anEscalationWithNoRecipientIsUnassigned() started.
+◇ Test passesTheTrimmedReplyOn() started.
+◇ Test acknowledgingEscalationsSticks() started.
+◇ Test refusesAnItemThatWasNeverEscalated() started.
+◇ Test swapsOnlyTheMatchingItemAndKeepsTheOrder() started.
+◇ Test anItemThatIsNotThereChangesNothing() started.
+◇ Test case passing 1 argument level → .today to onlyNowAndIncidentAreUrgent(level:) started.
+◇ Test case passing 1 argument level → .now to onlyNowAndIncidentAreUrgent(level:) started.
+◇ Test case passing 1 argument level → .escalated to onlyNowAndIncidentAreUrgent(level:) started.
+◇ Test case passing 1 argument level → .soon to onlyNowAndIncidentAreUrgent(level:) started.
+◇ Test case passing 1 argument level → .incident to onlyNowAndIncidentAreUrgent(level:) started.
+◇ Test case passing 1 argument level → .threshold to onlyNowAndIncidentAreUrgent(level:) started.
+◇ Test theManagersReplyReachesTheHeadWithoutAcknowledging() started.
+◇ Test escalationsSurviveReopeningTheDatabaseFile() started.
+◇ Test theHeadSeesEscalationsLongestWaitingFirst() started.
+◇ Test twoManagersCanEscalateTheSameItem() started.
+◇ Test eachManagerSeesOnlyTheirOwnEscalations() started.
+◇ Test tonesFollowTheThresholds() started.
+◇ Test theHeadsAcknowledgementAndReplyReachTheManager() started.
+◇ Test theManagersEscalationReachesTheHeadOfEngineering() started.
+◇ Test aHeadOfEngineeringCannotAnswerSomeoneElsesEscalation() started.
+✔ Test onlyNowAndIncidentAreUrgent(level:) with 6 test cases passed after 0.001 seconds.
+✔ Test reportsWhenTheSourceCannotBeReached() passed after 0.001 seconds.
+✔ Test rejectsAnItemThatIsNotThere() passed after 0.001 seconds.
+✔ Test anItemThatVanishesWhileReplyingIsNotFound() passed after 0.001 seconds.
+✔ Test anyOtherFailureWhileReplyingIsUnavailable() passed after 0.001 seconds.
+✔ Test rejectsAnItemThatIsAlreadyEscalated() passed after 0.001 seconds.
+✔ Test passesTheTrimmedNoteToTheRepository() passed after 0.001 seconds.
+✔ Test anEmptyReplyIsRefused() passed after 0.001 seconds.
+✔ Test waitingNeverGoesNegativeIfTheClockIsBehind() passed after 0.001 seconds.
+✔ Test anEscalationOwnsItsRecipientByName() passed after 0.001 seconds.
+✔ Test anEscalationWithNoRecipientIsUnassigned() passed after 0.001 seconds.
+✔ Test waitingCountsWholeSecondsSinceEscalation() passed after 0.001 seconds.
+✔ Test refusesAnEmptyReply() passed after 0.001 seconds.
+✔ Test anItemThatIsNotThereChangesNothing() passed after 0.001 seconds.
+✔ Test refusesAnItemThatWasNeverEscalated() passed after 0.001 seconds.
+✔ Test refusesAnItemThatIsNotThere() passed after 0.001 seconds.
+✔ Test mapsRepositoryErrors() passed after 0.001 seconds.
+✔ Test countsTheItemsOnceTodayHasLoaded() passed after 0.002 seconds.
+✔ Test swapsOnlyTheMatchingItemAndKeepsTheOrder() passed after 0.001 seconds.
+✔ Test passesTheTrimmedReplyOn() passed after 0.001 seconds.
+✔ Test tonesFollowTheThresholds() passed after 0.001 seconds.
+✔ Suite UrgencyTests passed after 0.002 seconds.
+✔ Suite ReplyErrorMappingTests passed after 0.002 seconds.
+✔ Suite ReplacingItemsTests passed after 0.002 seconds.
+✔ Suite EscalationRecordTests passed after 0.002 seconds.
+✔ Suite ReplyToEscalationTests passed after 0.002 seconds.
+✔ Suite ObserveAttentionCountTests passed after 0.002 seconds.
+✔ Suite TeamGlanceTests passed after 0.002 seconds.
+✔ Suite EscalateItemTests passed after 0.002 seconds.
+✔ Test listsWhatNeedsTheHeadOfEngineeringAndEveryTeam() passed after 0.003 seconds.
+✔ Test theHeadSeesEscalationsLongestWaitingFirst() passed after 0.002 seconds.
+✔ Test unknownItemsAndFailuresAreMapped() passed after 0.003 seconds.
+✔ Test teamsAreListedAlphabeticallyAndNeverRanked() passed after 0.003 seconds.
+✔ Test incidentsAndThresholdsCannotBeRespondedTo() passed after 0.003 seconds.
+✔ Test refreshingShowsLoadingThenTheNewData() passed after 0.003 seconds.
+✔ Test escalatingSomethingUnknownFails() passed after 0.003 seconds.
+✘ Test replyingAddsYourMessageTrimmedAndAcknowledges() recorded an issue at TodayRollupTests.swift:79:9: Expectation failed: item.thread.last?.text == "Agreed." && item.thread.last?.author == .headOfEngineering
+↳ item.thread.last?.text == "Agreed." && item.thread.last?.author == .headOfEngineering → false
+↳   item.thread.last?.text == "Agreed." → true
+↳   item.thread.last?.author == .headOfEngineering → false
+✔ Test aHeadOfEngineeringCannotAnswerSomeoneElsesEscalation() passed after 0.002 seconds.
+✔ Test escalatingSendsTheNoteAsTheSummary() passed after 0.003 seconds.
+✔ Suite LoadTodayRollupTests passed after 0.004 seconds.
+✔ Test escalatingWithoutANoteKeepsTheItemsOwnWords() passed after 0.003 seconds.
+✘ Test replyingAddsYourMessageTrimmedAndAcknowledges() failed after 0.003 seconds with 1 issue.
+✘ Test theHeadsAcknowledgementAndReplyReachTheManager() recorded an issue at TodayRollupTests.swift:138:9: Expectation failed: item.response?.thread.last?.author == .headOfEngineering && item.response?.thread.last?.text == "Agreed."
+↳ item.response?.thread.last?.author == .headOfEngineering && item.response?.thread.last?.text == "Agreed." → false
+↳   item.response?.thread.last?.author == .headOfEngineering → false
+↳   item.response?.thread.last?.text == "Agreed." → <not evaluated>
+✔ Test replyingChangesOnlyThatItem() passed after 0.003 seconds.
+✔ Suite ManagerRepositoryBehaviourTests passed after 0.004 seconds.
+✘ Test theHeadsAcknowledgementAndReplyReachTheManager() failed after 0.002 seconds with 1 issue.
+✔ Test loadsAfterTheFirstObserverArrives() passed after 0.003 seconds.
+✔ Test escalatingChangesTheItemForEveryObserver() passed after 0.004 seconds.
+✔ Test acknowledgingEscalationsSticks() passed after 0.003 seconds.
+✔ Test eachManagerSeesOnlyTheirOwnEscalations() passed after 0.002 seconds.
+✘ Test theManagersReplyReachesTheHeadWithoutAcknowledging() recorded an issue at TodayRollupTests.swift:147:9: Expectation failed: item.thread.last?.author == .manager("Sam Okafor") && !item.isAcknowledged
+↳ item.thread.last?.author == .manager("Sam Okafor") && !item.isAcknowledged → false
+↳   item.thread.last?.author == .manager("Sam Okafor") → false
+↳   !item.isAcknowledged → <not evaluated>
+✔ Suite SampleTodayRepositoryTests passed after 0.004 seconds.
+✘ Suite HeadItemActionUseCaseTests failed after 0.004 seconds with 1 issue.
+✘ Test theManagersReplyReachesTheHeadWithoutAcknowledging() failed after 0.002 seconds with 1 issue.
+✔ Test theManagersEscalationReachesTheHeadOfEngineering() passed after 0.002 seconds.
+✔ Test twoManagersCanEscalateTheSameItem() passed after 0.003 seconds.
+✔ Test escalationsSurviveReopeningTheDatabaseFile() passed after 0.007 seconds.
+✘ Suite SharedEscalationTests failed after 0.008 seconds with 2 issues.
+✘ Test run with 42 tests in 13 suites failed after 0.009 seconds with 3 issues.
+Note: Some test targets reported failures:
+  - TodayComponentTests (Swift Testing)

@@ -1,6 +1,3 @@
-// swiftformat:disable all
-// swiftlint:disable all
-
 import Foundation
 
 /// The Today screen from the Paper design, as data. Titles and details are
