@@ -19,6 +19,15 @@ public struct Viewer: Hashable, Sendable, Identifiable {
         self.role = role
         self.reportsTo = reportsTo
     }
+
+    /// The one team whose figures they see, for an engineering manager. Nil for
+    /// the Head of Engineering, who sees every team's.
+    public var team: String? {
+        switch role {
+        case .engineeringManager(let team): team
+        case .headOfEngineering: nil
+        }
+    }
 }
 
 public enum SessionError: Error, Equatable, Sendable {

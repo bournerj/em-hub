@@ -55,7 +55,7 @@ final class CompositionRoot {
             database,
             identity: TodayIdentity(
                 accountID: viewer.id, name: viewer.name,
-                team: { if case .engineeringManager(let team) = viewer.role { team } else { "" } }(),
+                team: viewer.team ?? "",
                 reportsTo: viewer.reportsTo, reportsToName: reportsToName
             ),
             delay: .milliseconds(600)
@@ -68,7 +68,7 @@ final class CompositionRoot {
     /// Engineering sees each team's on the rollup.
     private lazy var serviceComponentAssembler = ServiceComponentAssembler(
         source: .local(database, delay: .milliseconds(600)),
-        team: { if case .engineeringManager(let team) = viewer.role { team } else { nil } }()
+        team: viewer.team
     )
 
     /// Personal information goes only to the engineering manager. The Head of
@@ -90,7 +90,7 @@ final class CompositionRoot {
     /// Engineering sees each team's on the rollup, never ranked.
     private lazy var deliveryComponentAssembler = DeliveryComponentAssembler(
         source: .local(database, delay: .milliseconds(600)),
-        team: { if case .engineeringManager(let team) = viewer.role { team } else { nil } }()
+        team: viewer.team
     )
 
     /// The engineering manager sees their own team's log; the Head of
