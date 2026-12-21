@@ -130,6 +130,21 @@ struct RoleAccessTests {
         #expect(item.escalatedBy == "Dev Patel")
     }
 
+    @Test func theSidebarCountMatchesTheViewersOwnToday() async throws {
+        let dev = try await signIn("dev")
+        #expect(try await sidebarCount(dev) == todayItems(dev.todayComponentAssembler).count)
+
+        let morgan = try await signIn("morgan")
+        let items = try await morgan.todayComponentAssembler.loadTodayRollup().items
+        #expect(!items.isEmpty)
+        #expect(await sidebarCount(morgan) == items.count)
+    }
+
+    private func sidebarCount(_ root: CompositionRoot) async -> Int? {
+        for await count in root.observeAttentionCount() { return count }
+        return nil
+    }
+
     private func todayItems(_ today: TodayComponentAssembler) async throws -> [AttentionItem] {
         for await state in today.observeToday() {
             if case .loaded(let snapshot) = state { return snapshot.items }

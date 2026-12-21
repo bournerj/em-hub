@@ -56,6 +56,28 @@ struct LoadTodayRollupTests {
     }
 }
 
+struct HeadAttentionCountTests {
+    private func counts(_ repository: FakeRollupRepository) async -> [Int] {
+        var counts: [Int] = []
+        for await count in ObserveHeadAttentionCountUseCase(repository: repository)() { counts.append(count) }
+        return counts
+    }
+
+    @Test func countsTheItemsOnTheHeadsToday() async {
+        #expect(await counts(FakeRollupRepository()) == [5])
+    }
+
+    @Test func anAcknowledgedItemStillCountsBecauseItStaysOnTheScreen() async throws {
+        let repository = FakeRollupRepository()
+        _ = try await repository.acknowledge(itemID: "sam:esc-ledger")
+        #expect(await counts(repository) == [5])
+    }
+
+    @Test func givesNoCountWhenLoadingFails() async {
+        #expect(await counts(FakeRollupRepository(fails: true)).isEmpty)
+    }
+}
+
 struct TeamGlanceTests {
     @Test func tonesFollowTheThresholds() {
         let team = TeamGlance(team: "t", delivery: .late("x", by: .seconds(86400)), serviceSla: 0.93, securityOverdue: 1, spend: .over(0.1), size: 5, openRoles: 0)

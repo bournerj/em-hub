@@ -134,9 +134,12 @@ final class CompositionRoot {
 
     // MARK: Exposed to the app
 
-    /// How many items are waiting on Today, for the sidebar.
+    /// How many items are on the viewer's own Today screen, for the sidebar.
     var observeAttentionCount: any ObserveAttentionCount {
-        todayComponentAssembler.observeAttentionCount
+        switch viewer.role {
+        case .engineeringManager: todayComponentAssembler.observeAttentionCount
+        case .headOfEngineering: todayComponentAssembler.observeHeadAttentionCount
+        }
     }
 
     // MARK: UI

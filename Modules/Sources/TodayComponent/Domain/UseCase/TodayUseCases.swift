@@ -11,7 +11,7 @@ public protocol RefreshToday: Sendable {
     func callAsFunction() async
 }
 
-/// How many items need the manager. Emits only once Today has loaded.
+/// How many items are on the viewer's Today. Emits only once Today has loaded.
 public protocol ObserveAttentionCount: Sendable {
     func callAsFunction() -> AsyncStream<Int>
 }

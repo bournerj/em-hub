@@ -17,7 +17,10 @@ public enum TodaySource: Sendable {
 public final class TodayComponentAssembler: Sendable {
     public let observeToday: any ObserveToday
     public let refreshToday: any RefreshToday
+    /// For an engineering manager.
     public let observeAttentionCount: any ObserveAttentionCount
+    /// For the Head of Engineering.
+    public let observeHeadAttentionCount: any ObserveAttentionCount
     public let escalateItem: any EscalateItem
     public let replyToEscalation: any ReplyToEscalation
     public let loadTodayRollup: any LoadTodayRollup
@@ -51,6 +54,7 @@ public final class TodayComponentAssembler: Sendable {
         let rollupRepository: any TodayRollupRepository = SampleTodayRollupRepository(
             delay: delay, now: { .now }, escalations: escalations, identity: identity
         )
+        observeHeadAttentionCount = ObserveHeadAttentionCountUseCase(repository: rollupRepository)
         loadTodayRollup = LoadTodayRollupUseCase(repository: rollupRepository)
         acknowledgeHeadItem = AcknowledgeHeadItemUseCase(repository: rollupRepository)
         replyToHeadItem = ReplyToHeadItemUseCase(repository: rollupRepository)
