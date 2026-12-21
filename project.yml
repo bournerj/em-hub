@@ -50,6 +50,24 @@ targets:
         ENABLE_HARDENED_RUNTIME: YES
         # Signing details come from Config/Base.xcconfig (and Local.xcconfig).
 
+  # Checks what each role can load through the real composition root. It compiles
+  # that one file itself instead of launching the app, so it never opens the
+  # app's own database. `swift test` doesn't run it:
+  #   xcodebuild test -project EMHub.xcodeproj -scheme EMHubTests
+  EMHubTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - App/Tests
+      - App/Sources/DI/CompositionRoot.swift
+    dependencies:
+      - package: Modules
+        products: [DeliveryComponent, DeliveryUI, FinanceComponent, FinanceUI, PeopleComponent, PeopleUI, RisksComponent, RisksUI, GoalsComponent, GoalsUI, ActionsComponent, ActionsUI, DesignSystem, EMCore, LocalStore, EngineeringComponent, EngineeringUI, NavigationUI, SecurityComponent, SecurityUI, ServiceComponent, ServiceUI, SessionComponent, TodayComponent, TodayUI]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID_PREFIX).emhub.tests
+        GENERATE_INFOPLIST_FILE: YES
+
   # Drives the real app and runs Apple's accessibility audit on each screen.
   EMHubUITests:
     type: bundle.ui-testing
@@ -75,6 +93,7 @@ schemes:
     test:
       config: Debug
       targets:
+        - EMHubTests
         - package: Modules/SessionComponentTests
         - package: Modules/TodayComponentTests
         - package: Modules/TodayUITests
@@ -100,3 +119,12 @@ schemes:
         - package: Modules/DesignSystemTests
         - package: Modules/NavigationUITests
         - EMHubUITests
+  # Only the app's own unit tests, so they can run without building the rest.
+  EMHubTests:
+    build:
+      targets:
+        EMHubTests: [test]
+    test:
+      config: Debug
+      targets:
+        - EMHubTests

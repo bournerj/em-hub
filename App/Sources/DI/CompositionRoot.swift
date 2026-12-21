@@ -46,11 +46,14 @@ final class CompositionRoot {
 
     // MARK: Components
 
+    // Those that depend on who is signed in can be read by the app's tests, which
+    // check that each role loads only what it may see.
+
     /// Made-up data, standing in until Jira, GitHub and the other sources are
     /// connected. Replace the source here; nothing else needs to change.
     /// Escalations are kept in the local database, so every account sees the
     /// same conversations. The figures and items are still made up.
-    private lazy var todayComponentAssembler = TodayComponentAssembler(
+    private(set) lazy var todayComponentAssembler = TodayComponentAssembler(
         source: .local(
             database,
             identity: TodayIdentity(
@@ -66,7 +69,7 @@ final class CompositionRoot {
 
     /// An engineering manager sees their own team's web uptime; the Head of
     /// Engineering sees each team's on the rollup.
-    private lazy var serviceComponentAssembler = ServiceComponentAssembler(
+    private(set) lazy var serviceComponentAssembler = ServiceComponentAssembler(
         source: .local(database, delay: .milliseconds(600)),
         team: viewer.team
     )
@@ -74,7 +77,7 @@ final class CompositionRoot {
     /// Personal information goes only to the engineering manager. The Head of
     /// Engineering's People data would be rolled-up gaps with no names, which is
     /// a separate view; until it exists this assembler refuses to load anything.
-    private lazy var peopleComponentAssembler = PeopleComponentAssembler(
+    private(set) lazy var peopleComponentAssembler = PeopleComponentAssembler(
         source: .sample(delay: .seconds(1)),
         audience: {
             switch viewer.role {
@@ -88,14 +91,14 @@ final class CompositionRoot {
 
     /// An engineering manager sees their own team's lead time; the Head of
     /// Engineering sees each team's on the rollup, never ranked.
-    private lazy var deliveryComponentAssembler = DeliveryComponentAssembler(
+    private(set) lazy var deliveryComponentAssembler = DeliveryComponentAssembler(
         source: .local(database, delay: .milliseconds(600)),
         team: viewer.team
     )
 
     /// The engineering manager sees their own team's log; the Head of
     /// Engineering sees only what was shared or escalated.
-    private lazy var risksComponentAssembler = RisksComponentAssembler(
+    private(set) lazy var risksComponentAssembler = RisksComponentAssembler(
         source: .local(database, delay: .milliseconds(600)),
         audience: {
             switch viewer.role {
@@ -107,7 +110,7 @@ final class CompositionRoot {
 
     /// The engineering manager sees their own team's objectives; the Head of
     /// Engineering sees every team's.
-    private lazy var goalsComponentAssembler = GoalsComponentAssembler(
+    private(set) lazy var goalsComponentAssembler = GoalsComponentAssembler(
         source: .local(database, delay: .milliseconds(600)),
         audience: {
             switch viewer.role {
@@ -118,7 +121,7 @@ final class CompositionRoot {
     )
 
     /// The viewer's own list. Its grouping differs for the Head of Engineering.
-    private lazy var actionsComponentAssembler = ActionsComponentAssembler(
+    private(set) lazy var actionsComponentAssembler = ActionsComponentAssembler(
         source: .local(database, accountID: viewer.id, delay: .milliseconds(600)),
         audience: {
             switch viewer.role {
