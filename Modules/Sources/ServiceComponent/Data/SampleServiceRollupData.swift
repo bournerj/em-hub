@@ -1,6 +1,9 @@
 import Foundation
 
 enum SampleServiceRollupData {
+    /// The teams in the made-up organisation, alphabetically.
+    static let teams = ["Data", "Identity", "Mobile", "Payments"]
+
     private static func daysAgo(_ n: Int, now: Date) -> Date {
         Calendar.current.date(byAdding: .day, value: -n, to: Calendar.current.startOfDay(for: now)) ?? now
     }

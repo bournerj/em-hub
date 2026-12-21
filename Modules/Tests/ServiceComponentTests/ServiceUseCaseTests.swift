@@ -83,7 +83,7 @@ struct IncidentDetailTests {
 }
 
 struct LocalServiceRepositoryBasicsTests {
-    private let repository = LocalServiceRepository(database: try! LocalDatabase(), delay: .zero)
+    private let repository = LocalServiceRepository(database: try! LocalDatabase(), team: nil, delay: .zero)
 
     @Test func everyIncidentInTheOverviewCanBeOpened() async throws {
         let overview = try await repository.overview()

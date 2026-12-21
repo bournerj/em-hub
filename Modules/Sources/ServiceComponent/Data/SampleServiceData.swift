@@ -16,9 +16,6 @@ enum SampleServiceData {
         return Calendar.current.date(from: DateComponents(year: year, month: month, day: day, hour: hour, minute: minute)) ?? now
     }
 
-    /// The uptime the website has to meet.
-    static let webUptimeTarget = 0.999
-
     /// How many days of website downtime the headline figure covers.
     static let uptimeWindowDays = 30
 
@@ -28,15 +25,25 @@ enum SampleServiceData {
     /// The part of the payment timeouts incident that took the website down.
     static let incidentWebDowntime = 14
 
-    /// Minutes the website was made up as down on a day: a few on ordinary days,
-    /// and more on the day of the payment timeouts incident.
-    static func webDowntimeMinutes(on day: Date, now: Date) -> Int {
+    /// Each team's made-up downtime is the ordinary pattern, multiplied and
+    /// shifted. A team that isn't listed, or no team, follows it as it is.
+    private static let downtimeTeams: [String: (factor: Int, shift: Int)] = [
+        "Data": (2, 3), "Identity": (3, 5), "Mobile": (1, 7), "Payments": (1, 0),
+    ]
+
+    /// Minutes a team's website was made up as down on a day: a few on ordinary
+    /// days. The payment timeouts incident added more for Payments, and for the
+    /// figure that isn't any one team's.
+    static func webDowntimeMinutes(on day: Date, now: Date, team: String? = nil) -> Int {
         let calendar = Calendar.current
-        if let incident = incidents(now: now).first(where: { $0.id == "inc-timeouts" }),
+        if team == nil || team == "Payments",
+           let incident = incidents(now: now).first(where: { $0.id == "inc-timeouts" }),
            calendar.isDate(incident.started, inSameDayAs: day) {
             return incidentWebDowntime
         }
-        return ordinaryDowntime[calendar.ordinality(of: .day, in: .year, for: day).map { $0 % ordinaryDowntime.count } ?? 0]
+        let profile = team.flatMap { downtimeTeams[$0] } ?? (factor: 1, shift: 0)
+        let dayOfYear = (calendar.ordinality(of: .day, in: .year, for: day) ?? 0) + profile.shift
+        return ordinaryDowntime[dayOfYear % ordinaryDowntime.count] * profile.factor
     }
 
     /// The first and last day of the uptime window: the 30 days ending yesterday.
@@ -72,11 +79,11 @@ enum SampleServiceData {
     }
 
     private static func webUptimeMetric(_ history: UptimeHistory?) -> ServiceMetric {
-        let target = ServiceNote.target(.percent(webUptimeTarget, decimals: 1))
+        let target = ServiceNote.target(.percent(UptimeHistory.webTarget, decimals: 1))
         guard let history else { return .init(kind: .webUptime, measure: .percent(0.9996, decimals: 2), note: target, tone: .good) }
         return .init(
             kind: .webUptime, measure: .percent(history.uptime, decimals: 2), note: target,
-            tone: history.meets(target: webUptimeTarget) ? .good : .warn
+            tone: history.meets(target: UptimeHistory.webTarget) ? .good : .warn
         )
     }
 

@@ -47,6 +47,8 @@ public struct TeamService: Identifiable, Hashable, Sendable {
         self.outOfHoursPages = outOfHoursPages
     }
 
+    /// Missing the website uptime target needs attention.
+    public var uptimeTone: Tone { uptime >= UptimeHistory.webTarget ? .neutral : .warn }
     /// Under 95% within SLA needs attention.
     public var slaTone: Tone { withinSla < 0.95 ? .warn : .neutral }
     /// Under 30% of the error budget left needs attention.
@@ -80,5 +82,28 @@ public struct ServiceRollup: Hashable, Sendable {
         self.figures = figures
         self.teams = teams
         self.incidents = incidents
+    }
+}
+
+extension ServiceRollup {
+    /// The same rollup with each team's uptime taken from its kept history, and
+    /// the organisation's figure worked out as the average of those, so the
+    /// headline and the table can't disagree. A team with no history keeps its figure.
+    func withUptime(_ uptimeByTeam: [String: Double]) -> ServiceRollup {
+        let updated = teams.map { team in
+            TeamService(
+                team: team.team, withinSla: team.withinSla, uptime: uptimeByTeam[team.team] ?? team.uptime,
+                errorBudgetLeft: team.errorBudgetLeft, outOfHoursPages: team.outOfHoursPages
+            )
+        }
+        let overall = updated.isEmpty ? 1 : updated.map(\.uptime).reduce(0, +) / Double(updated.count)
+        let figures = figures.map { figure in
+            guard figure.kind == .webUptime else { return figure }
+            return ServiceRollupFigure(
+                kind: .webUptime, measure: .percent(overall, decimals: 2), note: figure.note,
+                tone: overall >= UptimeHistory.webTarget ? .good : .warn
+            )
+        }
+        return ServiceRollup(figures: figures, teams: updated, incidents: incidents)
     }
 }

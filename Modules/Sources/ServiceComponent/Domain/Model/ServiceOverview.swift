@@ -140,6 +140,8 @@ public struct OnCallShift: Identifiable, Hashable, Sendable {
 /// so they can't disagree.
 public struct UptimeHistory: Hashable, Sendable {
     public static let minutesPerDay = 24 * 60
+    /// The uptime the website has to meet.
+    public static let webTarget = 0.999
 
     /// The first day in the history.
     public let firstDay: Date

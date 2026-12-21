@@ -64,7 +64,12 @@ final class CompositionRoot {
 
     private lazy var engineeringComponentAssembler = EngineeringComponentAssembler(source: .sample(delay: .seconds(1)))
 
-    private lazy var serviceComponentAssembler = ServiceComponentAssembler(source: .local(database, delay: .milliseconds(600)))
+    /// An engineering manager sees their own team's web uptime; the Head of
+    /// Engineering sees each team's on the rollup.
+    private lazy var serviceComponentAssembler = ServiceComponentAssembler(
+        source: .local(database, delay: .milliseconds(600)),
+        team: { if case .engineeringManager(let team) = viewer.role { team } else { nil } }()
+    )
 
     /// Personal information goes only to the engineering manager. The Head of
     /// Engineering's People data would be rolled-up gaps with no names, which is

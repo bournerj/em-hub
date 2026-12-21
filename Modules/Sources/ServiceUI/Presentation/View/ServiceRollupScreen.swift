@@ -51,7 +51,7 @@ struct ServiceRollupScreen<ViewModel: ServiceRollupViewModel>: View {
                 DSTableRow {
                     DSTableText(team.team, isFirstColumn: true)
                     cell(ServiceMeasure.percent(team.withinSla, decimals: 0).text, tone: team.slaTone)
-                    cell(ServiceMeasure.percent(team.uptime, decimals: 2).text, tone: .neutral)
+                    cell(ServiceMeasure.percent(team.uptime, decimals: 2).text, tone: team.uptimeTone)
                     cell(ServiceMeasure.percent(team.errorBudgetLeft, decimals: 0).text, tone: team.budgetTone)
                     cell(team.outOfHoursPages.formatted(), tone: team.pagesTone)
                 }

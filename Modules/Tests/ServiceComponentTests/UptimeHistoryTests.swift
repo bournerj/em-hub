@@ -12,7 +12,7 @@ private func day(_ day: Int, month: Int = 12, year: Int = 2026) -> Date {
 }
 
 private func repository(_ database: LocalDatabase, now: Date = december17) -> LocalServiceRepository {
-    LocalServiceRepository(database: database, delay: .zero, now: { now })
+    LocalServiceRepository(database: database, team: nil, delay: .zero, now: { now })
 }
 
 struct UptimeHistoryTests {
@@ -166,5 +166,98 @@ struct LocalServiceRepositoryTests {
         let first = try await repository(try LocalDatabase(url: url)).overview()
         let reopened = try await repository(try LocalDatabase(url: url)).overview()
         #expect(first == reopened)
+    }
+}
+
+private func teamRepository(_ database: LocalDatabase, _ team: String) -> LocalServiceRepository {
+    LocalServiceRepository(database: database, team: team, delay: .zero, now: { december17 })
+}
+
+private func rollupRepository(_ database: LocalDatabase) -> LocalServiceRollupRepository {
+    LocalServiceRollupRepository(database: database, delay: .zero, now: { december17 })
+}
+
+private let allTeams = ["Data", "Identity", "Mobile", "Payments"]
+
+struct TeamUptimeTests {
+    @Test func eachTeamHasItsOwnSeries() async throws {
+        let database = try LocalDatabase()
+        _ = try await teamRepository(database, "Payments").overview()
+        _ = try await teamRepository(database, "Mobile").overview()
+        let scopes = try await MeasurementStore(database: database).scopes(metric: "downtime.minutes")
+        #expect(scopes == ["team:Mobile", "team:Payments"])
+    }
+
+    @Test func theIncidentCountsAgainstPaymentsOnly() async throws {
+        let database = try LocalDatabase()
+        for team in allTeams {
+            let history = try #require(try await teamRepository(database, team).overview().uptimeHistory)
+            // 3 December is the sixteenth day after 17 November.
+            #expect((history.downtimeMinutes[16] == SampleServiceData.incidentWebDowntime) == (team == "Payments"))
+        }
+    }
+
+    @Test func aTeamSeesOnlyItsOwnFigures() async throws {
+        let database = try LocalDatabase()
+        _ = try await teamRepository(database, "Mobile").overview()
+        try await MeasurementStore(database: database).record([
+            MeasurementPoint(metric: "downtime.minutes", scope: "team:Data", period: "2026-12-16", value: 500, asOf: december17),
+        ])
+        let mobile = try #require(try await teamRepository(database, "Mobile").overview().uptimeHistory)
+        #expect(!mobile.downtimeMinutes.contains(500))
+    }
+}
+
+struct UptimeRollupTests {
+    @Test func eachTeamsUptimeIsWhatItsOwnScreenShows() async throws {
+        let database = try LocalDatabase()
+        let rollup = try await rollupRepository(database).rollup()
+        #expect(rollup.teams.map(\.team) == allTeams)
+        for team in rollup.teams {
+            let own = try #require(try await teamRepository(database, team.team).overview().uptimeHistory)
+            #expect(team.uptime == own.uptime)
+        }
+    }
+
+    @Test func theHeadlineIsTheAverageOfTheTeams() async throws {
+        let rollup = try await rollupRepository(try LocalDatabase()).rollup()
+        let average = rollup.teams.map(\.uptime).reduce(0, +) / 4
+        let figure = try #require(rollup.figures.first { $0.kind == .webUptime })
+        #expect(figure.measure == .percent(average, decimals: 2))
+        #expect(figure.tone == (average >= 0.999 ? .good : .warn))
+    }
+
+    @Test func aTeamMissingTheTargetIsMarkedAndPullsTheHeadlineDown() async throws {
+        let database = try LocalDatabase()
+        _ = try await rollupRepository(database).rollup()
+        try await MeasurementStore(database: database).record([
+            MeasurementPoint(metric: "downtime.minutes", scope: "team:Data", period: "2026-12-16", value: 600, asOf: december17),
+        ])
+        let rollup = try await rollupRepository(database).rollup()
+        #expect(rollup.teams.first { $0.team == "Data" }?.uptimeTone == .warn)
+        #expect(rollup.teams.first { $0.team == "Mobile" }?.uptimeTone == .neutral)
+        #expect(rollup.figures.first { $0.kind == .webUptime }?.tone == .warn)
+    }
+
+    @Test func theOtherFiguresAreStillTheMadeUpData() async throws {
+        let rollup = try await rollupRepository(try LocalDatabase()).rollup()
+        let sample = SampleServiceRollupData.rollup(now: december17)
+        #expect(rollup.figures.filter { $0.kind != .webUptime } == sample.figures.filter { $0.kind != .webUptime })
+        #expect(rollup.teams.map(\.withinSla) == sample.teams.map(\.withinSla))
+        #expect(rollup.teams.map(\.errorBudgetLeft) == sample.teams.map(\.errorBudgetLeft))
+        #expect(rollup.teams.map(\.outOfHoursPages) == sample.teams.map(\.outOfHoursPages))
+    }
+
+    @Test func aTeamWithNoHistoryKeepsItsFigure() {
+        let sample = SampleServiceRollupData.rollup(now: december17)
+        let updated = sample.withUptime(["Data": 0.5])
+        #expect(updated.teams.first?.uptime == 0.5)
+        #expect(updated.teams.last?.uptime == sample.teams.last?.uptime)
+    }
+
+    @Test func reportsUnavailableWhenTheTableCannotBeSetUp() async throws {
+        let database = try LocalDatabase()
+        try await database.execute("CREATE TABLE measurements (x TEXT)")
+        await #expect(throws: ServiceRepositoryError.unavailable) { try await rollupRepository(database).rollup() }
     }
 }
