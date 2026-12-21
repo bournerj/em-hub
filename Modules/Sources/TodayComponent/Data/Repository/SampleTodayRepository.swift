@@ -114,8 +114,9 @@ final class SampleTodayRepository: TodayRepository {
         try? await Task.sleep(for: delay)
         let date = now()
         let records = (try? await escalations.sent(by: identity.accountID)) ?? []
-        let known = Set(SampleTodayData.items.map(\.id))
-        var items = SampleTodayData.items.map { item -> AttentionItem in
+        let own = SampleTodayData.items(for: identity.team)
+        let known = Set(own.map(\.id))
+        var items = own.map { item -> AttentionItem in
             guard let record = records.first(where: { $0.itemID == item.id }) else { return item }
             var escalated = item
             escalated.level = .escalated
@@ -123,7 +124,7 @@ final class SampleTodayRepository: TodayRepository {
             return escalated
         }
         items += records.filter { !known.contains($0.itemID) }.map { $0.attentionItem(now: date) }
-        publish(.loaded(TodaySnapshot(date: date, stats: SampleTodayData.stats, items: items)))
+        publish(.loaded(TodaySnapshot(date: date, stats: SampleTodayData.stats(for: identity.team), items: items)))
     }
 
     private func publish(_ state: TodayState) {

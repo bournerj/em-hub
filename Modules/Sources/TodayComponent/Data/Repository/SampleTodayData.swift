@@ -2,8 +2,48 @@ import Foundation
 
 /// The Today screen from the Paper design, as data. Titles and details are
 /// written as a source system would supply them, so they are not translated.
+///
+/// Each team has its own, because an item can be about a person: only their own
+/// manager may see it.
 enum SampleTodayData {
-    static let stats = [
+    /// One team's headline figures. A team that isn't known has none.
+    static func stats(for team: String) -> [HealthStat] {
+        switch team {
+        case "Payments": paymentsStats
+        case "Identity": stats(leadTime: 2.1, sprint: 0.61, slas: 1, certificateDays: 12, spend: 410, change: 4, inToday: 6, size: 7)
+        case "Mobile": stats(leadTime: 2.6, sprint: 0.52, slas: 0, certificateDays: 9, spend: 980, change: 12, inToday: 8, size: 9)
+        case "Data": stats(leadTime: 2.3, sprint: 0.70, slas: 0, certificateDays: 40, spend: 1260, change: 3, inToday: 6, size: 6)
+        default: []
+        }
+    }
+
+    /// One team's items. A team that isn't known has none, rather than everyone's.
+    static func items(for team: String) -> [AttentionItem] {
+        switch team {
+        case "Payments": paymentsItems
+        case "Identity": identityItems
+        case "Mobile": mobileItems
+        case "Data": dataItems
+        default: []
+        }
+    }
+
+    private static func stats(
+        leadTime: Double, sprint: Double, slas: Int, certificateDays: Int, spend: Decimal, change: Int, inToday: Int, size: Int
+    ) -> [HealthStat] {
+        [
+            HealthStat(area: .engineering, figure: .days(leadTime), note: .leadTimeImproving, tone: .good),
+            HealthStat(area: .delivery, figure: .percent(sprint), note: .sprintDay(8, of: 10), tone: .neutral),
+            HealthStat(area: .service, figure: .count(slas), note: .slasDueToday, tone: slas > 0 ? .bad : .good),
+            HealthStat(area: .security, figure: .count(1), note: .certificateExpires(inDays: certificateDays),
+                       tone: certificateDays < 14 ? .warn : .neutral),
+            HealthStat(area: .finance, figure: .money(spend, currencyCode: "GBP"), note: .yesterdayChange(percent: change),
+                       tone: change >= 10 ? .warn : .neutral),
+            HealthStat(area: .people, figure: .ratio(inToday, of: size), note: .peopleInToday, tone: .neutral),
+        ]
+    }
+
+    private static let paymentsStats = [
         HealthStat(area: .engineering, figure: .days(1.8), note: .leadTimeImproving, tone: .good),
         HealthStat(area: .delivery, figure: .percent(0.68), note: .sprintDay(8, of: 10), tone: .neutral),
         HealthStat(area: .service, figure: .count(2), note: .slasDueToday, tone: .bad),
@@ -12,7 +52,7 @@ enum SampleTodayData {
         HealthStat(area: .people, figure: .ratio(7, of: 8), note: .peopleInToday, tone: .neutral),
     ]
 
-    static let items = [
+    private static let paymentsItems = [
         AttentionItem(
             id: "sup-2291", level: .now, area: .service,
             title: "Priority 2 ticket breaches SLA in 3 hours",
@@ -98,6 +138,98 @@ enum SampleTodayData {
                 Fact(.costPerYear, .money(4800, currencyCode: "GBP")),
             ]
         ),
+    ]
+
+    private static func overdueOneToOne(_ id: String, _ name: String) -> AttentionItem {
+        AttentionItem(
+            id: "one-to-one-\(id)", level: .soon, area: .people,
+            title: "No 1:1 for over two weeks", detail: name,
+            summary: "The last 1:1 was more than two weeks ago.",
+            owner: .you, waiting: nil, facts: [Fact(.person, .text(name))]
+        )
+    }
+
+    private static let identityItems = [
+        AttentionItem(
+            id: "sup-2304", level: .now, area: .service,
+            title: "Priority 2 ticket breaches SLA in 4 hours",
+            detail: "Password reset emails arriving late",
+            summary: "Reset emails take up to 20 minutes for some customers. The mail queue is being checked.",
+            owner: .person("Femi B."), waiting: .hours(4),
+            facts: [
+                Fact(.ticket, .text("SUP-2304")),
+                Fact(.slaLeft, .duration(.hours(4))),
+                Fact(.owner, .text("Femi B.")),
+                Fact(.service, .text("login-service")),
+            ]
+        ),
+        AttentionItem(
+            id: "idn-231", level: .today, area: .delivery,
+            title: "Payments is waiting for the token endpoint",
+            detail: "IDN-231 single sign-on handover",
+            summary: "The Payments team cannot finish its handover until the new token endpoint is published.",
+            owner: .person("Nadia R."), waiting: .hours(96),
+            facts: [
+                Fact(.workItem, .text("IDN-231")),
+                Fact(.owner, .text("Nadia R.")),
+            ]
+        ),
+        overdueOneToOne("lucia-marin", "Lucia M."),
+    ]
+
+    private static let mobileItems = [
+        AttentionItem(
+            id: "crash-android", level: .now, area: .service,
+            title: "Crash-free sessions below target on Android",
+            detail: "99.6% against a 99.8% target",
+            summary: "The latest Android release crashes when the settings screen is rotated.",
+            owner: .person("Marcus W."), waiting: .hours(20),
+            facts: [
+                Fact(.service, .text("android-app")),
+                Fact(.owner, .text("Marcus W.")),
+            ]
+        ),
+        AttentionItem(
+            id: "cert-ios", level: .today, area: .security,
+            title: "App signing certificate expires in 9 days",
+            detail: "iOS distribution certificate",
+            summary: "No new version can be sent to the App Store once the certificate expires.",
+            owner: .person("Elena C."), waiting: .hours(24),
+            facts: [
+                Fact(.certificate, .text("iOS distribution")),
+                Fact(.expiresIn, .duration(.hours(216))),
+                Fact(.owner, .text("Elena C.")),
+            ]
+        ),
+        overdueOneToOne("kofi-mensah", "Kofi M."),
+    ]
+
+    private static let dataItems = [
+        AttentionItem(
+            id: "dat-118", level: .today, area: .delivery,
+            title: "DAT-118 blocked for 2 days",
+            detail: "Waiting on access to the partner feed",
+            summary: "The partner event feed cannot be tested until the partner grants access.",
+            owner: .person("Oscar L."), waiting: .hours(48),
+            facts: [
+                Fact(.workItem, .text("DAT-118")),
+                Fact(.owner, .text("Oscar L.")),
+                Fact(.blockedFor, .duration(.hours(48))),
+            ]
+        ),
+        AttentionItem(
+            id: "prs-pipelines", level: .today, area: .engineering,
+            title: "Three pull requests waiting over 48 hours",
+            detail: "data-pipelines",
+            summary: "Three pull requests on data-pipelines have been open for review for more than two days.",
+            owner: .team, waiting: .hours(60),
+            facts: [
+                Fact(.repository, .text("data-pipelines")),
+                Fact(.openPullRequests, .count(3)),
+                Fact(.longestWait, .duration(.hours(60))),
+            ]
+        ),
+        overdueOneToOne("ruth-adeyemi", "Ruth A."),
     ]
 }
 

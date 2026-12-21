@@ -124,7 +124,7 @@ final class CompositionRoot {
         source: .local(database, accountID: viewer.id, delay: .milliseconds(600)),
         audience: {
             switch viewer.role {
-            case .engineeringManager: .engineeringManager
+            case .engineeringManager(let team): .engineeringManager(team: team)
             case .headOfEngineering: .headOfEngineering
             }
         }()

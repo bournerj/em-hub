@@ -16,7 +16,7 @@ private final class FakeTodayRepository: TodayRepository {
 
     private let storage: Mutex<Storage>
 
-    init(items: [AttentionItem] = SampleTodayData.items, escalationError: TodayRepositoryError? = nil) {
+    init(items: [AttentionItem] = SampleTodayData.items(for: "Payments"), escalationError: TodayRepositoryError? = nil) {
         storage = Mutex(Storage(items: items, escalationError: escalationError))
     }
 
@@ -50,26 +50,26 @@ private final class FakeTodayRepository: TodayRepository {
 
 struct ReplyToEscalationTests {
     private func escalatedRepository() -> FakeTodayRepository {
-        var item = SampleTodayData.items[0]
+        var item = SampleTodayData.items(for: "Payments")[0]
         item.level = .escalated
         return FakeTodayRepository(items: [item])
     }
 
     @Test func passesTheTrimmedReplyOn() async throws {
         let repository = escalatedRepository()
-        try await ReplyToEscalationUseCase(repository: repository)(itemID: SampleTodayData.items[0].id, text: " Thanks \n")
+        try await ReplyToEscalationUseCase(repository: repository)(itemID: SampleTodayData.items(for: "Payments")[0].id, text: " Thanks \n")
         #expect(repository.replies.map(\.text) == ["Thanks"])
     }
 
     @Test func refusesAnEmptyReply() async {
         await #expect(throws: ReplyToEscalationError.emptyReply) {
-            try await ReplyToEscalationUseCase(repository: escalatedRepository())(itemID: SampleTodayData.items[0].id, text: "  ")
+            try await ReplyToEscalationUseCase(repository: escalatedRepository())(itemID: SampleTodayData.items(for: "Payments")[0].id, text: "  ")
         }
     }
 
     @Test func refusesAnItemThatWasNeverEscalated() async {
         await #expect(throws: ReplyToEscalationError.notEscalated) {
-            try await ReplyToEscalationUseCase(repository: FakeTodayRepository())(itemID: SampleTodayData.items[0].id, text: "Hi")
+            try await ReplyToEscalationUseCase(repository: FakeTodayRepository())(itemID: SampleTodayData.items(for: "Payments")[0].id, text: "Hi")
         }
     }
 
@@ -96,7 +96,7 @@ struct EscalateItemTests {
     }
 
     @Test func rejectsAnItemThatIsAlreadyEscalated() async {
-        var item = SampleTodayData.items[0]
+        var item = SampleTodayData.items(for: "Payments")[0]
         item.level = .escalated
         let repository = FakeTodayRepository(items: [item])
         await #expect(throws: EscalateItemError.alreadyEscalated) {

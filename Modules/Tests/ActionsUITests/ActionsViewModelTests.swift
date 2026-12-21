@@ -41,7 +41,7 @@ private final class MutableLoad: LoadActions, @unchecked Sendable {
 private let first = OpenAction(id: "a1", title: "First", source: .escalation, due: .now, dueIn: .zero)
 private let second = OpenAction(id: "a2", title: "Second", source: .area(.people), due: .now, dueIn: .seconds(86400))
 private let finishedEarlier = DoneAction(id: "d0", title: "Earlier", source: .area(.goals), completed: .distantPast)
-private let overview = ActionsOverview(audience: .engineeringManager, actions: [first, second], done: [finishedEarlier])
+private let overview = ActionsOverview(audience: .engineeringManager(team: "Payments"), actions: [first, second], done: [finishedEarlier])
 private nonisolated let completedAt = Date(timeIntervalSince1970: 1_800_000_000)
 
 @MainActor
@@ -82,7 +82,7 @@ struct ActionsViewModelTests {
         await viewModel.complete(actionID: "a1")
         let finished = DoneAction(id: "a1", title: "First", source: .escalation, completed: completedAt)
         #expect(viewModel.state == .loaded(
-            ActionsOverview(audience: .engineeringManager, actions: [second], done: [finished, finishedEarlier])
+            ActionsOverview(audience: .engineeringManager(team: "Payments"), actions: [second], done: [finished, finishedEarlier])
         ))
         #expect(viewModel.announcement?.text == "Done: First")
         #expect(viewModel.completingIDs.isEmpty)
@@ -132,7 +132,7 @@ struct ActionsViewModelTests {
 
     @Test func reopeningPutsTheActionBackOnTheOpenList() async {
         let reopened = OpenAction(id: "d0", title: "Earlier", source: .area(.goals), due: .now, dueIn: .seconds(-86400))
-        let after = ActionsOverview(audience: .engineeringManager, actions: [reopened, first, second], done: [])
+        let after = ActionsOverview(audience: .engineeringManager(team: "Payments"), actions: [reopened, first, second], done: [])
         let load = MutableLoad(overview)
         let viewModel = RealActionsViewModel(
             loadActions: load, completeAction: StubCompleteAction(),

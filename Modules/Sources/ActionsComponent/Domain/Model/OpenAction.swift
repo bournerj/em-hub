@@ -80,7 +80,7 @@ public struct ActionSection: Identifiable, Hashable, Sendable {
 /// Who is looking. The engineering manager's list is grouped by when things
 /// are due; the Head of Engineering's is one list with where each came from.
 public enum ActionsAudience: Hashable, Sendable {
-    case engineeringManager
+    case engineeringManager(team: String)
     case headOfEngineering
 }
 

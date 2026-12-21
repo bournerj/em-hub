@@ -8,7 +8,7 @@ import Testing
 private let december17 = Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 17, hour: 12))!
 
 private func repository(
-    _ audience: ActionsAudience = .engineeringManager, owner: String = "sam", database: LocalDatabase? = nil,
+    _ audience: ActionsAudience = .engineeringManager(team: "Payments"), owner: String = "sam", database: LocalDatabase? = nil,
     now: Date = december17
 ) -> LocalActionsRepository {
     LocalActionsRepository(
@@ -25,7 +25,7 @@ private struct FailingRepository: ActionsRepository {
 
 struct LoadActionsTests {
     @Test func returnsActionsSoonestFirstAndGroupedByDueDate() async throws {
-        let overview = try await LoadActionsUseCase(repository: repository(), audience: .engineeringManager)()
+        let overview = try await LoadActionsUseCase(repository: repository(), audience: .engineeringManager(team: "Payments"))()
         #expect(overview.actions.count == 5)
         #expect(overview.sections.map(\.group) == [.today, .thisWeek, .later])
         #expect(overview.sections.map(\.actions.count) == [2, 2, 1])
@@ -40,7 +40,7 @@ struct LoadActionsTests {
     }
 
     @Test func mapsRepositoryErrors() async {
-        let useCase = LoadActionsUseCase(repository: FailingRepository(), audience: .engineeringManager)
+        let useCase = LoadActionsUseCase(repository: FailingRepository(), audience: .engineeringManager(team: "Payments"))
         await #expect(throws: ActionsError.unavailable) { try await useCase() }
     }
 }
@@ -48,7 +48,7 @@ struct LoadActionsTests {
 struct CompleteActionTests {
     @Test func completedActionsLeaveTheList() async throws {
         let repository = repository()
-        let load = LoadActionsUseCase(repository: repository, audience: .engineeringManager)
+        let load = LoadActionsUseCase(repository: repository, audience: .engineeringManager(team: "Payments"))
         try await CompleteActionUseCase(repository: repository)(id: "ledger-owner")
         let overview = try await load()
         #expect(overview.actions.count == 4)
@@ -143,7 +143,7 @@ struct DoneActionsTests {
     private let hour: TimeInterval = 3600
 
     @Test func startsEmpty() async throws {
-        let overview = try await LoadActionsUseCase(repository: repository(), audience: .engineeringManager)()
+        let overview = try await LoadActionsUseCase(repository: repository(), audience: .engineeringManager(team: "Payments"))()
         #expect(overview.done.isEmpty)
     }
 
@@ -151,7 +151,7 @@ struct DoneActionsTests {
         let database = try LocalDatabase()
         try await repository(database: database, now: december17).complete(id: "pay-482")
         try await repository(database: database, now: december17 + hour).complete(id: "ledger-owner")
-        let overview = try await LoadActionsUseCase(repository: repository(database: database), audience: .engineeringManager)()
+        let overview = try await LoadActionsUseCase(repository: repository(database: database), audience: .engineeringManager(team: "Payments"))()
         #expect(overview.done.map(\.id) == ["ledger-owner", "pay-482"])
         #expect(overview.done.map(\.completed) == [december17 + hour, december17])
     }
@@ -190,7 +190,7 @@ struct DoneActionsTests {
 
     @Test func mapsRepositoryErrors() async {
         await #expect(throws: ActionsError.unavailable) {
-            try await LoadActionsUseCase(repository: FailingRepository(), audience: .engineeringManager)()
+            try await LoadActionsUseCase(repository: FailingRepository(), audience: .engineeringManager(team: "Payments"))()
         }
     }
 }
@@ -200,7 +200,7 @@ struct ReopenActionTests {
         let repository = repository()
         try await CompleteActionUseCase(repository: repository)(id: "pay-482")
         try await ReopenActionUseCase(repository: repository)(id: "pay-482")
-        let overview = try await LoadActionsUseCase(repository: repository, audience: .engineeringManager)()
+        let overview = try await LoadActionsUseCase(repository: repository, audience: .engineeringManager(team: "Payments"))()
         #expect(overview.done.isEmpty)
         #expect(overview.actions.count == 5)
         #expect(overview.actions.contains { $0.id == "pay-482" })
@@ -248,5 +248,21 @@ struct ReopenActionTests {
 
     @Test func mapsRepositoryErrors() async {
         await #expect(throws: ActionsError.unavailable) { try await ReopenActionUseCase(repository: FailingRepository())(id: "x") }
+    }
+}
+
+struct TeamActionsTests {
+    @Test func eachTeamsManagerStartsWithTheirOwnList() async throws {
+        let database = try LocalDatabase()
+        var seen: Set<String> = []
+        for (owner, team) in [("sam", "Payments"), ("ines", "Identity"), ("dev", "Mobile"), ("robin", "Data")] {
+            let actions = try await repository(.engineeringManager(team: team), owner: owner, database: database).openActions()
+            #expect(actions.contains { $0.source == .area(.people) })
+            for action in actions { #expect(seen.insert(action.id).inserted) }
+        }
+    }
+
+    @Test func aManagerWithNoTeamStartsWithNothing() async throws {
+        #expect(try await repository(.engineeringManager(team: "")).openActions().isEmpty)
     }
 }

@@ -96,7 +96,7 @@ struct RoleAccessTests {
     @Test func eachPersonHasTheirOwnActions() async throws {
         let sam = try await signIn("sam").actionsComponentAssembler
         let mine = try await sam.loadActions()
-        #expect(mine.audience == .engineeringManager)
+        #expect(mine.audience == .engineeringManager(team: "Payments"))
         try await sam.completeAction(id: try #require(mine.actions.first).id)
         #expect(try await sam.loadActions().done.count == 1)
 
@@ -121,19 +121,45 @@ struct RoleAccessTests {
 
     @Test func anEscalationReachesTheHeadWithTheManagersNameAndTeam() async throws {
         let today = try await signIn("dev").todayComponentAssembler
-        var itemID: String?
-        for await state in today.observeToday() {
-            if case .loaded(let snapshot) = state {
-                itemID = snapshot.items.first { $0.level != .escalated }?.id
-                break
-            }
-            if case .failed = state { break }
-        }
+        let itemID = try await todayItems(today).first { $0.level != .escalated }?.id
         try await today.escalateItem(itemID: try #require(itemID), note: "Please look at this one")
 
         let rollup = try await signIn("morgan").todayComponentAssembler.loadTodayRollup()
         let item = try #require(rollup.items.first { $0.detail == "Please look at this one" })
         #expect(item.teams == ["Mobile"])
         #expect(item.escalatedBy == "Dev Patel")
+    }
+
+    private func todayItems(_ today: TodayComponentAssembler) async throws -> [AttentionItem] {
+        for await state in today.observeToday() {
+            if case .loaded(let snapshot) = state { return snapshot.items }
+            if case .failed = state { break }
+        }
+        Issue.record("Today did not load")
+        return []
+    }
+
+    /// Today and My actions can be about a person, so they follow People's rule.
+    @Test func noManagersTodayOrActionsMentionAnotherTeamsPeople() async throws {
+        var people: [String: Set<String>] = [:]
+        var words: [String: Set<String>] = [:]
+        for manager in ["sam", "ines", "dev", "robin"] {
+            let root = try await signIn(manager)
+            people[manager] = Set(try await root.peopleComponentAssembler.loadPeople().people.compactMap {
+                $0.name.split(separator: " ").first.map(String.init)
+            })
+            let items = try await todayItems(root.todayComponentAssembler)
+            let actions = try await root.actionsComponentAssembler.loadActions().actions
+            #expect(!items.isEmpty && !actions.isEmpty)
+            let text = items.map { String(describing: $0) } + actions.map(\.title)
+            words[manager] = Set(text.flatMap { $0.split { !$0.isLetter } }.map(String.init))
+        }
+        for (manager, words) in words {
+            // The check can see names: each list mentions someone in the manager's own team.
+            #expect(!words.isDisjoint(with: people[manager] ?? []))
+            for (other, names) in people where other != manager {
+                #expect(words.isDisjoint(with: names), "\(manager) sees someone in \(other)'s team")
+            }
+        }
     }
 }

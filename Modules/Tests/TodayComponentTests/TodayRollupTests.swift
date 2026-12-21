@@ -156,9 +156,10 @@ struct SharedEscalationTests {
         #expect(devItems == ["esc-review"])
     }
 
+    /// Two managers of one team, such as during a handover, share its items.
     @Test func twoManagersCanEscalateTheSameItem() async throws {
         let store = try makeStore()
-        let dev = TodayIdentity(accountID: "dev", name: "Dev Patel", team: "Mobile", reportsTo: "morgan", reportsToName: "Morgan Ellis")
+        let dev = TodayIdentity(accountID: "dev", name: "Dev Patel", team: "Payments", reportsTo: "morgan", reportsToName: "Morgan Ellis")
         for identity in [TodayIdentity.sampleManager, dev] {
             let repository = managerRepository(store, identity)
             _ = await loadedSnapshot(repository)
@@ -166,6 +167,32 @@ struct SharedEscalationTests {
         }
         let ids = try await headRepository(store).rollup().items.map(\.id)
         #expect(ids.contains("sam:sup-2291") && ids.contains("dev:sup-2291"))
+    }
+
+    @Test func aManagerCannotEscalateAnotherTeamsItem() async throws {
+        let ines = managerRepository(try makeStore(), identity("ines", "Identity"))
+        _ = await loadedSnapshot(ines)
+        await #expect(throws: TodayRepositoryError.notFound) { try await ines.escalate(itemID: "probation-leo", note: "") }
+    }
+
+    private func identity(_ id: String, _ team: String) -> TodayIdentity {
+        TodayIdentity(accountID: id, name: id, team: team, reportsTo: "morgan", reportsToName: "Morgan Ellis")
+    }
+
+    @Test func eachTeamHasItsOwnItemsAndFigures() async throws {
+        let store = try makeStore()
+        var seen: Set<String> = []
+        for (id, team) in [("sam", "Payments"), ("ines", "Identity"), ("dev", "Mobile"), ("robin", "Data")] {
+            let snapshot = try #require(await loadedSnapshot(managerRepository(store, identity(id, team))))
+            #expect(snapshot.stats.count == 6)
+            #expect(snapshot.items.contains { $0.area == .people })
+            for item in snapshot.items { #expect(seen.insert(item.id).inserted) }
+        }
+    }
+
+    @Test func aManagerWithNoTeamSeesNoTeamsItems() async throws {
+        let snapshot = try #require(await loadedSnapshot(managerRepository(makeStore(), identity("new", ""))))
+        #expect(snapshot.items.isEmpty && snapshot.stats.isEmpty)
     }
 
     @Test func aHeadOfEngineeringCannotAnswerSomeoneElsesEscalation() async throws {
