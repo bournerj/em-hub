@@ -54,7 +54,6 @@ extension ServiceNote {
         case .target(let measure): String(localized: ServiceStrings.noteTarget(measure.text))
         case .loweredFrom(let measure): String(localized: ServiceStrings.noteLoweredFrom(measure.text))
         case .mobileLevel: String(localized: ServiceStrings.noteMobileLevel)
-        case .service(let name): name
         case .newReviews(let count): String(localized: ServiceStrings.noteNewReviews(count))
         }
     }

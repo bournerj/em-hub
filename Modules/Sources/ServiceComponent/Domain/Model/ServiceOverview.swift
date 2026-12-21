@@ -21,8 +21,6 @@ public enum ServiceNote: Hashable, Sendable {
     case target(ServiceMeasure)
     case loweredFrom(ServiceMeasure)
     case mobileLevel
-    /// The service the figure is about, as named in the source.
-    case service(String)
     case newReviews(Int)
 }
 
@@ -142,6 +140,17 @@ public struct UptimeHistory: Hashable, Sendable {
     public static let minutesPerDay = 24 * 60
     /// The uptime the website has to meet.
     public static let webTarget = 0.999
+    /// With less than this share of the error budget left, it needs attention.
+    public static let lowErrorBudget = 0.3
+
+    /// The share of the error budget still unspent. The budget is the downtime
+    /// the target allows over these days: 43.2 minutes in 30 days at 99.9%.
+    /// It is 1 with no downtime, and stays at 0 once it has all been spent.
+    public var errorBudgetLeft: Double {
+        let allowed = (1 - Self.webTarget) * Double(downtimeMinutes.count * Self.minutesPerDay)
+        guard allowed > 0 else { return 1 }
+        return max(0, 1 - Double(downtimeMinutes.reduce(0, +)) / allowed)
+    }
 
     /// The first day in the history.
     public let firstDay: Date

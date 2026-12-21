@@ -102,7 +102,7 @@ struct LocalServiceRepositoryTests {
         #expect(overview.tickets == sample.tickets)
         #expect(overview.incidents == sample.incidents)
         #expect(overview.onCall == sample.onCall)
-        #expect(overview.metrics.filter { $0.kind != .webUptime } == sample.metrics.filter { $0.kind != .webUptime })
+        #expect(overview.metrics.filter { !fromHistory.contains($0.kind) } == sample.metrics.filter { !fromHistory.contains($0.kind) })
     }
 
     @Test func loadingAgainTheSameDayChangesNothing() async throws {
@@ -244,20 +244,73 @@ struct UptimeRollupTests {
         let sample = SampleServiceRollupData.rollup(now: december17)
         #expect(rollup.figures.filter { $0.kind != .webUptime } == sample.figures.filter { $0.kind != .webUptime })
         #expect(rollup.teams.map(\.withinSla) == sample.teams.map(\.withinSla))
-        #expect(rollup.teams.map(\.errorBudgetLeft) == sample.teams.map(\.errorBudgetLeft))
         #expect(rollup.teams.map(\.outOfHoursPages) == sample.teams.map(\.outOfHoursPages))
     }
 
     @Test func aTeamWithNoHistoryKeepsItsFigure() {
         let sample = SampleServiceRollupData.rollup(now: december17)
-        let updated = sample.withUptime(["Data": 0.5])
+        let updated = sample.withUptime(["Data": history([720])])
         #expect(updated.teams.first?.uptime == 0.5)
-        #expect(updated.teams.last?.uptime == sample.teams.last?.uptime)
+        #expect(updated.teams.first?.errorBudgetLeft == 0)
+        #expect(updated.teams.last == sample.teams.last)
     }
 
     @Test func reportsUnavailableWhenTheTableCannotBeSetUp() async throws {
         let database = try LocalDatabase()
         try await database.execute("CREATE TABLE measurements (x TEXT)")
         await #expect(throws: ServiceRepositoryError.unavailable) { try await rollupRepository(database).rollup() }
+    }
+}
+
+private let fromHistory: Set<ServiceMetricKind> = [.webUptime, .errorBudgetLeft]
+
+private func history(_ minutes: [Int]) -> UptimeHistory { UptimeHistory(firstDay: december17, downtimeMinutes: minutes) }
+
+/// A month of 30 days with all the downtime on the last.
+private func month(downtime: Int) -> UptimeHistory { history(Array(repeating: 0, count: 29) + [downtime]) }
+
+struct ErrorBudgetTests {
+    @Test func noDowntimeLeavesTheWholeBudget() {
+        #expect(month(downtime: 0).errorBudgetLeft == 1)
+        #expect(history([]).errorBudgetLeft == 1)
+    }
+
+    @Test func itIsTheShareOfTheAllowedDowntimeNotYetUsed() {
+        // 99.9% of 30 days allows 43.2 minutes.
+        #expect(abs(month(downtime: 24).errorBudgetLeft - (1 - 24 / 43.2)) < 0.000001)
+    }
+
+    @Test func overspendingStopsAtNothingLeft() {
+        #expect(month(downtime: 44).errorBudgetLeft == 0)
+        #expect(month(downtime: 600).errorBudgetLeft == 0)
+    }
+
+    @Test func thereIsBudgetLeftExactlyWhenTheTargetIsMet() {
+        for minutes in 0...90 {
+            let history = month(downtime: minutes)
+            #expect((history.errorBudgetLeft > 0) == history.meets(target: UptimeHistory.webTarget))
+        }
+    }
+
+    @Test func eachTeamsBudgetOnTheRollupIsTheOneOnItsOwnScreen() async throws {
+        let database = try LocalDatabase()
+        let rollup = try await rollupRepository(database).rollup()
+        for team in rollup.teams {
+            let overview = try await teamRepository(database, team.team).overview()
+            let metric = try #require(overview.metrics.first { $0.kind == .errorBudgetLeft })
+            #expect(metric.measure == .percent(team.errorBudgetLeft, decimals: 0))
+            #expect(metric.tone == team.budgetTone)
+            #expect(metric.note == .target(.percent(0.999, decimals: 1)))
+        }
+    }
+
+    @Test func spendingMostOfTheBudgetNeedsAttention() async throws {
+        let database = try LocalDatabase()
+        _ = try await teamRepository(database, "Mobile").overview()
+        try await MeasurementStore(database: database).record([
+            MeasurementPoint(metric: "downtime.minutes", scope: "team:Mobile", period: "2026-12-16", value: 35, asOf: december17),
+        ])
+        let metric = try await teamRepository(database, "Mobile").overview().metrics.first { $0.kind == .errorBudgetLeft }
+        #expect(metric?.tone == .warn)
     }
 }

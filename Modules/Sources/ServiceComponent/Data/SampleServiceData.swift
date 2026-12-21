@@ -53,8 +53,8 @@ enum SampleServiceData {
         return (calendar.date(byAdding: .day, value: -(uptimeWindowDays - 1), to: last) ?? last, last)
     }
 
-    /// - Parameter uptime: The kept history to take the web uptime figure from; the
-    ///   figure is made up if nil.
+    /// - Parameter uptime: The kept history to take the web uptime and error budget
+    ///   figures from; they are made up if nil.
     static func overview(now: Date, uptime: UptimeHistory? = nil) -> ServiceOverview {
         ServiceOverview(
             metrics: [
@@ -62,7 +62,7 @@ enum SampleServiceData {
                 .init(kind: .crashFreeSessions, measure: .percent(0.997, decimals: 1), note: .mobileLevel, tone: .neutral),
                 .init(kind: .apiResponseP95, measure: .milliseconds(240), note: .loweredFrom(.milliseconds(290)), tone: .good),
                 webUptimeMetric(uptime),
-                .init(kind: .errorBudgetLeft, measure: .percent(0.62, decimals: 0), note: .service("Payments API"), tone: .neutral),
+                errorBudgetMetric(uptime),
                 .init(kind: .appStoreRating, measure: .rating(4.6), note: .newReviews(12), tone: .neutral),
             ],
             tickets: tickets(now: now),
@@ -84,6 +84,16 @@ enum SampleServiceData {
         return .init(
             kind: .webUptime, measure: .percent(history.uptime, decimals: 2), note: target,
             tone: history.meets(target: UptimeHistory.webTarget) ? .good : .warn
+        )
+    }
+
+    /// Worked out from the same history as the uptime figure.
+    private static func errorBudgetMetric(_ history: UptimeHistory?) -> ServiceMetric {
+        let left = history?.errorBudgetLeft ?? 0.62
+        return .init(
+            kind: .errorBudgetLeft, measure: .percent(left, decimals: 0),
+            note: .target(.percent(UptimeHistory.webTarget, decimals: 1)),
+            tone: left < UptimeHistory.lowErrorBudget ? .warn : .neutral
         )
     }
 
