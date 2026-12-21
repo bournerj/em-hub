@@ -60,7 +60,7 @@ struct PeopleStringsTests {
 
 private enum SamplePeopleSample {
     static let leo = Person(
-        id: "leo", name: "Leo Martin", firstName: "Leo", role: "Engineer", handle: "leom", specialism: "Checkout web",
+        id: "leo", name: "Leo Martin", team: "Payments", firstName: "Leo", role: "Engineer", handle: "leom", specialism: "Checkout web",
         alsoKnows: ["Release process"], joined: .distantPast, monthsInTeam: 5, probation: nil,
         lastOneToOne: .distantPast, sinceLastOneToOne: .zero, leave: nil, leaveDaysLeft: 6, leaveDaysBooked: 0,
         growthPlanAgreed: .distantPast, growthPlan: [], notes: [], work: [], summary: "",

@@ -90,10 +90,12 @@ public struct ProbationReview: Hashable, Sendable {
     }
 }
 
-/// Everything about one person. Only the engineering manager can load this.
+/// Everything about one person. Only their own engineering manager can load this.
 public struct Person: Identifiable, Hashable, Sendable {
     public let id: String
     public let name: String
+    /// The team they are in. Only that team's engineering manager may see this record.
+    public let team: String
     public let firstName: String
     public let role: String
     /// Their GitHub handle, without the @.
@@ -118,7 +120,7 @@ public struct Person: Identifiable, Hashable, Sendable {
     public let actions: [OpenAction]
 
     public init(
-        id: String, name: String, firstName: String, role: String, handle: String, specialism: String,
+        id: String, name: String, team: String, firstName: String, role: String, handle: String, specialism: String,
         alsoKnows: [String], joined: Date, monthsInTeam: Int, probation: ProbationReview?,
         lastOneToOne: Date, sinceLastOneToOne: Duration, leave: LeavePeriod?, leaveDaysLeft: Int, leaveDaysBooked: Int,
         growthPlanAgreed: Date, growthPlan: [GrowthGoal], notes: [OneToOneNote], work: [CurrentWork],
@@ -126,6 +128,7 @@ public struct Person: Identifiable, Hashable, Sendable {
     ) {
         self.id = id
         self.name = name
+        self.team = team
         self.firstName = firstName
         self.role = role
         self.handle = handle

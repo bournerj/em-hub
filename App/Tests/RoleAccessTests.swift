@@ -42,10 +42,22 @@ struct RoleAccessTests {
         await #expect(throws: PeopleError.notPermitted) { try await people.loadPerson(id: id) }
     }
 
+    @Test func aManagerCannotOpenAnotherTeamsPeople() async throws {
+        let sams = try await signIn("sam").peopleComponentAssembler.loadPeople().people.map(\.id)
+        let people = try await signIn("dev").peopleComponentAssembler
+        let devs = try await people.loadPeople().people.map(\.id)
+        #expect(!devs.isEmpty)
+        #expect(Set(devs).isDisjoint(with: sams))
+        await #expect(throws: PeopleError.notFound) { try await people.loadPerson(id: try #require(sams.first)) }
+    }
+
     @Test func theHeadOfEngineeringsRollupNamesNobody() async throws {
-        let overview = try await signIn("sam").peopleComponentAssembler.loadPeople()
-        let names = Set(overview.people.map(\.name) + overview.succession.compactMap(\.successor))
-        #expect(!names.isEmpty)
+        var names: Set<String> = []
+        for manager in ["sam", "ines", "dev", "robin"] {
+            let overview = try await signIn(manager).peopleComponentAssembler.loadPeople()
+            names.formUnion(overview.people.map(\.name) + overview.succession.compactMap(\.successor))
+        }
+        #expect(names.count == 30)
         let rollup = try await signIn("morgan").peopleComponentAssembler.loadPeopleRollup()
         #expect(!rollup.gaps.isEmpty)
         let everything = String(describing: rollup)

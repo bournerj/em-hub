@@ -6,9 +6,9 @@ struct SamplePeopleRepository: PeopleRepository {
     let delay: Duration
     let now: @Sendable () -> Date
 
-    func overview() async throws(PeopleRepositoryError) -> PeopleOverview {
+    func overview(team: String) async throws(PeopleRepositoryError) -> PeopleOverview {
         try? await Task.sleep(for: delay)
-        return SamplePeopleData.overview(now: now())
+        return SamplePeopleData.overview(now: now(), team: team)
     }
 
     func person(id: String) async throws(PeopleRepositoryError) -> Person {

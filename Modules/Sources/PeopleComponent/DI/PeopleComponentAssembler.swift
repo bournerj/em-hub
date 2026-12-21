@@ -13,8 +13,8 @@ public final class PeopleComponentAssembler: Sendable {
     public let loadPeopleRollup: any LoadPeopleRollup
     public let loadPerson: any LoadPerson
 
-    /// - Parameter audience: who is looking. Anyone but the engineering manager
-    ///   gets `.notPermitted` from both use cases.
+    /// - Parameter audience: who is looking. An engineering manager gets only their
+    ///   own team. Anyone else gets `.notPermitted` for personal information.
     public init(source: PeopleSource, audience: PeopleAudience) {
         let repository: any PeopleRepository = switch source {
         case .sample(let delay): SamplePeopleRepository(delay: delay, now: { .now })

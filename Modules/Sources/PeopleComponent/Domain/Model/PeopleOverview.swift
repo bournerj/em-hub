@@ -155,10 +155,11 @@ public struct PeopleOverview: Hashable, Sendable {
     }
 }
 
-/// Who is looking. Personal information is only for the engineering manager;
+/// Who is looking. Personal information is only for a team's own engineering manager;
 /// the Head of Engineering gets rolled-up gaps with no names.
-public enum PeopleAudience: Sendable {
-    case engineeringManager
+public enum PeopleAudience: Hashable, Sendable {
+    /// Sees the people in their own team, and nobody else's.
+    case engineeringManager(team: String)
     case headOfEngineering
 }
 

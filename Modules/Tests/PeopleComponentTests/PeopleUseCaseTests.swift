@@ -10,9 +10,9 @@ private let december17 = Calendar.current.date(from: DateComponents(year: 2026, 
 private struct FakePeopleRepository: PeopleRepository {
     var error: PeopleRepositoryError?
 
-    func overview() async throws(PeopleRepositoryError) -> PeopleOverview {
+    func overview(team: String) async throws(PeopleRepositoryError) -> PeopleOverview {
         if let error { throw error }
-        return SamplePeopleData.overview(now: december17)
+        return SamplePeopleData.overview(now: december17, team: team)
     }
 
     func person(id: String) async throws(PeopleRepositoryError) -> Person {
@@ -23,10 +23,10 @@ private struct FakePeopleRepository: PeopleRepository {
 
 struct PeoplePrivacyTests {
     @Test func theEngineeringManagerSeesPeople() async throws {
-        let useCase = LoadPeopleUseCase(repository: FakePeopleRepository(), audience: .engineeringManager)
+        let useCase = LoadPeopleUseCase(repository: FakePeopleRepository(), audience: .engineeringManager(team: "Payments"))
         let overview = try await useCase()
         #expect(overview.people.count == 8)
-        let person = try await LoadPersonUseCase(repository: FakePeopleRepository(), audience: .engineeringManager)(id: "leo")
+        let person = try await LoadPersonUseCase(repository: FakePeopleRepository(), audience: .engineeringManager(team: "Payments"))(id: "leo")
         #expect(!person.name.isEmpty)
     }
 
@@ -52,15 +52,15 @@ struct LoadPeopleTests {
     ])
     func mapsRepositoryErrors(repositoryError: PeopleRepositoryError, expected: PeopleError) async {
         let repository = FakePeopleRepository(error: repositoryError)
-        await #expect(throws: expected) { try await LoadPeopleUseCase(repository: repository, audience: .engineeringManager)() }
+        await #expect(throws: expected) { try await LoadPeopleUseCase(repository: repository, audience: .engineeringManager(team: "Payments"))() }
         await #expect(throws: expected) {
-            try await LoadPersonUseCase(repository: repository, audience: .engineeringManager)(id: "x")
+            try await LoadPersonUseCase(repository: repository, audience: .engineeringManager(team: "Payments"))(id: "x")
         }
     }
 }
 
 struct SamplePeopleDataTests {
-    private let overview = SamplePeopleData.overview(now: december17)
+    private let overview = SamplePeopleData.overview(now: december17, team: "Payments")
     private func metric(_ kind: PeopleMetricKind) -> PeopleFigure<PeopleMetricKind> { overview.metrics.first { $0.kind == kind }! }
 
     @Test func figuresAreWorkedOutFromTheLists() {
@@ -102,5 +102,74 @@ struct SamplePeopleDataTests {
         let calendar = Calendar.current
         #expect(calendar.component(.day, from: aisha.leave!.start) == 22)
         #expect(calendar.component(.year, from: aisha.leave!.start) == 2026)
+    }
+}
+
+/// Each manager sees their own team and nobody else's.
+struct PeopleTeamTests {
+    private let repository = SamplePeopleRepository(delay: .zero, now: { december17 })
+    private static let teams = ["Data", "Identity", "Mobile", "Payments"]
+
+    private func person(_ id: String, asManagerOf team: String) async throws(PeopleError) -> Person {
+        try await LoadPersonUseCase(repository: repository, audience: .engineeringManager(team: team))(id: id)
+    }
+
+    @Test(arguments: teams)
+    func aManagerSeesEveryoneInTheirTeamAndNobodyElse(team: String) async throws {
+        let overview = try await LoadPeopleUseCase(repository: repository, audience: .engineeringManager(team: team))()
+        let everyone = SamplePeopleData.people(now: december17)
+        #expect(!overview.people.isEmpty)
+        #expect(Set(overview.people.map(\.id)) == Set(everyone.filter { $0.team == team }.map(\.id)))
+    }
+
+    @Test(arguments: teams)
+    func onlyTheirOwnManagerCanOpenSomeonesRecord(team: String) async throws {
+        for someone in SamplePeopleData.people(now: december17) {
+            if someone.team == team {
+                #expect(try await person(someone.id, asManagerOf: team) == someone)
+            } else {
+                await #expect(throws: PeopleError.notFound) { try await person(someone.id, asManagerOf: team) }
+            }
+        }
+    }
+
+    @Test func anotherTeamsPersonLooksTheSameAsNobody() async {
+        await #expect(throws: PeopleError.notFound) { try await person("nobody", asManagerOf: "Mobile") }
+        await #expect(throws: PeopleError.notFound) { try await person("leo", asManagerOf: "Mobile") }
+    }
+
+    @Test func aManagerWithNoTeamSeesNobody() async throws {
+        let overview = try await LoadPeopleUseCase(repository: repository, audience: .engineeringManager(team: ""))()
+        #expect(overview.people.isEmpty)
+        #expect(overview.succession.isEmpty)
+        await #expect(throws: PeopleError.notFound) { try await person("leo", asManagerOf: "") }
+    }
+
+    @Test func everyRecordHasItsOwnID() {
+        let ids = SamplePeopleData.people(now: december17).map(\.id)
+        #expect(Set(ids).count == ids.count)
+    }
+
+    @Test func successorsAreInTheSameTeam() {
+        for team in Self.teams {
+            let overview = SamplePeopleData.overview(now: december17, team: team)
+            #expect(Set(overview.succession.compactMap(\.successor)).isSubset(of: overview.people.map(\.name)))
+        }
+    }
+
+    @Test func theTeamsAddUpToTheRollup() {
+        let rollup = SamplePeopleRollupData.rollup(now: december17)
+        var candidates = 0, offers = 0
+        for team in rollup.teams {
+            let overview = SamplePeopleData.overview(now: december17, team: team.team)
+            #expect(overview.people.count == team.size)
+            #expect(overview.openRoles == team.openRoles)
+            #expect(overview.metrics.first { $0.kind == .capacityNextSprint }?.measure == .percent(team.capacity))
+            #expect(overview.succession.filter(\.isGap).count == rollup.gaps.first { $0.team == team.team }?.count ?? 0)
+            candidates += overview.hiring.reduce(0) { $0 + $1.candidates }
+            offers += overview.hiring.first { $0.kind == .offer }?.candidates ?? 0
+        }
+        #expect(candidates == rollup.candidatesInPipeline)
+        #expect(offers == rollup.candidatesAtOffer)
     }
 }

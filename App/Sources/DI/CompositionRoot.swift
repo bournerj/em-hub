@@ -74,14 +74,13 @@ final class CompositionRoot {
         team: viewer.team
     )
 
-    /// Personal information goes only to the engineering manager. The Head of
-    /// Engineering's People data would be rolled-up gaps with no names, which is
-    /// a separate view; until it exists this assembler refuses to load anything.
+    /// Personal information goes only to the engineering manager of the team it is
+    /// about. The Head of Engineering gets the rollup, which has no names.
     private(set) lazy var peopleComponentAssembler = PeopleComponentAssembler(
         source: .sample(delay: .seconds(1)),
         audience: {
             switch viewer.role {
-            case .engineeringManager: .engineeringManager
+            case .engineeringManager(let team): .engineeringManager(team: team)
             case .headOfEngineering: .headOfEngineering
             }
         }()
