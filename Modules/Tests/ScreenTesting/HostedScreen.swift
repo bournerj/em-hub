@@ -1,0 +1,256 @@
+import AppKit
+import SwiftUI
+
+/// A real screen in a window that is never shown. Tests read it through its
+/// accessibility tree, which is what VoiceOver reads, and press its controls the
+/// way VoiceOver does. So a test here also shows that the screen can be used
+/// without seeing it.
+public final class HostedScreen {
+    public struct NotFound: Error, CustomStringConvertible {
+        public let description: String
+        public init(description: String) { self.description = description }
+    }
+
+    /// One thing VoiceOver can land on.
+    public struct Element {
+        let object: NSObject
+        public let role: String
+        public let label: String
+        public let value: String
+        public let isSelected: Bool
+        public let isEnabled: Bool
+    }
+
+    public let window: NSWindow
+
+    public init(_ view: some View, width: CGFloat = 1300, height: CGFloat = 2400) {
+        // SwiftUI builds its accessibility tree only once something asks for it.
+        let app = NSApplication.shared
+        app.perform(NSSelectorFromString("accessibilitySetValue:forAttribute:"), with: true, with: "AXEnhancedUserInterface")
+        window = NSWindow(
+            contentRect: NSRect(x: 0, y: 0, width: width, height: height),
+            styleMask: [.titled, .resizable], backing: .buffered, defer: false
+        )
+        window.isReleasedWhenClosed = false
+        window.contentViewController = NSHostingController(rootView: view)
+        window.setContentSize(NSSize(width: width, height: height))
+        window.layoutIfNeeded()
+    }
+
+    isolated deinit { window.close() }
+
+    // MARK: Reading
+
+    public var title: String { window.title }
+    public var subtitle: String { window.subtitle }
+
+    public var elements: [Element] {
+        window.layoutIfNeeded()
+        var found: [Element] = []
+        var seen: Set<ObjectIdentifier> = []
+        func visit(_ object: NSObject) {
+            guard seen.insert(ObjectIdentifier(object)).inserted else { return }
+            found.append(Element(
+                object: object,
+                role: string(object, "accessibilityRole"), label: string(object, "accessibilityLabel"),
+                value: spokenValue(object),
+                isSelected: flag(object, "isAccessibilitySelected"), isEnabled: flag(object, "isAccessibilityEnabled")
+            ))
+            for child in children(object) { visit(child) }
+        }
+        if let content = window.contentView { visit(content) }
+        return found
+    }
+
+    /// Everything VoiceOver would say, one line per element.
+    public var spoken: String {
+        elements.map { [$0.label, $0.value].filter { !$0.isEmpty }.joined(separator: ": ") }
+            .filter { !$0.isEmpty }.joined(separator: "\n")
+    }
+
+    // MARK: Waiting
+
+    /// Waits until the screen says all of `texts`.
+    public func waitFor(_ texts: String...) async throws {
+        try await wait(for: texts.joined(separator: "\" and \"")) { spoken in texts.allSatisfy(spoken.contains) }
+    }
+
+    public func waitUntilGone(_ text: String) async throws {
+        try await wait(for: "no \(text)") { !$0.contains(text) }
+    }
+
+    /// Waits for something that isn't said on the screen, such as a value being saved.
+    public func waitUntil(_ what: String, _ isDone: () async throws -> Bool) async throws {
+        let deadline = ContinuousClock.now + .seconds(10)
+        while ContinuousClock.now < deadline {
+            if try await isDone() { return }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        throw NotFound(description: "Waited until \(what). The screen says:\n\(spoken)")
+    }
+
+    private func wait(for what: String, until isDone: (String) -> Bool) async throws {
+        let deadline = ContinuousClock.now + .seconds(10)
+        while ContinuousClock.now < deadline {
+            if isDone(spoken) { return }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        throw NotFound(description: "Waited for \"\(what)\". The screen says:\n\(title) \(subtitle)\n\(spoken)")
+    }
+
+    // MARK: Using
+
+    /// The control with this label, or failing that the first whose label contains
+    /// it. Buttons come before plain text, which can say the same thing.
+    public func control(_ label: String) throws -> Element {
+        let all = elements
+        let buttons = all.filter { ["AXButton", "AXRadioButton", "AXCheckBox", "AXLink"].contains($0.role) }
+        for candidates in [buttons, all] {
+            if let exact = candidates.first(where: { $0.label == label }) { return exact }
+            if let close = candidates.first(where: { $0.label.contains(label) }) { return close }
+        }
+        throw NotFound(description: "No control \"\(label)\". The screen says:\n\(spoken)")
+    }
+
+    /// Presses a control once it is on the screen.
+    public func press(_ label: String) async throws {
+        try await waitFor(label)
+        let button = try control(label)
+        guard button.isEnabled else { throw NotFound(description: "\"\(label)\" is turned off") }
+        if button.role == "AXRadioButton", choose(segment: button.label) { return }
+        let selector = NSSelectorFromString("accessibilityPerformPress")
+        typealias Press = @convention(c) (NSObject, Selector) -> Bool
+        let press = unsafeBitCast(button.object.method(for: selector), to: Press.self)
+        if !press(button.object, selector) {
+            // AppKit's own parts, such as the segments of a picker, use the older message.
+            let actions = read(button.object, "accessibilityActionNames") as? [String] ?? []
+            guard actions.contains("AXPress") else {
+                throw NotFound(description: "\"\(label)\" (\(button.role)) can't be pressed")
+            }
+            button.object.perform(NSSelectorFromString("accessibilityPerformAction:"), with: "AXPress")
+        }
+        await Task.yield()
+    }
+
+    /// Types into the screen's text field or note box, replacing what is there.
+    /// - Parameter submit: Press Return at the end.
+    public func type(_ text: String, submit: Bool = false) async throws {
+        // A field ignores the keyboard while its last change is being saved.
+        var editor: NSTextView?
+        let deadline = ContinuousClock.now + .seconds(10)
+        while editor == nil, ContinuousClock.now < deadline {
+            window.layoutIfNeeded()
+            let field = views(NSView.self).first {
+                ($0 as? NSTextView)?.isEditable == true
+                    || ($0 as? NSTextField).map { $0.isEditable && $0.isEnabled } == true
+            }
+            if let field, window.makeFirstResponder(field) {
+                editor = (field as? NSTextView) ?? ((field as? NSTextField)?.currentEditor() as? NSTextView)
+            }
+            if editor == nil { try await Task.sleep(for: .milliseconds(10)) }
+        }
+        guard let editor else { throw NotFound(description: "Nowhere to type. The screen says:\n\(spoken)") }
+        editor.selectAll(nil)
+        editor.insertText(text, replacementRange: editor.selectedRange())
+        await Task.yield()
+        if submit { editor.doCommand(by: #selector(NSResponder.insertNewline(_:))) }
+        await Task.yield()
+    }
+
+    /// Drags the detail panel shut, which is not the same as pressing its close button.
+    public func dragPanelShut() async throws {
+        let controllers = views(NSSplitView.self).compactMap { $0.delegate as? NSSplitViewController }
+        guard let controller = controllers.first(where: { $0.splitViewItems.contains { $0.behavior == .inspector } }),
+              let item = controller.splitViewItems.first(where: { $0.behavior == .inspector })
+        else { throw NotFound(description: "No panel to drag") }
+        let split = controller.splitView
+        // While the panel is still sliding open the drag doesn't take, so keep at it.
+        // Once it has shut it is left alone: staying shut is up to the screen.
+        try await waitUntil("the panel is shut") {
+            let width = item.viewController.view.frame.width
+            try await Task.sleep(for: .milliseconds(300))
+            guard !item.isCollapsed, width > 0, width == item.viewController.view.frame.width else { return item.isCollapsed }
+            split.setPosition(split.bounds.width, ofDividerAt: split.arrangedSubviews.count - 2)
+            return item.isCollapsed
+        }
+    }
+
+    /// Pressing a segment makes AppKit run an event loop of its own. Ending that one
+    /// can end the main one too, and Swift Testing then quits early and reports
+    /// success with tests still unfinished. So set the segment the way a click would.
+    private func choose(segment label: String) -> Bool {
+        for control in views(NSSegmentedControl.self) {
+            if let index = (0..<control.segmentCount).first(where: { control.label(forSegment: $0) == label }) {
+                control.selectedSegment = index
+                return control.sendAction(control.action, to: control.target)
+            }
+        }
+        return false
+    }
+
+    /// The buttons of another window, such as a confirmation.
+    public static func buttons(in window: NSWindow) -> [NSButton] {
+        func all(_ view: NSView) -> [NSButton] { ((view as? NSButton).map { [$0] } ?? []) + view.subviews.flatMap(all) }
+        return window.contentView.map(all) ?? []
+    }
+
+    /// The AppKit views of one kind, outermost first.
+    public func views<Kind: NSView>(_: Kind.Type) -> [Kind] {
+        func all(_ view: NSView) -> [Kind] { ((view as? Kind).map { [$0] } ?? []) + view.subviews.flatMap(all) }
+        return window.contentView.map(all) ?? []
+    }
+
+    // MARK: Accessibility properties
+
+    /// SwiftUI's nodes answer these messages without adopting the Swift protocol.
+    private func read(_ object: NSObject, _ name: String) -> Any? {
+        let selector = NSSelectorFromString(name)
+        guard object.responds(to: selector) else { return nil }
+        return object.perform(selector)?.takeUnretainedValue()
+    }
+
+    private func string(_ object: NSObject, _ name: String) -> String {
+        switch read(object, name) {
+        case let text as String: text
+        case let text as NSAttributedString: text.string
+        case let number as NSNumber: number.stringValue
+        default: ""
+        }
+    }
+
+    /// AppKit's list rows only answer the older message.
+    private func children(_ object: NSObject) -> [NSObject] {
+        let children = read(object, "accessibilityChildren") as? [NSObject] ?? []
+        let selector = NSSelectorFromString("accessibilityAttributeValue:")
+        guard children.isEmpty, object.responds(to: selector) else { return children }
+        return object.perform(selector, with: "AXChildren")?.takeUnretainedValue() as? [NSObject] ?? []
+    }
+
+    /// An element with no value of its own, such as a chart, describes one instead.
+    private func spokenValue(_ object: NSObject) -> String {
+        let value = string(object, "accessibilityValue")
+        return value.isEmpty ? string(object, "accessibilityValueDescription") : value
+    }
+
+    private func flag(_ object: NSObject, _ name: String) -> Bool {
+        let selector = NSSelectorFromString(name)
+        guard object.responds(to: selector) else { return false }
+        typealias Read = @convention(c) (NSObject, Selector) -> Bool
+        return unsafeBitCast(object.method(for: selector), to: Read.self)(object, selector)
+    }
+}
+
+/// Fails the first time it is asked and never again, to test "Try again".
+public nonisolated final class FailOnce: @unchecked Sendable {
+    private let lock = NSLock()
+    private var hasFailed = false
+
+    public init() {}
+
+    public func shouldFail() -> Bool {
+        lock.withLock {
+            defer { hasFailed = true }
+            return !hasFailed
+        }
+    }
+}

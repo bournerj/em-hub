@@ -44,17 +44,13 @@ struct AcknowledgeHeadItemUseCase: AcknowledgeHeadItem {
     let repository: any TodayRollupRepository
 
     func callAsFunction(itemID: String) async throws(HeadItemActionError) -> HeadItem {
+        guard let item = await repository.item(id: itemID) else { throw .notFound }
+        guard item.canRespond else { throw .notAnEscalation }
+        if item.isAcknowledged { return item }
         do {
-            guard let item = await repository.item(id: itemID) else { throw HeadItemActionError.notFound }
-            guard item.canRespond else { throw HeadItemActionError.notAnEscalation }
-            if item.isAcknowledged { return item }
             return try await repository.acknowledge(itemID: itemID)
-        } catch let error as HeadItemActionError {
-            throw error
-        } catch let error as TodayRollupRepositoryError {
-            throw error == .notFound ? .notFound : .unavailable
         } catch {
-            throw .unavailable
+            throw error == .notFound ? .notFound : .unavailable
         }
     }
 }
@@ -65,16 +61,12 @@ struct ReplyToHeadItemUseCase: ReplyToHeadItem {
     func callAsFunction(itemID: String, text: String) async throws(HeadItemActionError) -> HeadItem {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { throw .emptyReply }
+        guard let item = await repository.item(id: itemID) else { throw .notFound }
+        guard item.canRespond else { throw .notAnEscalation }
         do {
-            guard let item = await repository.item(id: itemID) else { throw HeadItemActionError.notFound }
-            guard item.canRespond else { throw HeadItemActionError.notAnEscalation }
             return try await repository.reply(itemID: itemID, text: trimmed)
-        } catch let error as HeadItemActionError {
-            throw error
-        } catch let error as TodayRollupRepositoryError {
-            throw error == .notFound ? .notFound : .unavailable
         } catch {
-            throw .unavailable
+            throw error == .notFound ? .notFound : .unavailable
         }
     }
 }

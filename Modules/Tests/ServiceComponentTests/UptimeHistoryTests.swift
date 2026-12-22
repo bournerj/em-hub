@@ -313,4 +313,16 @@ struct ErrorBudgetTests {
         let metric = try await teamRepository(database, "Mobile").overview().metrics.first { $0.kind == .errorBudgetLeft }
         #expect(metric?.tone == .warn)
     }
+
+    @Test func aDayWithNoFigureCountsAsNoDowntime() async throws {
+        let database = try LocalDatabase()
+        let store = UptimeStore(database: database)
+        try await store.ingest(team: nil, now: december17)
+        let before = try await store.history(team: nil, now: december17)
+        let worst = try #require(before.worstDay)
+        try await database.execute("DELETE FROM measurements WHERE period = ?", [.text(MeasurementPeriod.day(worst.day))])
+        let after = try await store.history(team: nil, now: december17)
+        #expect(after.downtimeMinutes.count == before.downtimeMinutes.count)
+        #expect(after.totalDowntimeMinutes == before.totalDowntimeMinutes - worst.minutes)
+    }
 }

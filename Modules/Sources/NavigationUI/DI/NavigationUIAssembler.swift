@@ -2,7 +2,7 @@ import EMCore
 import SessionComponent
 import SwiftUI
 
-/// Builds the sidebar and the stand-in screens. The app's navigation calls
+/// Builds the sidebar and the sign-in screen. The app's navigation calls
 /// these and decides what each area shows.
 public struct NavigationUIAssembler {
     public init() {}
@@ -33,11 +33,6 @@ public struct NavigationUIAssembler {
             listAccounts: listAccounts, signIn: signIn, didReset: didReset,
             onSignedIn: onSignedIn, onResetTestData: onResetTestData
         )
-    }
-
-    /// For an area that has a design but is not built yet.
-    public func makeAreaPlaceholder(area: Area) -> some View {
-        AreaPlaceholderScreen(area: area)
     }
 }
 

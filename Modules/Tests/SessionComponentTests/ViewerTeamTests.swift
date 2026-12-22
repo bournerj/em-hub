@@ -29,4 +29,12 @@ struct ViewerTeamTests {
         try await database.execute("UPDATE accounts SET team = NULL WHERE id = 'dev'")
         #expect(try await assembler.signIn(accountID: "dev").team == "")
     }
+
+    @Test func aHeadWithNoTeamCountRecordedHasNoTeams() async throws {
+        let database = try LocalDatabase()
+        let assembler = SessionComponentAssembler(source: .local(database))
+        _ = try await assembler.listAccounts()
+        try await database.execute("UPDATE accounts SET team_count = NULL WHERE id = 'morgan'")
+        #expect(try await assembler.signIn(accountID: "morgan").role == .headOfEngineering(teamCount: 0))
+    }
 }

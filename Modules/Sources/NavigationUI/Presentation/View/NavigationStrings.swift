@@ -212,13 +212,6 @@ enum NavigationStrings {
         comment: "Heading of the sidebar group that holds goals, risks and decisions."
     )
 
-    /// Shown on a screen that has been designed but not built yet.
-    static let placeholderMessage = LocalizedStringResource(
-        "nav.placeholder.message",
-        bundle: .atURL(Bundle.module.bundleURL),
-        comment: "Shown on a screen that has been designed but not built yet."
-    )
-
     /// Under the signed-in person's name at the foot of the sidebar, for an engineering manager. %@ is the name of their team.
     static func footerEngineeringManager(_ a: String) -> LocalizedStringResource {
         LocalizedStringResource(

@@ -1,3 +1,4 @@
+import EMCore
 import Foundation
 import Testing
 
@@ -45,5 +46,16 @@ struct TeamPeopleTests {
     @Test func lowCapacityNeedsAttention() {
         #expect(TeamPeople(team: "t", size: 1, openRoles: 0, specialisms: [], capacity: 0.71).capacityTone == .warn)
         #expect(TeamPeople(team: "t", size: 1, openRoles: 0, specialisms: [], capacity: 0.82).capacityTone == .neutral)
+    }
+
+    @Test func lowCapacityAcrossTeamsNeedsAttentionEvenWithNoReasonGiven() {
+        func tone(_ capacity: Double) -> Tone {
+            PeopleRollup(
+                teams: [TeamPeople(team: "t", size: 4, openRoles: 0, specialisms: [], capacity: capacity)], gaps: [],
+                candidatesInPipeline: 0, candidatesAtOffer: 0, capacityReason: nil
+            ).capacityTone
+        }
+        #expect(tone(0.7) == .warn)
+        #expect(tone(0.8) == .neutral)
     }
 }

@@ -311,4 +311,9 @@ struct LeadTimeRollupTests {
         )
         #expect(rollup.leadTimes.map(\.team) == ["Data", "Payments"])
     }
+
+    @Test func aShortHistorySaysHowManyWeeksThereAre() {
+        #expect(SampleDeliveryData.leadTimeMetric(history([3, 3, 3])).note == .leadTimeWeeks(3))
+        #expect(SampleDeliveryData.leadTimeMetric(history([])).measure == .days(0))
+    }
 }

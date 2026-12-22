@@ -60,10 +60,7 @@ enum SampleFinanceData {
 
     private static func next(month: Int, day: Int, now: Date) -> (date: Date, days: Int) {
         let start = calendar.startOfDay(for: now)
-        let year = calendar.component(.year, from: now)
-        let due = [year, year + 1]
-            .compactMap { calendar.date(from: DateComponents(year: $0, month: month, day: day)) }
-            .first { $0 >= start } ?? start
+        let due = calendar.next(month: month, day: day, from: now)
         return (due, calendar.dateComponents([.day], from: start, to: due).day ?? 0)
     }
 

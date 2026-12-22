@@ -16,18 +16,12 @@ enum SamplePeopleData {
 
     /// The next time a calendar date comes round, today included.
     private static func next(month: Int, day: Int, now: Date) -> Date {
-        let year = calendar.component(.year, from: now)
-        return [year, year + 1]
-            .compactMap { calendar.date(from: DateComponents(year: $0, month: month, day: day)) }
-            .first { $0 >= today(now) } ?? today(now)
+        Calendar.current.next(month: month, day: day, from: now)
     }
 
     /// The last time a calendar date came round, today included.
     private static func previous(month: Int, day: Int, now: Date) -> Date {
-        let year = calendar.component(.year, from: now)
-        return [year, year - 1]
-            .compactMap { calendar.date(from: DateComponents(year: $0, month: month, day: day)) }
-            .first { $0 <= today(now) } ?? today(now)
+        Calendar.current.previous(month: month, day: day, from: now)
     }
 
     private static func firstOfMonth(monthsAgo: Int, now: Date) -> Date {

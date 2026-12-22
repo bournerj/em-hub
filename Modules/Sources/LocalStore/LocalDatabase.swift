@@ -163,26 +163,23 @@ public actor LocalDatabase {
         let statement = try prepare(sql, parameters)
         defer { sqlite3_finalize(statement) }
         var result: [SQLRow] = []
-        while true {
-            switch sqlite3_step(statement) {
-            case SQLITE_ROW:
-                var values: [String: SQLValue] = [:]
-                for index in 0..<sqlite3_column_count(statement) {
-                    let name = String(cString: sqlite3_column_name(statement, index))
-                    switch sqlite3_column_type(statement, index) {
-                    case SQLITE_INTEGER: values[name] = .integer(sqlite3_column_int64(statement, index))
-                    case SQLITE_FLOAT: values[name] = .real(sqlite3_column_double(statement, index))
-                    case SQLITE_TEXT: values[name] = .text(String(cString: sqlite3_column_text(statement, index)))
-                    default: values[name] = .null
-                    }
+        var step = sqlite3_step(statement)
+        while step == SQLITE_ROW {
+            var values: [String: SQLValue] = [:]
+            for index in 0..<sqlite3_column_count(statement) {
+                let name = String(cString: sqlite3_column_name(statement, index))
+                switch sqlite3_column_type(statement, index) {
+                case SQLITE_INTEGER: values[name] = .integer(sqlite3_column_int64(statement, index))
+                case SQLITE_FLOAT: values[name] = .real(sqlite3_column_double(statement, index))
+                case SQLITE_TEXT: values[name] = .text(String(cString: sqlite3_column_text(statement, index)))
+                default: values[name] = .null
                 }
-                result.append(SQLRow(values: values))
-            case SQLITE_DONE:
-                return result
-            default:
-                throw failure()
             }
+            result.append(SQLRow(values: values))
+            step = sqlite3_step(statement)
         }
+        guard step == SQLITE_DONE else { throw failure() }
+        return result
     }
 
     private func prepare(_ sql: String, _ parameters: [SQLValue]) throws(LocalStoreError) -> OpaquePointer {

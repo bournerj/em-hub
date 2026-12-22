@@ -53,7 +53,7 @@ final class RealSignInViewModel: SignInViewModel {
         signIn: any SignIn,
         didReset: Bool = false,
         onSignedIn: @escaping @MainActor (Viewer) -> Void,
-        onResetTestData: @escaping @MainActor () async -> Void = {}
+        onResetTestData: @escaping @MainActor () async -> Void
     ) {
         self.listAccounts = listAccounts
         signInUseCase = signIn

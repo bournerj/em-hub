@@ -53,6 +53,8 @@ let package = Package(
         .library(name: "NavigationUI", targets: ["NavigationUI"]),
         .library(name: "EngineeringUI", targets: ["EngineeringUI"]),
         .library(name: "TodayUI", targets: ["TodayUI"]),
+        // For the app's own unit tests. Never linked into the app.
+        .library(name: "ScreenTesting", targets: ["ScreenTesting"]),
     ],
     dependencies: [
         // Only the DesignSystem tests use this. It is never linked into the app.
@@ -62,6 +64,7 @@ let package = Package(
         // MARK: Library modules
 
         .target(name: "EMCore"),
+        .testTarget(name: "EMCoreTests", dependencies: ["EMCore"]),
 
         // A small SQLite database on this Mac, with per-component migrations.
         // Holds the app's own records while it is being tried out.
@@ -80,10 +83,15 @@ let package = Package(
             name: "DesignSystemTests",
             dependencies: [
                 "DesignSystem",
+                "ScreenTesting",
                 .product(name: "SnapshotTesting", package: "swift-snapshot-testing"),
             ],
             swiftSettings: uiSwiftSettings
         ),
+
+        // For tests only: draws a screen off-screen, reads it the way VoiceOver
+        // does, and presses its controls.
+        .target(name: "ScreenTesting", path: "Tests/ScreenTesting", swiftSettings: uiSwiftSettings),
 
         // MARK: Component modules
 
@@ -142,7 +150,7 @@ let package = Package(
         ),
         .testTarget(
             name: "ServiceUITests",
-            dependencies: ["ServiceUI", "ServiceComponent", "EMCore"],
+            dependencies: ["ServiceUI", "ServiceComponent", "EMCore", "ScreenTesting"],
             swiftSettings: uiSwiftSettings
         ),
 
@@ -154,7 +162,7 @@ let package = Package(
         ),
         .testTarget(
             name: "ActionsUITests",
-            dependencies: ["ActionsUI", "ActionsComponent", "EMCore"],
+            dependencies: ["ActionsUI", "ActionsComponent", "EMCore", "ScreenTesting"],
             swiftSettings: uiSwiftSettings
         ),
 
@@ -166,7 +174,7 @@ let package = Package(
         ),
         .testTarget(
             name: "GoalsUITests",
-            dependencies: ["GoalsUI", "GoalsComponent", "EMCore"],
+            dependencies: ["GoalsUI", "GoalsComponent", "EMCore", "ScreenTesting"],
             swiftSettings: uiSwiftSettings
         ),
 
@@ -178,7 +186,7 @@ let package = Package(
         ),
         .testTarget(
             name: "RisksUITests",
-            dependencies: ["RisksUI", "RisksComponent", "EMCore"],
+            dependencies: ["RisksUI", "RisksComponent", "EMCore", "ScreenTesting"],
             swiftSettings: uiSwiftSettings
         ),
 
@@ -190,7 +198,7 @@ let package = Package(
         ),
         .testTarget(
             name: "PeopleUITests",
-            dependencies: ["PeopleUI", "PeopleComponent", "EMCore"],
+            dependencies: ["PeopleUI", "PeopleComponent", "EMCore", "ScreenTesting"],
             swiftSettings: uiSwiftSettings
         ),
 
@@ -202,7 +210,7 @@ let package = Package(
         ),
         .testTarget(
             name: "FinanceUITests",
-            dependencies: ["FinanceUI", "FinanceComponent", "EMCore"],
+            dependencies: ["LocalStore", "FinanceUI", "FinanceComponent", "EMCore", "ScreenTesting"],
             swiftSettings: uiSwiftSettings
         ),
 
@@ -214,7 +222,7 @@ let package = Package(
         ),
         .testTarget(
             name: "DeliveryUITests",
-            dependencies: ["DeliveryUI", "DeliveryComponent", "EMCore"],
+            dependencies: ["LocalStore", "DeliveryUI", "DeliveryComponent", "EMCore", "ScreenTesting"],
             swiftSettings: uiSwiftSettings
         ),
 
@@ -226,7 +234,7 @@ let package = Package(
         ),
         .testTarget(
             name: "SecurityUITests",
-            dependencies: ["SecurityUI", "SecurityComponent", "EMCore"],
+            dependencies: ["SecurityUI", "SecurityComponent", "EMCore", "ScreenTesting"],
             swiftSettings: uiSwiftSettings
         ),
 
@@ -238,7 +246,7 @@ let package = Package(
         ),
         .testTarget(
             name: "EngineeringUITests",
-            dependencies: ["EngineeringUI", "EngineeringComponent", "EMCore"],
+            dependencies: ["EngineeringUI", "EngineeringComponent", "EMCore", "ScreenTesting"],
             swiftSettings: uiSwiftSettings
         ),
 
@@ -250,7 +258,7 @@ let package = Package(
         ),
         .testTarget(
             name: "NavigationUITests",
-            dependencies: ["NavigationUI", "SessionComponent"],
+            dependencies: ["NavigationUI", "SessionComponent", "LocalStore", "EMCore", "ScreenTesting"],
             swiftSettings: uiSwiftSettings
         ),
 
@@ -262,7 +270,7 @@ let package = Package(
         ),
         .testTarget(
             name: "TodayUITests",
-            dependencies: ["TodayUI", "TodayComponent"],
+            dependencies: ["TodayUI", "TodayComponent", "LocalStore", "ScreenTesting"],
             swiftSettings: uiSwiftSettings
         ),
     ]

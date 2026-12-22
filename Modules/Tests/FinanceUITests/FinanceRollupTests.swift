@@ -38,6 +38,17 @@ struct FinanceRollupTextTests {
         #expect(level.differenceText == "On budget")
     }
 
+    @Test(arguments: [(105, "5% over budget"), (98, "2% under budget"), (100, "On budget")])
+    func theWholeForecastIsComparedWithTheBudget(forecast: Int, note: String) {
+        let team = TeamSpend(team: "t", monthToDate: Money(1), forecast: Money(Decimal(forecast)), budget: Money(100))
+        #expect(FinanceRollup(month: .now, through: .now, teams: [team], spikes: []).note(for: .forecast) == note)
+    }
+
+    @Test func aFigureThatRoseSaysWhereFrom() {
+        #expect(FinanceNote.upFrom(Money(100)).text.contains(Money(100).text))
+        #expect(FinanceNote.upFrom(Money(100)).text != FinanceNote.downFrom(Money(100)).text)
+    }
+
     @Test func spikesReadLikeTheDesign() {
         let spike = TeamSpike(id: "s", service: "ledger-service", team: "Payments", date: .now, aboveAverage: 1.55, explanation: .notYet)
         #expect(spike.aboveAverageText == "+155%")
@@ -56,5 +67,11 @@ struct FinanceRollupTextTests {
         #expect(sample.note(for: .forecast) == "5% over budget")
         #expect(sample.note(for: .spikes) == "1 explained")
         #expect(sample.value(for: .spikes) == "1")
+    }
+
+    @Test func anEmptyTrendHasNothingToSay() {
+        let trend = CostTrend(months: [], sameDaysLastMonth: nil)
+        #expect(trend.startLabel.isEmpty && trend.endLabel.isEmpty && trend.values.isEmpty)
+        #expect(!trend.summary.contains("nil"))
     }
 }

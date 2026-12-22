@@ -4,15 +4,7 @@ import Foundation
 enum SampleEngineeringRollupData {
     /// The next first of a month, from the start of today.
     private static func next(month: Int, now: Date) -> Date {
-        let calendar = Calendar.current
-        let year = calendar.component(.year, from: now)
-        for candidate in [year, year + 1] {
-            if let date = calendar.date(from: DateComponents(year: candidate, month: month, day: 1)),
-               date >= calendar.startOfDay(for: now) {
-                return date
-            }
-        }
-        return now
+        Calendar.current.next(month: month, day: 1, from: now)
     }
 
     static func rollup(now: Date) -> EngineeringRollup {

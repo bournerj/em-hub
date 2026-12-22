@@ -50,19 +50,20 @@ targets:
         ENABLE_HARDENED_RUNTIME: YES
         # Signing details come from Config/Base.xcconfig (and Local.xcconfig).
 
-  # Checks what each role can load through the real composition root. It compiles
-  # that one file itself instead of launching the app, so it never opens the
-  # app's own database. `swift test` doesn't run it:
+  # Checks the app's own code: start-up, navigation, and what each role can load.
+  # It compiles those files itself instead of launching the app, so it never opens
+  # the app's own database. Only EMHubApp.swift, the entry point, is left out. `swift test` doesn't run it:
   #   xcodebuild test -project EMHub.xcodeproj -scheme EMHubTests
   EMHubTests:
     type: bundle.unit-test
     platform: macOS
     sources:
       - App/Tests
-      - App/Sources/DI/CompositionRoot.swift
+      - path: App/Sources
+        excludes: [EMHubApp.swift]
     dependencies:
       - package: Modules
-        products: [DeliveryComponent, DeliveryUI, FinanceComponent, FinanceUI, PeopleComponent, PeopleUI, RisksComponent, RisksUI, GoalsComponent, GoalsUI, ActionsComponent, ActionsUI, DesignSystem, EMCore, LocalStore, EngineeringComponent, EngineeringUI, NavigationUI, SecurityComponent, SecurityUI, ServiceComponent, ServiceUI, SessionComponent, TodayComponent, TodayUI]
+        products: [DeliveryComponent, DeliveryUI, FinanceComponent, FinanceUI, PeopleComponent, PeopleUI, RisksComponent, RisksUI, GoalsComponent, GoalsUI, ActionsComponent, ActionsUI, DesignSystem, EMCore, LocalStore, EngineeringComponent, EngineeringUI, NavigationUI, SecurityComponent, SecurityUI, ServiceComponent, ServiceUI, SessionComponent, TodayComponent, TodayUI, ScreenTesting]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID_PREFIX).emhub.tests
@@ -115,6 +116,7 @@ schemes:
         - package: Modules/GoalsUITests
         - package: Modules/ActionsComponentTests
         - package: Modules/ActionsUITests
+        - package: Modules/EMCoreTests
         - package: Modules/LocalStoreTests
         - package: Modules/DesignSystemTests
         - package: Modules/NavigationUITests

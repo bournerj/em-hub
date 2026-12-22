@@ -169,18 +169,6 @@
         }
       }
     },
-    "nav.placeholder.message": {
-      "comment": "Shown on a screen that has been designed but not built yet.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This area is designed but not built yet."
-          }
-        }
-      }
-    },
     "nav.reset.button": {
       "comment": "Button on the sign-in screen that erases all the test data and starts again.",
       "extractionState": "manual",

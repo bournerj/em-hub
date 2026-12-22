@@ -52,4 +52,11 @@ struct TeamSpendTests {
         let spike = TeamSpike(id: "s", service: "x", team: "t", date: .now, aboveAverage: 1.55, explanation: .notYet)
         #expect(spike.tone == .bad && !spike.isExplained)
     }
+
+    @Test func noFiguresYetIsZeroPoundsNotACrash() {
+        let start = Date(timeIntervalSince1970: 0)
+        #expect(CostSeries(firstDay: start, costs: []).yesterday == Money(0))
+        #expect(CostSeries(firstDay: start, costs: []).lastDay == start)
+        #expect(FinanceRollup(month: start, through: start, teams: [], spikes: []).budget == Money(0))
+    }
 }

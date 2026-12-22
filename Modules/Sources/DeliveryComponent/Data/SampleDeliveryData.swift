@@ -14,14 +14,7 @@ enum SampleDeliveryData {
 
     /// The next time a calendar date comes round, today included.
     private static func next(month: Int, day: Int, now: Date) -> Date {
-        let calendar = Calendar.current
-        let year = calendar.component(.year, from: now)
-        for candidate in [year, year + 1] {
-            if let date = calendar.date(from: DateComponents(year: candidate, month: month, day: day)), date >= startOfToday(now) {
-                return date
-            }
-        }
-        return startOfToday(now)
+        Calendar.current.next(month: month, day: day, from: now)
     }
 
     private static func milestone(_ id: String, _ name: String, target: (Int, Int), forecast: (Int, Int), now: Date) -> Milestone {

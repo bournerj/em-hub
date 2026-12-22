@@ -72,8 +72,6 @@ struct RootNavigation: View {
                 compositionRoot.goalsUIAssembler.makeGoalsScreen()
             case .risks:
                 compositionRoot.risksUIAssembler.makeRisksScreen()
-            case let area:
-                compositionRoot.navigationUIAssembler.makeAreaPlaceholder(area: area)
             }
         }
         .dsAppearance()

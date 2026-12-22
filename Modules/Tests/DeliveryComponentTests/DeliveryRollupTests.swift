@@ -41,3 +41,14 @@ struct RollupToneTests {
         #expect(age(1) == .neutral && age(2) == .warn && age(4) == .bad)
     }
 }
+
+struct MilestoneDateTests {
+    /// On 1 February the target (30 January) has just gone, so it means next
+    /// year's, and a forecast of 13 February must be the one after it.
+    @Test func aForecastIsNeverReadAsTheYearBeforeItsTarget() throws {
+        let february = try #require(Calendar.current.date(from: DateComponents(year: 2027, month: 2, day: 1, hour: 9)))
+        let passkey = try #require(SampleDeliveryData.overview(now: february).milestones.first { $0.id == "passkey" })
+        #expect(passkey.target == Calendar.current.date(from: DateComponents(year: 2028, month: 1, day: 30)))
+        #expect(passkey.forecast == Calendar.current.date(from: DateComponents(year: 2028, month: 2, day: 13)))
+    }
+}

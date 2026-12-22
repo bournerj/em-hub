@@ -8,15 +8,7 @@ private extension Duration {
 enum SampleSecurityData {
     /// The next time a calendar date comes round, today included.
     private static func next(month: Int, day: Int, now: Date) -> Date {
-        let calendar = Calendar.current
-        let start = calendar.startOfDay(for: now)
-        let year = calendar.component(.year, from: now)
-        for candidate in [year, year + 1] {
-            if let date = calendar.date(from: DateComponents(year: candidate, month: month, day: day)), date >= start {
-                return date
-            }
-        }
-        return start
+        Calendar.current.next(month: month, day: day, from: now)
     }
 
     private static func daysAgo(_ n: Int, now: Date) -> Date {

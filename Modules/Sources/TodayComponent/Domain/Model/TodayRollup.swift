@@ -117,20 +117,6 @@ public struct TeamGlance: Identifiable, Hashable, Sendable {
 extension HeadItem {
     /// Only an escalation can be acknowledged or replied to.
     public var canRespond: Bool { level == .escalated }
-
-    func acknowledged() -> HeadItem {
-        HeadItem(
-            id: id, level: level, title: title, teams: teams, detail: detail, escalatedBy: escalatedBy,
-            waiting: waiting, thread: thread, isAcknowledged: true
-        )
-    }
-
-    func replying(_ message: ThreadMessage) -> HeadItem {
-        HeadItem(
-            id: id, level: level, title: title, teams: teams, detail: detail, escalatedBy: escalatedBy,
-            waiting: waiting, thread: thread + [message], isAcknowledged: true
-        )
-    }
 }
 
 /// What the Head of Engineering sees on Today.

@@ -45,6 +45,19 @@ struct ServiceStringsTests {
         #expect(history.summary.hasSuffix("No downtime"))
     }
 
+    @Test func aTimeOnAnEarlierDayHasItsDate() throws {
+        let earlier = try #require(Calendar.current.date(from: DateComponents(year: 2025, month: 12, day: 3, hour: 9, minute: 10)))
+        #expect(earlier.dayAndTimeText.contains(earlier.shortDateText) && earlier.dayAndTimeText.contains(earlier.timeText))
+        #expect(!Date.now.dayAndTimeText.contains(Date.now.shortDateText))
+    }
+
+    @Test func linkedWorkSaysWhetherItIsDone() {
+        let open = LinkedWork.work(key: "PAY-468", title: "Retry refunds", isDone: false).text
+        let done = LinkedWork.work(key: "PAY-468", title: "Retry refunds", isDone: true).text
+        #expect(open.contains("PAY-468") && open.contains("Retry refunds"))
+        #expect(open != done)
+    }
+
     @Test func countsUseTheRightPluralForm() {
         #expect(String(localized: ServiceStrings.pagesOutOfHours(1)) == "1 page out of hours this week")
         #expect(String(localized: ServiceStrings.pagesOutOfHours(3)) == "3 pages out of hours this week")

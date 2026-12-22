@@ -1,3 +1,4 @@
+import EMCore
 import Foundation
 
 private extension Duration {
@@ -9,26 +10,12 @@ enum SampleRisksData {
 
     /// The next time a calendar date comes round, today included.
     private static func next(month: Int, day: Int, now: Date) -> Date {
-        let calendar = Calendar.current
-        let year = calendar.component(.year, from: now)
-        for candidate in [year, year + 1] {
-            if let date = calendar.date(from: DateComponents(year: candidate, month: month, day: day)), date >= startOfDay(now) {
-                return date
-            }
-        }
-        return startOfDay(now)
+        Calendar.current.next(month: month, day: day, from: now)
     }
 
     /// The last time a calendar date came round, today included.
     private static func previous(month: Int, day: Int, now: Date) -> Date {
-        let calendar = Calendar.current
-        let year = calendar.component(.year, from: now)
-        for candidate in [year, year - 1] {
-            if let date = calendar.date(from: DateComponents(year: candidate, month: month, day: day)), date <= startOfDay(now) {
-                return date
-            }
-        }
-        return startOfDay(now)
+        Calendar.current.previous(month: month, day: day, from: now)
     }
 
     private static func until(_ date: Date, now: Date) -> Duration {

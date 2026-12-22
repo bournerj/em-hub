@@ -4,15 +4,21 @@ import SwiftUI
 import AppKit
 #endif
 
-/// Waits for the mouse button to be let go. Returns at once if it isn't down.
+/// The mouse button.
 enum DSPointer {
-    static func waitUntilReleased() async {
+    static var isPressed: Bool {
         #if os(macOS)
-        while NSEvent.pressedMouseButtons != 0 {
-            try? await Task.sleep(for: .milliseconds(50))
-            if Task.isCancelled { return }
-        }
+        NSEvent.pressedMouseButtons != 0
+        #else
+        false
         #endif
+    }
+
+    /// Waits for the mouse button to be let go. Returns at once if it isn't down.
+    static func waitUntilReleased(isPressed: () -> Bool = { DSPointer.isPressed }) async {
+        while isPressed(), !Task.isCancelled {
+            try? await Task.sleep(for: .milliseconds(50))
+        }
     }
 }
 

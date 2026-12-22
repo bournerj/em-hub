@@ -34,7 +34,7 @@ struct SignInViewModelTests {
     ) -> RealSignInViewModel {
         RealSignInViewModel(
             listAccounts: StubListAccounts(result: accounts), signIn: StubSignIn(fails: signInFails),
-            onSignedIn: { recorder.signedIn.append($0) }
+            onSignedIn: { recorder.signedIn.append($0) }, onResetTestData: {}
         )
     }
 
@@ -90,14 +90,14 @@ struct ResetTestDataTests {
 
     @Test func aScreenShownAfterAResetAnnouncesIt() {
         let viewModel = RealSignInViewModel(
-            listAccounts: StubListAccounts(result: .success([])), signIn: StubSignIn(), didReset: true, onSignedIn: { _ in }
+            listAccounts: StubListAccounts(result: .success([])), signIn: StubSignIn(), didReset: true, onSignedIn: { _ in }, onResetTestData: {}
         )
         #expect(viewModel.state.announcement != nil && viewModel.state.announcement?.name == nil)
     }
 
     @Test func anOrdinaryScreenAnnouncesNothing() {
         let viewModel = RealSignInViewModel(
-            listAccounts: StubListAccounts(result: .success([])), signIn: StubSignIn(), onSignedIn: { _ in }
+            listAccounts: StubListAccounts(result: .success([])), signIn: StubSignIn(), onSignedIn: { _ in }, onResetTestData: {}
         )
         #expect(viewModel.state.announcement == nil)
     }

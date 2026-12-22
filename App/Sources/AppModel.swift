@@ -23,26 +23,30 @@ final class AppModel {
     private(set) var sessionComponentAssembler: SessionComponentAssembler
     private var database: LocalDatabase
 
-    init() {
-        let database = Self.openDatabase()
+    /// Where the database is kept, or nil for one that is forgotten at quit.
+    private let databaseURL: URL?
+
+    init(databaseURL: URL?) {
+        self.databaseURL = databaseURL
+        let database = Self.openDatabase(at: databaseURL)
         self.database = database
         sessionComponentAssembler = SessionComponentAssembler(source: .local(database))
     }
 
-    /// UI tests ask for a database that is forgotten at quit, so they start from
-    /// the same seed every time and never touch real test data.
-    private static var usesFile: Bool {
+    /// Where the app keeps its database. UI tests ask for one that is forgotten at
+    /// quit, so they start from the same seed every time and never touch real test
+    /// data. Release builds ignore that request.
+    static func databaseURL(environment: [String: String]) -> URL? {
         #if DEBUG
-        ProcessInfo.processInfo.environment["EMHUB_DATABASE"] != "memory"
-        #else
-        true
+        if environment["EMHUB_DATABASE"] == "memory" { return nil }
         #endif
+        return LocalDatabase.defaultURL
     }
 
     /// If the file can't be opened the app still runs, on a database that is
     /// forgotten at quit, so a problem with the disk doesn't stop it starting.
-    private static func openDatabase() -> LocalDatabase {
-        (usesFile ? LocalDatabase.defaultURL.flatMap { try? LocalDatabase(url: $0) } : nil) ?? (try! LocalDatabase())
+    private static func openDatabase(at url: URL?) -> LocalDatabase {
+        url.flatMap { try? LocalDatabase(url: $0) } ?? (try! LocalDatabase())
     }
 
     /// Throws away every test account's data and starts again from the seed.
@@ -55,8 +59,8 @@ final class AppModel {
         let placeholder = try! LocalDatabase()
         database = placeholder
         sessionComponentAssembler = SessionComponentAssembler(source: .local(placeholder))
-        if Self.usesFile, let url = LocalDatabase.defaultURL { try? LocalDatabase.deleteFiles(at: url) }
-        database = Self.openDatabase()
+        if let databaseURL { try? LocalDatabase.deleteFiles(at: databaseURL) }
+        database = Self.openDatabase(at: databaseURL)
         sessionComponentAssembler = SessionComponentAssembler(source: .local(database))
         state = .signedOut
     }

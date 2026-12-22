@@ -1,17 +1,10 @@
+import EMCore
 import Foundation
 
 enum SampleGoalsData {
     /// The next time a calendar date comes round, today included.
     private static func next(month: Int, day: Int, now: Date) -> Date {
-        let calendar = Calendar.current
-        let year = calendar.component(.year, from: now)
-        for candidate in [year, year + 1] {
-            if let date = calendar.date(from: DateComponents(year: candidate, month: month, day: day)),
-               date >= calendar.startOfDay(for: now) {
-                return date
-            }
-        }
-        return now
+        Calendar.current.next(month: month, day: day, from: now)
     }
 
     static func companyObjectives(now: Date) -> [CompanyObjective] {
