@@ -91,7 +91,7 @@ let package = Package(
 
         // For tests only: draws a screen off-screen, reads it the way VoiceOver
         // does, and presses its controls.
-        .target(name: "ScreenTesting", path: "Tests/ScreenTesting", swiftSettings: uiSwiftSettings),
+        .target(name: "ScreenTesting", dependencies: ["EMCore"], path: "Tests/ScreenTesting", swiftSettings: uiSwiftSettings),
 
         // MARK: Component modules
 

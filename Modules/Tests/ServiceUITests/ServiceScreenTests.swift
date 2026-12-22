@@ -1,3 +1,4 @@
+import EMCore
 import ScreenTesting
 import ServiceComponent
 import SwiftUI
@@ -23,6 +24,11 @@ private struct Flaky: LoadService, LoadServiceRollup, LoadIncident {
         if first.shouldFail() { throw .unavailable }
         return try await real.loadIncident(id: id)
     }
+}
+
+private struct Fixed: LoadIncident {
+    let incident: IncidentDetail
+    func callAsFunction(id: String) async throws(ServiceError) -> IncidentDetail { incident }
 }
 
 /// The screens as they are drawn, with the component's own made-up data.
@@ -121,5 +127,57 @@ struct ServiceScreenTests {
         try await screen.dragPanelShut()
         try await screen.waitUntilGone(ticket.summary)
         try await screen.waitUntil("nothing is selected") { try !screen.control(ticket.line).isSelected }
+    }
+
+    @Test func theOverviewSaysWhichIncidentsHaveActionsOpen() async throws {
+        let incidents = try await component.loadService().incidents
+        #expect(Set(incidents.map { $0.actionsOpen > 0 }).count == 2)
+        let screen = HostedScreen(assembler.makeServiceScreen())
+        try await screen.waitFor(try #require(incidents.first).line)
+        for incident in incidents {
+            #expect(try screen.row(incident.line, columns: 3).last
+                == HostedScreen.status(incident.actionsOpen.formatted(), incident.actionsOpen > 0 ? .warn : .neutral))
+        }
+    }
+
+    @Test func theRollupSaysWhichFiguresNeedAttention() async throws {
+        let teams = try await component.loadServiceRollup().teams
+        #expect(Set(teams.map(\.slaTone)).count > 1)
+        let screen = HostedScreen(NavigationStack { assembler.makeServiceRollupScreen() })
+        try await screen.waitFor(try #require(teams.first).team)
+        for team in teams {
+            let cells = try screen.row(team.team, columns: 5)
+            #expect(cells.first == HostedScreen.status(ServiceMeasure.percent(team.withinSla, decimals: 0).text, team.slaTone))
+            #expect(cells.last == HostedScreen.status(team.outOfHoursPages.formatted(), team.pagesTone))
+        }
+    }
+
+    /// An incident that is still going, with a follow-up that is late, or neither.
+    @Test(arguments: [true, false])
+    func anIncidentSaysWhetherItIsOverAndWhatIsLate(isOver: Bool) async throws {
+        let incident = IncidentDetail(
+            id: "i", title: "i", severity: 1, isResolved: isOver, started: .now, ended: .now, paymentsAffected: 0, shareOfPeriod: 0,
+            timeline: [], followUps: [FollowUp(id: "f", title: "A follow-up", owner: "Tom B.", status: .open(due: .now, isPastDue: !isOver))],
+            review: IncidentReview(summary: "What we learned", ledBy: "", service: "", errorBudgetUsed: 0, supportTickets: 0, linked: [])
+        )
+        let screen = HostedScreen(NavigationStack {
+            IncidentScreen(
+                viewModel: RealIncidentViewModel(id: "i", loadIncident: Fixed(incident: incident)),
+                route: IncidentRoute(id: "i", title: "i", date: .now)
+            )
+        })
+        try await screen.waitFor("A follow-up")
+        func stat(_ label: LocalizedStringResource, _ value: String, _ caption: String) -> String {
+            "\(String(localized: label)), \(value)" + (caption.isEmpty ? "" : ": \(caption)")
+        }
+        let lines = screen.spoken.components(separatedBy: "\n")
+        #expect(lines.contains(stat(
+            ServiceStrings.statSeverity, incident.severityText,
+            isOver ? String(localized: ServiceStrings.noteResolved) : HostedScreen.status(String(localized: ServiceStrings.noteOngoing), .bad)
+        )))
+        #expect(lines.contains(stat(
+            ServiceStrings.statActionsOpen, "1",
+            isOver ? "" : HostedScreen.status(String(localized: ServiceStrings.notePastDue(1)), .bad)
+        )))
     }
 }

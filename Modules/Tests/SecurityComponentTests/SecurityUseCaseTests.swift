@@ -93,3 +93,44 @@ struct SampleSecurityDataTests {
         #expect(review.dueIn == .seconds(14 * 86400))
     }
 }
+
+struct SecurityFigureTests {
+    private func metrics(
+        vulnerabilities: [Vulnerability] = [], expiring: [ExpiringItem] = [], tasks: [ComplianceTask] = []
+    ) -> [SecurityMetricKind: SecurityMetric] {
+        let metrics = SampleSecurityData.metrics(vulnerabilities: vulnerabilities, expiring: expiring, tasks: tasks, now: december17)
+        return Dictionary(uniqueKeysWithValues: metrics.map { ($0.kind, $0) })
+    }
+
+    private func vulnerability(_ id: String, _ severity: VulnerabilitySeverity, fixDueIn days: Int) -> Vulnerability {
+        Vulnerability(
+            id: id, title: "t", summary: "s", repository: "r", severity: severity, found: .now, fixDue: .now,
+            age: .seconds(86400), fixDueIn: .seconds(days * 86400), fixPlan: .noFixYet, owner: "o", progress: []
+        )
+    }
+
+    @Test func nothingToWorryAboutIsGood() {
+        let metrics = metrics()
+        #expect(metrics[.criticalVulnerabilities]?.note == .noneOpen && metrics[.criticalVulnerabilities]?.tone == .good)
+        #expect(metrics[.expiringIn30Days]?.note == .noneOpen && metrics[.expiringIn30Days]?.tone == .good)
+    }
+
+    @Test func aCriticalVulnerabilityIsUrgentAndOnlyLateCriticalOnesCountAsLate() {
+        let critical = metrics(vulnerabilities: [
+            vulnerability("a", .critical, fixDueIn: -1), vulnerability("b", .critical, fixDueIn: 5), vulnerability("c", .high, fixDueIn: -1),
+        ])[.criticalVulnerabilities]
+        #expect(critical?.measure == .count(2))
+        #expect(critical?.note == .pastFixDate(1))
+        #expect(critical?.tone == .bad)
+    }
+
+    @Test func somethingExpiringNeedsAttention() {
+        let item = ExpiringItem(id: "a", name: "n", owner: "o", expiresIn: .seconds(86400))
+        #expect(metrics(expiring: [item])[.expiringIn30Days]?.tone == .warn)
+    }
+
+    @Test func theNextAuditIsTheAuditAndNotAnotherTask() {
+        let tasks = SampleSecurityData.tasks(now: december17)
+        #expect(metrics(tasks: tasks)[.nextAudit]?.measure == .date(tasks.first { $0.id == "audit" }!.due))
+    }
+}

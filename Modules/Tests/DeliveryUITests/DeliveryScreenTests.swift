@@ -1,3 +1,4 @@
+import EMCore
 import DeliveryComponent
 import LocalStore
 import ScreenTesting
@@ -100,6 +101,47 @@ struct DeliveryScreenTests {
         let screen = HostedScreen(NavigationStack {
             DeliveryRollupScreen(viewModel: RealDeliveryRollupViewModel(loadDeliveryRollup: SlowerTeam()))
         })
-        try await screen.waitFor(SlowerTeam.team.trendText)
+        try await screen.waitFor(HostedScreen.status(SlowerTeam.team.trendText, .warn))
+    }
+
+    @Test func blockedCardsAreUrgentAndSoIsTheirPanel() async throws {
+        let items = try await component.loadDelivery().items
+        let blocked = try #require(items.first { $0.isBlocked })
+        let screen = HostedScreen(NavigationStack { assembler.makeDeliveryScreen() })
+        try await screen.waitFor(blocked.cardText)
+        for item in items {
+            #expect(try screen.control(item.cardText).label == HostedScreen.status(item.cardText, item.isBlocked ? .bad : .neutral))
+        }
+        try await screen.press(blocked.cardText)
+        try await screen.waitFor(HostedScreen.status(blocked.eyebrow, .bad))
+    }
+
+    @Test func thePanelOfWorkThatIsNotBlockedIsNotUrgent() async throws {
+        let item = try #require(try await component.loadDelivery().items.first { !$0.isBlocked && !$0.summary.isEmpty })
+        let screen = HostedScreen(NavigationStack { assembler.makeDeliveryScreen() })
+        try await screen.press(item.cardText)
+        try await screen.waitFor(item.summary)
+        #expect(screen.elements.contains { $0.label == item.eyebrow || $0.value == item.eyebrow })
+    }
+
+    @Test func eachMilestoneSaysHowItsForecastLooks() async throws {
+        let milestones = try await component.loadDelivery().milestones
+        #expect(milestones.contains { $0.forecastTone != .neutral })
+        let screen = HostedScreen(NavigationStack { assembler.makeDeliveryScreen() })
+        try await screen.waitFor(try #require(milestones.first).name)
+        for milestone in milestones {
+            let forecast = try screen.row(milestone.name, columns: 3).last
+            #expect(forecast == HostedScreen.status(milestone.forecast.shortDateText, milestone.forecastTone))
+        }
+    }
+
+    @Test func eachCrossTeamDependencySaysHowUrgentItIs() async throws {
+        let dependencies = try await component.loadDeliveryRollup().dependencies
+        #expect(dependencies.contains { $0.tone != .neutral })
+        let screen = HostedScreen(NavigationStack { assembler.makeDeliveryRollupScreen() })
+        try await screen.waitFor(try #require(dependencies.first).work)
+        for dependency in dependencies {
+            #expect(try screen.row(dependency.work, columns: 4).last == HostedScreen.status(dependency.age.waitText, dependency.tone))
+        }
     }
 }

@@ -88,31 +88,35 @@ enum SampleDeliveryData {
         let milestones = milestones(now: now)
         let dependencies = dependencies()
 
-        let total = items.compactMap(\.points).reduce(0, +)
-        let done = items.filter { $0.status == .done }.compactMap(\.points).reduce(0, +)
-        let blocked = items.filter(\.isBlocked)
-        let release = milestones.first
-
         return DeliveryOverview(
             sprint: Sprint(number: 24, day: 8, length: 10),
-            metrics: [
-                .init(kind: .sprintProgress, measure: .percent(total == 0 ? 0 : Double(done) / Double(total)),
-                      note: .pointsDone(done: done, total: total), tone: .neutral),
-                .init(kind: .blocked, measure: .count(blocked.count),
-                      note: blocked.first.flatMap { item in item.blocker.map { .blockedItem(key: item.key, age: $0.age) } } ?? .nothingBlocked,
-                      tone: blocked.isEmpty ? .good : .bad),
-                .init(kind: .unplannedWork, measure: .percent(0.24), note: .upFrom(0.15), tone: .warn),
-                .init(kind: .carriedOver, measure: .count(3), note: .fromSprint(23), tone: .neutral),
-                .init(kind: .nextRelease, measure: .date(release?.target ?? now),
-                      note: .release(name: release?.name ?? "", status: release.map { $0.slip > .zero ? .atRisk : .onTrack } ?? .onTrack),
-                      tone: release.map { $0.slip > .zero ? .warn : .good } ?? .neutral),
-                leadTimeMetric(leadTime),
-            ],
+            metrics: metrics(items: items, release: milestones.first, leadTime: leadTime, now: now),
             items: items,
             milestones: milestones,
             dependencies: dependencies,
             leadTime: leadTime
         )
+    }
+
+    /// The headline figures, worked out from the lists.
+    static func metrics(items: [WorkItem], release: Milestone?, leadTime: LeadTimeHistory, now: Date) -> [DeliveryMetric] {
+        let total = items.compactMap(\.points).reduce(0, +)
+        let done = items.filter { $0.status == .done }.compactMap(\.points).reduce(0, +)
+        let blocked = items.filter(\.isBlocked)
+
+        return [
+            .init(kind: .sprintProgress, measure: .percent(total == 0 ? 0 : Double(done) / Double(total)),
+                  note: .pointsDone(done: done, total: total), tone: .neutral),
+            .init(kind: .blocked, measure: .count(blocked.count),
+                  note: blocked.first.flatMap { item in item.blocker.map { .blockedItem(key: item.key, age: $0.age) } } ?? .nothingBlocked,
+                  tone: blocked.isEmpty ? .good : .bad),
+            .init(kind: .unplannedWork, measure: .percent(0.24), note: .upFrom(0.15), tone: .warn),
+            .init(kind: .carriedOver, measure: .count(3), note: .fromSprint(23), tone: .neutral),
+            .init(kind: .nextRelease, measure: .date(release?.target ?? now),
+                  note: .release(name: release?.name ?? "", status: release.map { $0.slip > .zero ? .atRisk : .onTrack } ?? .onTrack),
+                  tone: release.map { $0.slip > .zero ? .warn : .good } ?? .neutral),
+            leadTimeMetric(leadTime),
+        ]
     }
 
     static func items(now: Date) -> [WorkItem] {

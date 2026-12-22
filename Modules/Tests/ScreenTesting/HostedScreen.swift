@@ -1,4 +1,5 @@
 import AppKit
+import EMCore
 import SwiftUI
 
 /// A real screen in a window that is never shown. Tests read it through its
@@ -66,6 +67,26 @@ public final class HostedScreen {
     public var spoken: String {
         elements.map { [$0.label, $0.value].filter { !$0.isEmpty }.joined(separator: ": ") }
             .filter { !$0.isEmpty }.joined(separator: "\n")
+    }
+
+    /// What VoiceOver says for each cell of the table row that starts with `title`,
+    /// leaving the title out. If several rows start that way, the first.
+    public func row(_ title: String, columns: Int) throws -> [String] {
+        let lines = spoken.components(separatedBy: "\n")
+        guard let start = lines.firstIndex(of: title) else {
+            throw NotFound(description: "No row \"\(title)\". The screen says:\n\(spoken)")
+        }
+        return Array(lines[(start + 1)...].prefix(columns - 1))
+    }
+
+    /// How VoiceOver says a status. A status in an ordinary tone is only its text.
+    public static func status(_ text: String, _ tone: Tone) -> String {
+        switch tone {
+        case .neutral: text
+        case .good: "Good, \(text)"
+        case .warn: "Needs attention, \(text)"
+        case .bad: "Urgent, \(text)"
+        }
     }
 
     // MARK: Waiting

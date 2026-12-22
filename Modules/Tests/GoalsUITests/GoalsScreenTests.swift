@@ -30,6 +30,8 @@ struct GoalsScreenTests {
         try await screen.waitFor(try #require(objectives.first).title)
         for objective in objectives { #expect(screen.spoken.contains(objective.title)) }
         #expect(screen.subtitle.contains(overview.period.text))
+        // Each one says which company objective it feeds, and what it is measured by.
+        #expect(screen.spoken.contains(String(localized: GoalsStrings.feeds(try #require(overview.companyObjectives.first).title))))
     }
 
     @Test func theHeadOfEngineeringSeesTheLadder() async throws {
@@ -40,6 +42,7 @@ struct GoalsScreenTests {
         for company in overview.companyObjectives {
             #expect(screen.spoken.contains(company.title))
             for objective in company.teamObjectives { #expect(screen.spoken.contains(objective.title)) }
+            #expect(!screen.spoken.contains(String(localized: GoalsStrings.feeds(company.title))))
         }
     }
 

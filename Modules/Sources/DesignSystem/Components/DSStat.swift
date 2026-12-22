@@ -45,6 +45,6 @@ public struct DSStat: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(spokenLabel)
-        .accessibilityValue(isLoading ? "" : caption)
+        .accessibilityValue(tone.spoken(caption))
     }
 }

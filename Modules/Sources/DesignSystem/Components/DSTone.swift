@@ -31,6 +31,12 @@ public enum DSTone {
         case .bad: DSStrings.statusBad
         }
     }
+
+    /// How VoiceOver reads `text` in this tone, such as "Urgent, 3 hours left".
+    func spoken(_ text: String) -> String {
+        guard let spokenPrefix, !text.isEmpty else { return text }
+        return String(localized: DSStrings.statusSpoken(String(localized: spokenPrefix), text))
+    }
 }
 
 /// A short status line: a symbol, then text, in the colour of its tone.
@@ -41,11 +47,6 @@ public struct DSStatusText: View {
     public init(_ text: String, tone: DSTone = .neutral) {
         self.text = text
         self.tone = tone
-    }
-
-    private var spokenText: String {
-        guard let prefix = tone.spokenPrefix else { return text }
-        return String(localized: DSStrings.statusSpoken(String(localized: prefix), text))
     }
 
     public var body: some View {
@@ -59,6 +60,6 @@ public struct DSStatusText: View {
         }
         .dsTextStyle(.callout, tone.textRole)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(spokenText)
+        .accessibilityLabel(tone.spoken(text))
     }
 }

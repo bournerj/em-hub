@@ -101,6 +101,9 @@ extension CostSeries {
         }
     }
 
+    /// The last bar is marked when it is a spike.
+    var endTone: DSTone { spikeDay == nil ? .neutral : .bad }
+
     /// The label under the last bar.
     var endLabel: String {
         if let spike = spikeDay { String(localized: FinanceStrings.chartSpikeTotal(spike.shortDateText, yesterday.text)) }

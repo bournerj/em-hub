@@ -1,3 +1,4 @@
+import EMCore
 import Foundation
 import Testing
 
@@ -73,5 +74,14 @@ struct SampleEngineeringRepositoryTests {
         await #expect(throws: EngineeringRepositoryError.notFound) {
             try await repository.repository(id: "missing")
         }
+    }
+}
+
+struct FlakyToneTests {
+    @Test func manyFlakyTestsNeedAttention() {
+        let overview = SampleEngineeringData.overview(now: .now)
+        func tone(_ id: String) -> Tone? { overview.repositories.first { $0.id == id }?.flakyTone }
+        #expect(tone("checkout-web") == .warn)
+        #expect(tone("payments-api") == .neutral)
     }
 }

@@ -76,3 +76,10 @@ struct FinanceStringsTests {
         for kind in RecordMetricKind.allCases { #expect(!String(localized: kind.title).contains("metric.")) }
     }
 }
+
+struct ChartToneTests {
+    @Test func onlyASpikeMarksTheLastBar() {
+        #expect(CostSeries(firstDay: .now, costs: [100, 100, 100, 400]).endTone == .bad)
+        #expect(CostSeries(firstDay: .now, costs: [100, 100, 100, 100]).endTone == .neutral)
+    }
+}

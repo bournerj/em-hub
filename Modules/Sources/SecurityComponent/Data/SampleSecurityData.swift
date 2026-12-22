@@ -21,32 +21,39 @@ enum SampleSecurityData {
         let vulnerabilities = vulnerabilities(now: now)
         let expiring = expiring()
         let tasks = tasks(now: now)
-        let accessReviews = tasks.filter { $0.id == "access-database" }
-        let audit = tasks.first { $0.id == "audit" }
-        let high = vulnerabilities.filter { $0.severity == .high }
-        let late = high.filter(\.isPastFixDate).count
-        let critical = vulnerabilities.filter { $0.severity == .critical }.count
-        let soonest = expiring.map(\.expiresIn).min()
-
         return SecurityOverview(
-            metrics: [
-                .init(kind: .criticalVulnerabilities, measure: .count(critical),
-                      note: critical == 0 ? .noneOpen : .pastFixDate(vulnerabilities.filter { $0.severity == .critical && $0.isPastFixDate }.count),
-                      tone: critical == 0 ? .good : .bad),
-                .init(kind: .highVulnerabilities, measure: .count(high.count),
-                      note: late == 0 ? .noneOpen : .pastFixDate(late),
-                      tone: late > 0 ? .bad : .neutral),
-                .init(kind: .expiringIn30Days, measure: .count(expiring.count),
-                      note: soonest.map { .nextIn($0) } ?? .noneOpen,
-                      tone: expiring.isEmpty ? .good : .warn),
-                .init(kind: .accessReviewsDue, measure: .count(accessReviews.count),
-                      note: accessReviews.first.map { .dueBy($0.due) } ?? .noneOpen, tone: .neutral),
-                .init(kind: .nextAudit, measure: .date(audit?.due ?? now), note: .framework("PCI DSS"), tone: .neutral),
-            ],
+            metrics: metrics(vulnerabilities: vulnerabilities, expiring: expiring, tasks: tasks, now: now),
             vulnerabilities: vulnerabilities,
             expiring: expiring,
             tasks: tasks
         )
+    }
+
+    /// The headline figures, worked out from the lists.
+    static func metrics(
+        vulnerabilities: [Vulnerability], expiring: [ExpiringItem], tasks: [ComplianceTask], now: Date
+    ) -> [SecurityMetric] {
+        let accessReviews = tasks.filter { $0.id == "access-database" }
+        let audit = tasks.first { $0.id == "audit" }
+        let high = vulnerabilities.filter { $0.severity == .high }
+        let late = high.filter(\.isPastFixDate).count
+        let critical = vulnerabilities.filter { $0.severity == .critical }
+        let soonest = expiring.map(\.expiresIn).min()
+
+        return [
+            .init(kind: .criticalVulnerabilities, measure: .count(critical.count),
+                  note: critical.isEmpty ? .noneOpen : .pastFixDate(critical.filter(\.isPastFixDate).count),
+                  tone: critical.isEmpty ? .good : .bad),
+            .init(kind: .highVulnerabilities, measure: .count(high.count),
+                  note: late == 0 ? .noneOpen : .pastFixDate(late),
+                  tone: late > 0 ? .bad : .neutral),
+            .init(kind: .expiringIn30Days, measure: .count(expiring.count),
+                  note: soonest.map { .nextIn($0) } ?? .noneOpen,
+                  tone: expiring.isEmpty ? .good : .warn),
+            .init(kind: .accessReviewsDue, measure: .count(accessReviews.count),
+                  note: accessReviews.first.map { .dueBy($0.due) } ?? .noneOpen, tone: .neutral),
+            .init(kind: .nextAudit, measure: .date(audit?.due ?? now), note: .framework("PCI DSS"), tone: .neutral),
+        ]
     }
 
     static func vulnerabilities(now: Date) -> [Vulnerability] {

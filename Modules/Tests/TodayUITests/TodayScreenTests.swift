@@ -1,3 +1,4 @@
+import EMCore
 import LocalStore
 import ScreenTesting
 import SwiftUI
@@ -175,6 +176,21 @@ struct TodayScreenTests {
     }
 
     // MARK: Head of Engineering
+
+    @Test func theHeadsTableSaysWhichTeamsNeedAttention() async throws {
+        let teams = try await morgan.loadTodayRollup().teams
+        #expect(Set(teams.map(\.slaTone)).count > 1)
+        let screen = headScreen()
+        try await screen.waitFor(try #require(teams.first).team)
+        for team in teams {
+            #expect(try screen.row(team.team, columns: 6).dropLast() == [
+                HostedScreen.status(team.delivery.text, team.delivery.tone),
+                HostedScreen.status(team.serviceSla.formatted(.percent.precision(.fractionLength(0))), team.slaTone),
+                HostedScreen.status(team.securityOverdue.formatted(), team.securityTone),
+                HostedScreen.status(team.spend.text, team.spend.tone),
+            ])
+        }
+    }
 
     @Test func theHeadSeesItemsAndEveryTeam() async throws {
         let rollup = try await morgan.loadTodayRollup()

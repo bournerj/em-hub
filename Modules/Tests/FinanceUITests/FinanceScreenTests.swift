@@ -1,3 +1,4 @@
+import EMCore
 import FinanceComponent
 import LocalStore
 import ScreenTesting
@@ -24,6 +25,23 @@ private struct Flaky: LoadFinance, LoadFinanceRollup, LoadServiceRecord {
         if first.shouldFail() { throw .unavailable }
         return try await real.loadServiceRecord(id: id)
     }
+}
+
+private struct Fixed: LoadServiceRecord {
+    let record: ServiceRecord
+
+    static func record(hasDrivers: Bool, hasEvents: Bool) -> ServiceRecord {
+        ServiceRecord(
+            id: "s", name: "s", team: "Payments", metrics: [], series: CostSeries(firstDay: .now, costs: [100, 100]),
+            drivers: hasDrivers ? [
+                CostDriver(id: "steady", resource: "Storage", average: Money(100), yesterday: Money(100)),
+                CostDriver(id: "spiked", resource: "Compute", average: Money(100), yesterday: Money(400)),
+            ] : [],
+            events: hasEvents ? [CostEvent(id: "e", time: .now, text: "Backfill started")] : []
+        )
+    }
+
+    func callAsFunction(id: String) async throws(FinanceError) -> ServiceRecord { record }
 }
 
 /// The screens as they are drawn, with the component's own made-up data.
@@ -109,5 +127,46 @@ struct FinanceScreenTests {
         })
         try await screen.waitFor(String(localized: FinanceStrings.recordGone))
         #expect(!screen.spoken.contains("Try again"))
+    }
+
+    @Test func servicesAndLicencesSayWhichNeedAttention() async throws {
+        let overview = try await component.loadFinance()
+        #expect(Set(overview.services.map(\.tone)).count > 1 && Set(overview.licences.map(\.tone)).count > 1)
+        let screen = HostedScreen(assembler.makeFinanceScreen())
+        try await screen.waitFor(try #require(overview.services.first).name)
+        for service in overview.services {
+            #expect(try screen.row(service.name, columns: 4)[1] == HostedScreen.status(service.yesterday.text, service.tone))
+        }
+        for licence in overview.licences {
+            #expect(try screen.row(licence.product, columns: 3).last == HostedScreen.status(licence.renews.shortDateText, licence.tone))
+        }
+    }
+
+    @Test func theRollupSaysHowBadEachSpikeIs() async throws {
+        let spikes = try await component.loadFinanceRollup().spikes
+        let screen = HostedScreen(NavigationStack { assembler.makeFinanceRollupScreen() })
+        try await screen.waitFor(try #require(spikes.first).title)
+        #expect(try screen.row(spikes[0].title, columns: 4) == ["Payments", "Urgent, +155%", "Urgent, Not yet"])
+        #expect(try screen.row(spikes[1].title, columns: 4) == ["Data", "+60%", "Backfill"])
+    }
+
+    /// What drove a spike, and what happened around it, show together or not at all.
+    @Test(arguments: [(true, false), (false, true), (false, false)])
+    func aRecordExplainsASpikeWithWhateverIsKnown(hasDrivers: Bool, hasEvents: Bool) async throws {
+        let record = Fixed.record(hasDrivers: hasDrivers, hasEvents: hasEvents)
+        let screen = HostedScreen(NavigationStack {
+            ServiceRecordScreen(
+                viewModel: RealServiceRecordViewModel(id: "s", loadServiceRecord: Fixed(record: record)),
+                route: ServiceRoute(id: "s", name: "s")
+            )
+        })
+        try await screen.waitFor(record.series.recordTitle)
+        #expect(screen.spoken.contains(String(localized: FinanceStrings.sectionDrivers)) == (hasDrivers || hasEvents))
+        if hasDrivers {
+            for driver in record.drivers {
+                #expect(try screen.row(driver.resource, columns: 3).last == HostedScreen.status(driver.yesterday.text, driver.tone))
+            }
+        }
+        if hasEvents { #expect(screen.spoken.contains("Backfill started")) }
     }
 }

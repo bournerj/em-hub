@@ -46,3 +46,25 @@ struct AuditEntryTests {
         #expect(team.expiringTone == .neutral)
     }
 }
+
+struct SecurityRollupFigureTests {
+    private func figures(pastFixDate: Int, audits: [AuditEntry] = []) -> [SecurityRollupFigureKind: SecurityRollupFigure] {
+        let team = TeamExposure(team: "Data", high: 1, medium: 1, pastFixDate: pastFixDate, expiringIn30Days: 0)
+        let figures = SampleSecurityRollupData.figures(teams: [team], audits: audits, now: .distantPast)
+        return Dictionary(uniqueKeysWithValues: figures.map { ($0.kind, $0) })
+    }
+
+    @Test func aMissedFixDateIsUrgentAndNoneIsGood() {
+        #expect(figures(pastFixDate: 1)[.pastFixDate]?.tone == .bad)
+        #expect(figures(pastFixDate: 0)[.pastFixDate]?.tone == .good)
+    }
+
+    @Test func theNextAuditIsTheAuditAndNotAReview() {
+        let audits = SampleSecurityRollupData.rollup(now: .now).audits
+        #expect(figures(pastFixDate: 0, audits: audits)[.nextAudit]?.measure == .date(audits.first { $0.id == "audit" }!.due))
+    }
+
+    @Test func somethingExpiringNeedsAttention() {
+        #expect(TeamExposure(team: "t", high: 0, medium: 0, pastFixDate: 0, expiringIn30Days: 1).expiringTone == .warn)
+    }
+}

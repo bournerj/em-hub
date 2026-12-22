@@ -1,3 +1,4 @@
+import EMCore
 import ScreenTesting
 import SecurityComponent
 import SwiftUI
@@ -76,5 +77,31 @@ struct SecurityScreenTests {
         try await screen.dragPanelShut()
         try await screen.waitUntilGone(vulnerability.summary)
         try await screen.waitUntil("nothing is selected") { try !screen.control(vulnerability.title).isSelected }
+    }
+
+    @Test func theRollupSaysWhatIsLateOrDueSoon() async throws {
+        let rollup = try await component.loadSecurityRollup()
+        #expect(Set(rollup.teams.map(\.pastFixTone)).count > 1 && Set(rollup.audits.map(\.tone)).count > 1)
+        let screen = HostedScreen(NavigationStack { assembler.makeSecurityRollupScreen() })
+        try await screen.waitFor(try #require(rollup.teams.first).team)
+        for team in rollup.teams {
+            #expect(try screen.row(team.team, columns: 5).suffix(2) == [
+                HostedScreen.status(team.pastFixDate.formatted(), team.pastFixTone),
+                HostedScreen.status(team.expiringIn30Days.formatted(), team.expiringTone),
+            ])
+        }
+        for audit in rollup.audits {
+            #expect(try screen.row(audit.title, columns: 3).last == HostedScreen.status(audit.due.shortDateText, audit.tone))
+        }
+    }
+
+    @Test func eachTaskSaysWhetherItIsDueSoon() async throws {
+        let tasks = try await component.loadSecurity().tasks
+        #expect(Set(tasks.map(\.tone)).count > 1)
+        let screen = HostedScreen(NavigationStack { assembler.makeSecurityScreen() })
+        try await screen.waitFor(try #require(tasks.first).title)
+        for task in tasks {
+            #expect(try screen.row(task.title, columns: 2) == [HostedScreen.status(task.dueText, task.tone)])
+        }
     }
 }

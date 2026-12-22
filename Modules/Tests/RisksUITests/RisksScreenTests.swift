@@ -1,3 +1,4 @@
+import EMCore
 import AppKit
 import RisksComponent
 import ScreenTesting
@@ -126,5 +127,32 @@ struct RisksScreenTests {
         try await screen.press(risks[1].title)
         try await screen.waitFor(risks[1].summary)
         try await screen.waitUntil("the field is empty") { typed() == "" }
+    }
+
+    @Test func eachRoleIsToldWhoseRisksTheseAre() async throws {
+        let team = screen(manager), shared = screen(head)
+        try await team.waitUntil("it is about the team") { team.subtitle == String(localized: RisksStrings.subtitleTeam) }
+        try await shared.waitUntil("it is about what is shared") { shared.subtitle == String(localized: RisksStrings.subtitleShared) }
+    }
+
+    @Test func onlyTheChosenRiskIsSelected() async throws {
+        for component in [manager, head] {
+            let risks = try await component.loadRisks().risks
+            let screen = screen(component)
+            try await screen.press(risks[0].title)
+            try await screen.waitFor(risks[0].summary)
+            let selected = try risks.map { try screen.control($0.title).isSelected }
+            #expect(selected == risks.map { $0.id == risks[0].id })
+        }
+    }
+
+    @Test func eachRiskSaysHowHighItIs() async throws {
+        let risks = try await manager.loadRisks().risks
+        #expect(Set(risks.map(\.level.tone)).count > 1)
+        let screen = screen(manager)
+        try await screen.waitFor(try #require(risks.first).title)
+        for risk in risks {
+            #expect(try screen.row(risk.title, columns: 5).first == HostedScreen.status(risk.level.text, risk.level.tone))
+        }
     }
 }

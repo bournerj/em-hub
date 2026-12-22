@@ -48,7 +48,7 @@ struct ServiceRecordScreen<ViewModel: ServiceRecordViewModel>: View {
                 values: record.series.values,
                 startLabel: record.series.firstDay.shortDateText,
                 endLabel: record.series.recordEndLabel,
-                endTone: record.series.spikeDay == nil ? .neutral : .bad,
+                endTone: record.series.endTone,
                 summary: record.series.summary
             )
             if !record.drivers.isEmpty || !record.events.isEmpty {

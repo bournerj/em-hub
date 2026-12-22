@@ -1,3 +1,4 @@
+import EMCore
 import Foundation
 import LocalStore
 import Synchronization
@@ -156,5 +157,16 @@ struct SampleTodayRepositoryTests {
         await #expect(throws: TodayRepositoryError.notFound) {
             try await repository.escalate(itemID: "missing", note: "")
         }
+    }
+}
+
+struct SampleTodayStatsTests {
+    private func tone(_ area: Area, _ team: String) -> Tone? { SampleTodayData.stats(for: team).first { $0.area == area }?.tone }
+
+    @Test func tonesFollowTheFigures() {
+        // An SLA due today is urgent; a certificate with under two weeks left, or spend up 10%, needs attention.
+        #expect(tone(.service, "Identity") == .bad && tone(.service, "Data") == .good)
+        #expect(tone(.security, "Mobile") == .warn && tone(.security, "Data") == .neutral)
+        #expect(tone(.finance, "Mobile") == .warn && tone(.finance, "Data") == .neutral)
     }
 }

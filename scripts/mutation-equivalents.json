@@ -1,0 +1,8 @@
+[
+  {
+    "file": "Modules/Sources/DesignSystem/Components/DSSidebarPinning.swift",
+    "code": "super.viewDidMoveToWindow()",
+    "change": "removed: super.viewDidMoveToWindow()",
+    "why": "AppKit's own version of this method does nothing. The call is there only by convention."
+  }
+]

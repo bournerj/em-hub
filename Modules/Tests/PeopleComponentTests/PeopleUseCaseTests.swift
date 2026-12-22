@@ -173,3 +173,48 @@ struct PeopleTeamTests {
         #expect(offers == rollup.candidatesAtOffer)
     }
 }
+
+struct PeopleFigureTests {
+    private func figure(_ kind: PeopleMetricKind, team: String) -> PeopleFigure<PeopleMetricKind> {
+        SamplePeopleData.overview(now: december17, team: team).metrics.first { $0.kind == kind }!
+    }
+
+    private func person(_ id: String) -> Person { SamplePeopleData.people(now: december17).first { $0.id == id }! }
+    private func note(_ kind: PersonMetricKind, _ person: Person) -> PeopleNote? { person.metrics.first { $0.kind == kind }?.note }
+
+    @Test func aReviewToWriteNeedsAttentionAndNoneIsGood() {
+        #expect(figure(.reviewsDue, team: "Payments").tone == .warn)
+        #expect(figure(.reviewsDue, team: "Data").tone == .good)
+    }
+
+    @Test func onlyATeamThatDependsOnOnePersonSaysWhatFor() {
+        #expect(figure(.singlePointsOfKnowledge, team: "Identity").note == .knowledgeAreas(["Token signing"]))
+        #expect(figure(.singlePointsOfKnowledge, team: "Data").note == PeopleNote.none)
+    }
+
+    @Test func onlyPeopleWithLeaveHaveDaysBooked() {
+        #expect(person("aisha").leaveDaysBooked == 4 && note(.leaveLeft, person("aisha")) == .leaveBooked(days: 4))
+        #expect(person("mei").leaveDaysBooked == 0 && note(.leaveLeft, person("mei")) == .noLeaveBooked)
+    }
+
+    @Test func onlyTheNamedSuccessorIsShownAsOne() {
+        for someone in SamplePeopleData.people(now: december17) where someone.team == "Mobile" {
+            #expect(someone.succession == (someone.name == "Freya Lund" ? .successor(forRole: "iOS technical lead") : .notNamed))
+        }
+    }
+
+    @Test func aSuccessorWhoIsNotReadyIsStillAGap() {
+        #expect(SuccessionRole(id: "a", role: "r", successor: "Hana Sato", readiness: .gap).isGap)
+        #expect(SuccessionRole(id: "b", role: "r", successor: nil, readiness: .ready(months: 1...2)).isGap)
+        #expect(!SuccessionRole(id: "c", role: "r", successor: "Hana Sato", readiness: .ready(months: 1...2)).isGap)
+    }
+
+    @Test func workNeedsAttentionFromTheThirdDayOfWaiting() {
+        func tone(days: Int) -> Tone { CurrentWork(id: "w", title: "t", status: .waiting(.seconds(days * 86400))).tone }
+        #expect(tone(days: 2) == .neutral && tone(days: 3) == .warn && tone(days: 4) == .warn)
+    }
+
+    @Test func aRecordSaysWhenAOneToOneIsOverdue() {
+        #expect(person("leo").oneToOneTone == .warn && person("tom").oneToOneTone == .neutral)
+    }
+}

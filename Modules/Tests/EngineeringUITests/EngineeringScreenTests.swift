@@ -1,3 +1,4 @@
+import EMCore
 import EngineeringComponent
 import ScreenTesting
 import SwiftUI
@@ -23,6 +24,23 @@ private struct Flaky: LoadEngineering, LoadEngineeringRollup, LoadRepository {
         if first.shouldFail() { throw .unavailable }
         return try await real.loadRepository(id: id)
     }
+}
+
+/// One repository in whatever state a test needs.
+private struct Fixed: LoadRepository {
+    static let health: [HealthFinding] = [.vulnerability("HTTP library", fixIn: .seconds(2 * 86400)), .knownBy(["Aisha K."])]
+    let detail: RepositoryDetail
+
+    static func repository(waiting: Duration, flaky: Int, before: Int, passed: Bool) -> RepositoryDetail {
+        RepositoryDetail(
+            id: "r", name: "r", ownerTeam: "Payments", mainBuild: .passing, openPullRequests: 1, flakyTestCount: flaky,
+            flakyTestsBefore: before, deploysPerDay: 1, lastDeploy: .now, highVulnerabilities: 0, vulnerabilityFixIn: nil,
+            pullRequests: [PullRequest(id: "p", repository: "r", title: "A pull request", author: "Leo M.", waiting: waiting)],
+            recentBuilds: [BuildRun(id: "b", commit: "A commit", passed: passed, finishedAt: .now)], flakyTests: [], health: health
+        )
+    }
+
+    func callAsFunction(id: String) async throws(EngineeringError) -> RepositoryDetail { detail }
 }
 
 /// The screens as they are drawn, with the component's own made-up data.
@@ -103,5 +121,52 @@ struct EngineeringScreenTests {
         })
         try await screen.waitFor(String(localized: EngineeringStrings.repositoryGone))
         #expect(!screen.spoken.contains("Try again"))
+    }
+
+    @Test func theRollupSaysWhichFiguresNeedAttention() async throws {
+        let teams = try await component.loadEngineeringRollup().teams
+        #expect(teams.flatMap(\.metrics).contains { $0.tone != .neutral })
+        let screen = HostedScreen(NavigationStack { assembler.makeEngineeringRollupScreen() })
+        try await screen.waitFor(try #require(teams.first).team)
+        for team in teams {
+            #expect(try screen.row(team.team, columns: 6) == team.metrics.map { HostedScreen.status($0.text, $0.tone) })
+        }
+    }
+
+    private func screen(of repository: RepositoryDetail) async throws -> HostedScreen {
+        let screen = HostedScreen(NavigationStack {
+            RepositoryScreen(
+                viewModel: RealRepositoryViewModel(id: repository.id, loadRepository: Fixed(detail: repository)),
+                route: RepositoryRoute(id: repository.id, name: repository.name)
+            )
+        })
+        try await screen.waitFor(String(localized: EngineeringStrings.statFlakyTests))
+        return screen
+    }
+
+    @Test func aRepositoryInTroubleSaysWhy() async throws {
+        let repository = Fixed.repository(waiting: .seconds(3 * 86400), flaky: 11, before: 6, passed: false)
+        let screen = try await screen(of: repository)
+        #expect(screen.spoken.contains(HostedScreen.status(String(localized: EngineeringStrings.noteWaitingOverTarget(1)), .warn)))
+        #expect(screen.spoken.contains(HostedScreen.status(String(localized: EngineeringStrings.noteFlakyUpFrom(6)), .warn)))
+        #expect(try screen.row("A pull request", columns: 3).last == HostedScreen.status("3 days", .warn))
+        #expect(try screen.row("A commit", columns: 3).first == HostedScreen.status(String(localized: EngineeringStrings.buildFailed), .bad))
+    }
+
+    @Test func aHealthyRepositoryHasNothingToAdd() async throws {
+        let repository = Fixed.repository(waiting: .seconds(4 * 3600), flaky: 2, before: 2, passed: true)
+        let screen = try await screen(of: repository)
+        for stat in ["\(String(localized: EngineeringStrings.statOpenPullRequests)), 1", "\(String(localized: EngineeringStrings.statFlakyTests)), 2"] {
+            #expect(screen.spoken.components(separatedBy: "\n").contains(stat))
+        }
+        #expect(try screen.row("A pull request", columns: 3).last == "4 hours")
+        #expect(try screen.row("A commit", columns: 3).first == HostedScreen.status(String(localized: EngineeringStrings.buildPassed), .good))
+    }
+
+    @Test func healthFindingsSayWhichNeedAttention() async throws {
+        let screen = try await screen(of: Fixed.repository(waiting: .zero, flaky: 0, before: 0, passed: true))
+        for finding in Fixed.health {
+            #expect(try screen.row(finding.item, columns: 2) == [HostedScreen.status(finding.status, finding.tone)])
+        }
     }
 }

@@ -49,7 +49,7 @@ struct FinanceScreen<ViewModel: FinanceViewModel>: View {
                 values: overview.series.values,
                 startLabel: overview.series.firstDay.shortDateText,
                 endLabel: overview.series.endLabel,
-                endTone: overview.series.spikeDay == nil ? .neutral : .bad,
+                endTone: overview.series.endTone,
                 summary: overview.series.summary
             )
             if let trend = overview.trend, trend.months.count > 1 {

@@ -1,9 +1,0 @@
-# Mutation testing for one module's tests. Run through scripts/mutation-test.sh.
-executable: /usr/bin/swift
-arguments:
-- test
-- --filter
-- SessionComponentTests
-exclude: []
-excludeCalls: []
-coverageThreshold: 0

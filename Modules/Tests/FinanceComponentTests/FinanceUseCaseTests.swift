@@ -100,3 +100,13 @@ struct SampleFinanceDataTests {
         #expect(Licence(id: "l", product: "p", yearly: Money(1), renews: .now, renewsIn: .seconds(5 * 86400)).tone == .warn)
     }
 }
+
+struct SampleServiceRecordTests {
+    @Test func openingAServiceGivesThatServiceOrNothing() async throws {
+        let repository = SampleFinanceRepository(delay: .zero, now: { .now })
+        for service in try await repository.overview().services {
+            #expect(try await repository.serviceRecord(id: service.id).id == service.id)
+        }
+        await #expect(throws: FinanceRepositoryError.notFound) { try await repository.serviceRecord(id: "nope") }
+    }
+}

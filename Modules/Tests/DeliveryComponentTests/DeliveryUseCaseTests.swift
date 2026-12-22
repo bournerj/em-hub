@@ -80,3 +80,35 @@ struct DependencyTests {
         #expect(Dependency(id: "a", key: nil, title: "t", waitingOn: "w", age: .seconds(2 * 86400)).tone == .warn)
     }
 }
+
+struct DeliveryFigureTests {
+    private func metrics(items: [WorkItem] = [], release: Milestone? = nil) -> [DeliveryMetricKind: DeliveryMetric] {
+        let leadTime = LeadTimeHistory(firstWeek: december17, medianDays: [])
+        let metrics = SampleDeliveryData.metrics(items: items, release: release, leadTime: leadTime, now: december17)
+        return Dictionary(uniqueKeysWithValues: metrics.map { ($0.kind, $0) })
+    }
+
+    private func release(slipDays: Int) -> Milestone {
+        Milestone(
+            id: "m", name: "Checkout", target: december17, forecast: december17.addingTimeInterval(Double(slipDays) * 86400),
+            targetIn: .seconds(20 * 86400)
+        )
+    }
+
+    @Test func aSprintWithNoPointsIsNotStarted() {
+        #expect(metrics()[.sprintProgress]?.measure == .percent(0))
+        #expect(metrics()[.blocked]?.tone == .good)
+    }
+
+    @Test func aReleaseIsAtRiskOnlyOnceItSlips() {
+        let late = metrics(release: release(slipDays: 5))[.nextRelease]
+        #expect(late?.note == .release(name: "Checkout", status: .atRisk) && late?.tone == .warn)
+        let onTime = metrics(release: release(slipDays: 0))[.nextRelease]
+        #expect(onTime?.note == .release(name: "Checkout", status: .onTrack) && onTime?.tone == .good)
+        #expect(metrics()[.nextRelease]?.tone == .neutral)
+    }
+
+    @Test func noWeeksOfLeadTimeHaveNoAverage() {
+        #expect(LeadTimeHistory(firstWeek: december17, medianDays: []).recent == nil)
+    }
+}

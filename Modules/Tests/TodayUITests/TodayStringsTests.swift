@@ -33,3 +33,13 @@ struct TodayStringsTests {
         }
     }
 }
+
+struct HeadItemTeamsTests {
+    @Test func anItemForNoTeamInParticularIsForAllOfThem() {
+        func teams(_ teams: [String]) -> String {
+            HeadItem(id: "h", level: .incident, title: "t", teams: teams, detail: "", escalatedBy: nil, waiting: .zero).teamsText
+        }
+        #expect(teams([]) == String(localized: TodayStrings.headAllTeams))
+        #expect(teams(["Data", "Mobile"]) == "Data and Mobile")
+    }
+}

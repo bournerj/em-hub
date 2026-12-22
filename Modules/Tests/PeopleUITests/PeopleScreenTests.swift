@@ -1,3 +1,4 @@
+import EMCore
 import PeopleComponent
 import ScreenTesting
 import SwiftUI
@@ -121,5 +122,39 @@ struct PeopleScreenTests {
         })
         try await screen.waitFor(String(localized: PeopleStrings.recordGone))
         #expect(!screen.spoken.contains("Try again"))
+    }
+
+    @Test func theListSaysWhoIsOverdueAOneToOne() async throws {
+        let people = try await component.loadPeople().people
+        #expect(Set(people.map(\.oneToOneTone)).count > 1)
+        let screen = HostedScreen(assembler.makePeopleScreen())
+        try await screen.waitFor(try #require(people.first).name)
+        for person in people {
+            #expect(try screen.row(person.name, columns: 6)[3] == HostedScreen.status(person.lastOneToOne.shortDateText, person.oneToOneTone))
+        }
+    }
+
+    @Test func aRecordSaysWhichGoalsAndWorkNeedAttention() async throws {
+        let leo = try await component.loadPerson(id: "leo")
+        #expect(Set(leo.growthPlan.map(\.tone)).count > 1 && Set(leo.work.map(\.tone)).count > 1)
+        let screen = HostedScreen(assembler.makePeopleScreen())
+        try await screen.press(leo.name)
+        try await screen.waitFor(leo.panelTitle)
+        for goal in leo.growthPlan {
+            #expect(try screen.row(goal.title, columns: 3).last == HostedScreen.status(goal.status.text, goal.tone))
+        }
+        for item in leo.work {
+            #expect(try screen.row(item.title, columns: 2) == [HostedScreen.status(item.statusText, item.tone)])
+        }
+    }
+
+    @Test func theRollupSaysWhichTeamsAreShortOfPeople() async throws {
+        let teams = try await head.loadPeopleRollup().teams
+        #expect(Set(teams.map(\.capacityTone)).count > 1)
+        let screen = HostedScreen(NavigationStack { PeopleUIAssembler(peopleComponentAssembler: head).makePeopleRollupScreen() })
+        try await screen.waitFor(try #require(teams.first).team)
+        for team in teams {
+            #expect(try screen.row(team.team, columns: 5).last == HostedScreen.status(team.capacityText, team.capacityTone))
+        }
     }
 }

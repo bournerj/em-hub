@@ -36,4 +36,32 @@ struct LocalDatabaseFailureTests {
         let row = try #require(try await LocalDatabase().query("SELECT NULL AS a, 1 AS b").first)
         #expect(!row.bool("a") && row.bool("b") && !row.bool("nowhere"))
     }
+
+    /// A statement left open stops SQLite closing the file, and then resetting the
+    /// app would delete a file that is still in use.
+    @Test func aStatementThatCannotBeFilledInDoesNotKeepTheFileOpen() async throws {
+        let name = "em-hub-\(UUID().uuidString)"
+        let folder = FileManager.default.temporaryDirectory.appending(path: name, directoryHint: .isDirectory)
+        defer { try? FileManager.default.removeItem(at: folder) }
+
+        /// Whether this process has any file in the folder open.
+        func isOpen() -> Bool {
+            (0..<getdtablesize()).contains { descriptor in
+                var path = [CChar](repeating: 0, count: Int(MAXPATHLEN))
+                guard fcntl(descriptor, F_GETPATH, &path) != -1 else { return false }
+                return path.withUnsafeBufferPointer { String(cString: $0.baseAddress!) }.contains(name)
+            }
+        }
+
+        func useAndLetGo() async throws {
+            let database = try LocalDatabase(url: folder.appending(path: "db.sqlite"))
+            try await database.execute("CREATE TABLE t (a TEXT)")
+            await #expect(throws: LocalStoreError.self) {
+                try await database.execute("INSERT INTO t VALUES (?)", [.text("one"), .text("one too many")])
+            }
+            #expect(isOpen())
+        }
+        try await useAndLetGo()
+        #expect(!isOpen())
+    }
 }

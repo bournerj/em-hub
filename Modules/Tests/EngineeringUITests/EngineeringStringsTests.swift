@@ -49,3 +49,13 @@ private extension Duration {
     static func hours(_ n: Int) -> Duration { .seconds(n * 3600) }
     static func days(_ n: Int) -> Duration { .seconds(n * 86400) }
 }
+
+struct RateTests {
+    /// A figure has its unit; inside a note such as "Up from 3.1" it doesn't.
+    @Test func ratesOnlyShowTheirUnitOutsideANote() {
+        #expect(Measure.perDay(4.2).text() == String(localized: EngineeringStrings.unitPerDay("4.2")))
+        #expect(Measure.perDay(4.2).noteText == "4.2")
+        #expect(Measure.perWeek(3.1).text() == String(localized: EngineeringStrings.unitPerWeek("3.1")))
+        #expect(Measure.perWeek(3.1).noteText == "3.1")
+    }
+}

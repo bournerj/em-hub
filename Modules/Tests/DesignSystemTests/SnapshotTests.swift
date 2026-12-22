@@ -130,4 +130,33 @@ struct ComponentSnapshotTests {
             DSMessage("Something went wrong.") { DSButton("Try again", kind: .secondary, action: {}) }
         })
     }
+
+    @Test func boardCards() {
+        assertAppearances(of: VStack {
+            DSBoardCard("Export refunds") {}
+            DSBoardCard("Export refunds", isSelected: true) {}
+            DSBoardCard("Export refunds", tone: .bad) {}
+            DSBoardCard("Export refunds", tone: .bad, isSelected: true) {}
+        }, width: 170)
+    }
+
+    @Test func tableLinks() {
+        assertAppearances(of: VStack(alignment: .leading) {
+            DSTableLink("Ledger migration") {}
+            DSTableLink("Ledger migration", isSelected: true) {}
+        }, width: 150)
+    }
+
+    @Test func roadmap() {
+        func bar(_ id: String, _ title: String, _ start: Double, _ end: Double, _ tone: DSTone) -> DSRoadmapBar {
+            DSRoadmapBar(id: id, title: title, spoken: title, start: start, end: end, tone: tone)
+        }
+        assertAppearances(of: DSRoadmap(
+            months: [DSRoadmapMonth(id: 0, label: "Dec", position: 0), DSRoadmapMonth(id: 1, label: "Jan", position: 0.5)],
+            lanes: [
+                DSRoadmapLane(id: "a", label: "Data", bars: [bar("a", "Reporting rebuild", 0, 0.9, .neutral)]),
+                DSRoadmapLane(id: "b", label: "Identity", bars: [bar("b", "Passkeys, 2 weeks late", 0.1, 1, .warn)]),
+            ]
+        ), width: 420)
+    }
 }

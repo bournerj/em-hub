@@ -22,6 +22,13 @@ private struct Refuses: SignIn {
     func callAsFunction(accountID: String) async throws(SessionError) -> Viewer { throw .unavailable }
 }
 
+private struct NeverAnswers: SignIn {
+    func callAsFunction(accountID: String) async throws(SessionError) -> Viewer {
+        try? await Task.sleep(for: .seconds(60))
+        throw .unavailable
+    }
+}
+
 @Observable
 private final class Chosen {
     var area: Area? = .today
@@ -107,5 +114,29 @@ struct NavigationScreenTests {
 
         try await screen.press(String(localized: NavigationStrings.switchAccount))
         #expect(chosen.switches == 1)
+    }
+
+    @Test func onlyTodayHasACount() async throws {
+        let viewer = try await session.signIn(accountID: "sam")
+        let screen = HostedScreen(NavigationSplitView {
+            NavigationUIAssembler().makeSidebar(
+                selection: .constant(.today), viewer: viewer, todayCount: 7, onSwitchAccount: {}
+            )
+        } detail: { EmptyView() })
+        try await screen.waitFor("7")
+        let lines = screen.spoken.components(separatedBy: "\n")
+        #expect(lines.filter { $0.contains("7") }.count == 1, "\(lines)")
+        let count = try #require(lines.firstIndex { $0.contains("7") })
+        let next = try #require(lines.firstIndex { $0.contains(String(localized: Area.myActions.title)) })
+        #expect(count < next)
+    }
+
+    @Test func onlyTheAccountSigningInShowsASpinner() async throws {
+        let screen = signInScreen(signIn: NeverAnswers())
+        try await screen.waitFor("Sam Okafor")
+        #expect(screen.views(NSProgressIndicator.self).isEmpty)
+        try await screen.press("Ines Rao")
+        try await screen.waitUntil("it is signing in") { !screen.views(NSProgressIndicator.self).isEmpty }
+        #expect(screen.views(NSProgressIndicator.self).count == 1)
     }
 }

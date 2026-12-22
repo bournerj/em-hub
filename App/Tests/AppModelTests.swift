@@ -2,6 +2,7 @@ import Foundation
 import LocalStore
 import SessionComponent
 import Testing
+import TodayComponent
 
 /// Starting up, signing in and out, and resetting. Each test has its own
 /// database file, never the app's.
@@ -92,5 +93,19 @@ final class AppModelTests {
         try await LocalDatabase(url: file).execute("DROP TABLE accounts")
         await model.signedIn(sam)
         #expect(viewer(model) == sam)
+    }
+
+    @Test func anEscalationNamesThePersonTheManagerReportsTo() async throws {
+        let model = AppModel(databaseURL: file)
+        await model.signedIn(try await model.sessionComponentAssembler.signIn(accountID: "sam"))
+        guard case .signedIn(let root) = model.state else { Issue.record("Not signed in"); return }
+        let today = root.todayComponentAssembler
+        for await state in today.observeToday() {
+            guard case .loaded(let snapshot) = state else { continue }
+            try await today.escalateItem(itemID: try #require(snapshot.items.first { $0.level != .escalated }).id, note: "Please help")
+            break
+        }
+        let names = try await LocalDatabase(url: file).query("SELECT to_name FROM escalations").compactMap { $0.text("to_name") }
+        #expect(!names.isEmpty && Set(names) == ["Morgan Ellis"])
     }
 }

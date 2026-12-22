@@ -1,3 +1,4 @@
+import EMCore
 import ActionsComponent
 import ScreenTesting
 import SwiftUI
@@ -77,5 +78,16 @@ struct ActionsScreenTests {
         })
         try await screen.press("Try again")
         try await screen.waitFor(String(localized: ActionsStrings.sectionOpen))
+    }
+
+    @Test func theHeadsTableSaysWhichActionsAreUrgent() async throws {
+        let head = ActionsComponentAssembler(source: .sample(delay: .zero), audience: .headOfEngineering)
+        let actions = try await head.loadActions().actions
+        #expect(Set(actions.map(\.tone)).count > 1)
+        let screen = HostedScreen(NavigationStack { ActionsUIAssembler(actionsComponentAssembler: head).makeActionsScreen() })
+        try await screen.waitFor(try #require(actions.first).title)
+        for action in actions {
+            #expect(try screen.row(action.title, columns: 3).last == HostedScreen.status(action.dueText, action.tone))
+        }
     }
 }
