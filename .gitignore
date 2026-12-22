@@ -16,3 +16,6 @@ Config/Local.xcconfig
 
 # Written by XcodeGen from project.yml
 App/Info.plist
+
+# Working copy left behind by Muter
+Modules_mutated/
