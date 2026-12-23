@@ -21,7 +21,7 @@ struct LoadPeopleRollupTests {
         #expect(rollup.successionGaps == 2)
         #expect(rollup.gaps.count == 2)
         #expect(Int((rollup.capacity * 100).rounded()) == 77)
-        #expect(rollup.capacityTone == .warn)
+        #expect(rollup.capacityTone == .neutral)
     }
 
     @Test func teamsAreListedAlphabeticallyAndNeverRanked() async throws {
@@ -48,14 +48,15 @@ struct TeamPeopleTests {
         #expect(TeamPeople(team: "t", size: 1, openRoles: 0, specialisms: [], capacity: 0.82).capacityTone == .neutral)
     }
 
-    @Test func lowCapacityAcrossTeamsNeedsAttentionEvenWithNoReasonGiven() {
+    @Test func lowCapacityAcrossTeamsNeedsAttention() {
         func tone(_ capacity: Double) -> Tone {
             PeopleRollup(
                 teams: [TeamPeople(team: "t", size: 4, openRoles: 0, specialisms: [], capacity: capacity)], gaps: [],
-                candidatesInPipeline: 0, candidatesAtOffer: 0, capacityReason: nil
+                candidatesInPipeline: 0, candidatesAtOffer: 0
             ).capacityTone
         }
         #expect(tone(0.7) == .warn)
+        #expect(tone(0.75) == .neutral)
         #expect(tone(0.8) == .neutral)
     }
 }

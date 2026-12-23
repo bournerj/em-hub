@@ -3,6 +3,8 @@ public enum EscalateItemError: Error, Equatable, Sendable {
     /// The item is no longer in Today.
     case notFound
     case alreadyEscalated
+    /// The item is about someone's personal record, which only their manager may see.
+    case personal
     /// Could not reach the source. Worth trying again.
     case unavailable
 }

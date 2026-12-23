@@ -426,6 +426,13 @@ enum TodayStrings {
         comment: "Shown when the manager tries to escalate an item that has already been escalated."
     )
 
+    /// Shown in the detail panel in place of the Escalate button, when the item is about one person, such as an overdue 1:1 or a review.
+    static let panelPersonal = LocalizedStringResource(
+        "today.panel.personal",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Shown in the detail panel in place of the Escalate button, when the item is about one person, such as an overdue 1:1 or a review."
+    )
+
     /// Shown when the item is no longer on the Today screen.
     static let escalateGone = LocalizedStringResource(
         "today.error.escalate_gone",

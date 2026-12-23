@@ -697,6 +697,16 @@ enum PeopleStrings {
         )
     }
 
+    /// Under the capacity figure for all teams: how many teams it covers. %lld is the number.
+    static func noteCapacityTeams(_ a: Int) -> LocalizedStringResource {
+        LocalizedStringResource(
+            "people.note.capacity_teams",
+            defaultValue: "\(a)",
+            bundle: .atURL(Bundle.module.bundleURL),
+            comment: "Under the capacity figure for all teams: how many teams it covers. %lld is the number."
+        )
+    }
+
     /// Under the succession gaps figure: how many teams have a gap. %lld is the number.
     static func noteAcrossTeams(_ a: Int) -> LocalizedStringResource {
         LocalizedStringResource(

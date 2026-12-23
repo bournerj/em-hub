@@ -217,7 +217,7 @@ extension PeopleRollup {
     func note(for kind: PeopleRollupFigureKind) -> String {
         switch kind {
         case .engineers: String(localized: PeopleStrings.noteOpenRoles(openRoles))
-        case .capacityNextFortnight: capacityReason ?? ""
+        case .capacityNextFortnight: String(localized: PeopleStrings.noteCapacityTeams(teams.count))
         case .candidatesInPipeline: String(localized: PeopleStrings.noteAtOffer(candidatesAtOffer))
         case .successionGaps: String(localized: PeopleStrings.noteAcrossTeams(gaps.count))
         }

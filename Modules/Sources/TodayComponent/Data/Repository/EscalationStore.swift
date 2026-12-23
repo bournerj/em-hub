@@ -61,7 +61,9 @@ struct EscalationRecord: Hashable, Sendable {
     func attentionItem(now: Date) -> AttentionItem {
         AttentionItem(
             id: itemID, level: .escalated, area: Area(rawValue: areaName) ?? .today, title: title, detail: summary,
-            summary: summary, owner: toName.isEmpty ? .unassigned : .person(toName), waiting: waiting(now: now), facts: [], response: response
+            summary: summary, owner: toName.isEmpty ? .unassigned : .person(toName), waiting: waiting(now: now), facts: [], response: response,
+            // Personal items can't be escalated, so one that was isn't personal.
+            isPersonal: false
         )
     }
 }

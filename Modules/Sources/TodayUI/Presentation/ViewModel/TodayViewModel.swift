@@ -65,12 +65,14 @@ public struct TodayScreenState: Equatable {
 public enum EscalationFailure: Equatable, Sendable {
     case unavailable
     case alreadyEscalated
+    case personal
     case notFound
 
     init(_ error: EscalateItemError) {
         switch error {
         case .unavailable: self = .unavailable
         case .alreadyEscalated: self = .alreadyEscalated
+        case .personal: self = .personal
         case .notFound: self = .notFound
         }
     }

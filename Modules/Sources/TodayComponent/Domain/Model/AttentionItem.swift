@@ -66,6 +66,8 @@ public struct AttentionItem: Identifiable, Hashable, Sendable {
     public let id: String
     public var level: AttentionLevel
     public let area: Area
+    /// About someone's 1:1s, growth, review or leave. It stays with the manager and is never escalated.
+    public let isPersonal: Bool
     public let title: String
     public let detail: String
     public let summary: String
@@ -76,6 +78,8 @@ public struct AttentionItem: Identifiable, Hashable, Sendable {
     /// Set once the item has been escalated.
     public var response: EscalationResponse?
 
+    /// - Parameter isPersonal: when nil, anything in the people area counts as
+    ///   personal, so an item nobody has classified can't leak.
     public init(
         id: String,
         level: AttentionLevel,
@@ -86,8 +90,10 @@ public struct AttentionItem: Identifiable, Hashable, Sendable {
         owner: Owner,
         waiting: Duration?,
         facts: [Fact],
-        response: EscalationResponse? = nil
+        response: EscalationResponse? = nil,
+        isPersonal: Bool? = nil
     ) {
+        self.isPersonal = isPersonal ?? (area == .people)
         self.response = response
         self.id = id
         self.level = level

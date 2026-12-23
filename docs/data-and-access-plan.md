@@ -4,16 +4,46 @@ A plan for replacing the sample data with real sources, real storage and real ac
 
 Anything marked **(verify)** is from my knowledge of a vendor's product and should be checked against your plan, version or contract before we build on it. Nothing here has been tried against your accounts.
 
+**Last checked against the app: 23 December 2026.** Paragraphs that start **Now:** say what the app does today. Everything else is still the plan.
+
 ---
 
-## 1. What the designs already assume
+## 1. Where things stand
+
+You chose to run this as an experiment first: a local database, made-up accounts and made-up data, on a Mac that isn't your work one. The backend in section 3 is still the plan for real use. No outside system is connected, and the app makes no network calls.
+
+### What is real and what is made up
+
+| Part | Kept in the local database | Still made up |
+|---|---|---|
+| Sign-in | Five test accounts and who is signed in | The people. There is no password or single sign-on |
+| My actions | Everything: add, complete, reopen | Each account's starting list |
+| Today | Escalations, acknowledgement and replies | The items and the stat strip |
+| Risks and decisions | Everything shown: level, mitigation steps, acknowledgement | The starting log |
+| Goals | Everything shown, but it is read-only | The starting objectives |
+| Finance | Daily cost history | The costs, budget, licences and drivers |
+| Delivery | Weekly lead time per team | The figures, board, roadmap and dependencies |
+| Service | Daily website downtime per team. Uptime and error budget are worked out from it | The figures, tickets and incidents |
+| Engineering, Security, People | Nothing | Everything |
+
+### Where the app doesn't follow this plan yet
+
+These are harmless with made-up data. Each must be fixed before real data goes in.
+
+1. **Most area pages aren't limited to the EM's team.** Today, My actions, People, Goals and Risks are. On Delivery only lead time is, and on Service only website uptime and error budget. Engineering, Security and Finance show every EM the same made-up data.
+2. **The same figure can differ between pages.** Lead time on Delivery comes from the measurements table, but Today and Engineering each show their own made-up number. The same goes for spend on Today and Finance.
+3. **A missing day of downtime counts as no downtime**, which makes uptime look better than we know it was. It should show as "no data".
+4. **Nothing on screen says how old a figure is.** The time is stored with each measurement but not shown.
+5. **Access rules run inside the app.** They are tested, but every account shares one unencrypted database file, so anyone who can open that file can read all of it.
+
+### What the designs already assume
 
 The sample app made some decisions for us without saying so. They are the seams this plan fits into.
 
-- **Every screen reads through a repository protocol** (`TodayRepository`, `SecurityRollupRepository` and so on). Real data means writing a second implementation of each protocol. No view, view model or use case changes.
+- **Every screen reads through a repository protocol** (`TodayRepository`, `SecurityRollupRepository` and so on). Real data means writing another implementation of each protocol. The local database was added this way. Screens for loading data shouldn't need to change; new abilities, such as adding an action, need new use cases.
 - **Domain models hold values, never text**, so they can come from a server as JSON without change.
 - **The role decides what exists**, not just what is shown. The Head of Engineering rollups already use separate models with no names in them. The plan keeps that property all the way down to the server.
-- **Escalations, replies and actions are the first records that originate in the app.** The `escalations.json` file is a stand-in for a real table.
+- **Escalations, replies and actions are the first records that originate in the app.** They now live in the local database, along with risks and goals.
 
 ---
 
@@ -50,9 +80,19 @@ The sample app made some decisions for us without saying so. They are the seams 
 
 **B, then add C's cache.** The Head of Engineering rollup, the escalation path and the "personal data only for the EM" rule all need a shared, access-controlled store. Option A can't give any of the three.
 
-Your current module layout already supports this. Component modules stay as they are. Each gets a `Remote…Repository` that calls the backend, and the sample repositories stay for previews and tests. A `Cache` module (SQLite via GRDB or SwiftData) sits behind the repositories.
+**Now:** option A, on purpose, for the experiment. One SQLite file holds every test account, which is why the Head and the EMs can see each other's escalations. That only works because everyone "signs in" on the same Mac. It proves the screens and rules, not the sharing.
+
+Your current module layout already supports this. Component modules stay as they are. Each gets a `Remote…Repository` that calls the backend, and the sample repositories stay for previews and tests. The app already has a `LocalStore` module that uses SQLite directly, with no extra library, and it can become the cache.
 
 If you want to keep it small while learning: run the backend on one cheap container with one Postgres. The backend can be written in Swift (Hummingbird or Vapor) so the domain types are shared with the app, or in anything else behind an OpenAPI contract. I'd pick Swift for the learning exercise and OpenAPI so a web client isn't locked in.
+
+### Moving off the local database
+
+- **Throw the test data away; don't migrate it.** It is made up, and "Reset test data" already expects that. If you start keeping real actions or risks in it, tell me first, because it then needs an export.
+- **The tables carry over.** `actions`, `escalations`, `escalation_messages`, `risks`, `decisions`, `company_objectives`, `team_objectives`, `key_results` and `measurements` are a first draft of the backend's tables. `accounts` and `session` don't carry over: the identity provider and org data replace them.
+- **Teams and people are stored as names.** Replace them with internal IDs, or renaming a team will break its history.
+- **Changes need a rule for clashes.** Two people can now change the same risk. Send the version that was read with each change, and refuse it if someone else changed the record first.
+- **Changes need a safe retry.** The app should send an ID it made up with each new action or reply, so sending it twice adds it once.
 
 ### How big is this really?
 
@@ -74,6 +114,10 @@ That is under a million small rows a year, tens of megabytes. Postgres handles i
 - **Measurements are keyed `(metric, scope, period)`**, for example `lead_time / team:payments / 2026-W50`. Re-running a week overwrites it.
 - **Screens never store figures.** They query the measurements table. Today's stat strip is a view over the same rows.
 - **Every measurement records its definition version.** If we change how lead time is calculated, we can recompute history or mark the break instead of silently mixing definitions.
+- **Days and weeks need one time zone.** The app uses the Mac's own. The backend should use one for the whole organisation, or two people in different places will get different days.
+- **A gap is not a zero.** If a source was down, the period has no figure, and the chart shows a gap.
+
+**Now:** the measurements table works this way, with three metrics: `cost.daily`, `lead_time.median_days` and `downtime.minutes`. Finance, Delivery and Service draw their history from it. Made-up figures fill any missing periods each time a page loads, standing in for the nightly job.
 
 ---
 
@@ -81,25 +125,31 @@ That is under a million small rows a year, tens of megabytes. Postgres handles i
 
 ### 4.1 My actions
 
+**Now:** you can add, complete and reopen actions. Add works from the plus button on My actions and from the panels on Today, Delivery, Service, People and Risks. From a panel, the area is filled in and the action is due tomorrow. The last 20 completed actions show in a Done list, and older ones are kept but not shown. Each person sees only their own list.
+
+Not built: editing or deleting an action, a link back to where it came from, actions from another person, and recurring ones.
+
 **What happens to completed actions?**
 
-- Ticking one sets `completedAt` and moves it to a Done group. It stays visible there for 14 days, with an Undo toast for the first few seconds.
-- After 14 days it drops out of the screen but is **kept**, not deleted. Completed actions are the raw material for 1:1 prep, review write-ups and "what did I get done this quarter". Nothing is lost, and there is no reason to delete rows this small.
+- Ticking one sets `completedAt` and moves it to a Done group. The group shows the 20 most recent, and reopening one is the undo. (The first version of this plan said 14 days and an Undo toast. A count is simpler, and the list never goes empty after a holiday.)
+- Older ones drop out of the screen but are **kept**, not deleted. Completed actions are the raw material for 1:1 prep, review write-ups and "what did I get done this quarter". Nothing is lost, and there is no reason to delete rows this small.
 - Completing an action that was created from something else (a risk, a goal, an escalation) does not complete that thing. It only records that the commitment was met. The reverse is optional: completing the risk's mitigation can offer to tick the linked action.
-- Reopening is allowed and clears `completedAt`.
+- Reopening is allowed and clears `completedAt`. The action keeps its original due date, so it may come back late.
+- **An action can hold personal information**, because the EM types what they like: "Write Leo's probation review". Treat every action as private to its owner. The Head's API must never return an EM's actions, not even a count by area.
+- **Leavers:** actions about a person follow the same retention rule as their 1:1 notes, which needs the link to the person that `source` gives.
 
 **Where do actions come from?**
 
 Actions are **app-owned**. They are the EM's own commitments, not a mirror of any tracker. There are four ways to create one:
 
 1. **Typed in** on the screen.
-2. **Created from something in the app.** "Add to my actions" on a Today item, a risk's mitigation step, a goal's next step, or something agreed in an escalation thread. The action keeps a `source` reference (`type`, `id`) so it links back.
+2. **Created from something in the app.** "Add to my actions" on a Today item, a risk's mitigation step, a goal's next step, or something agreed in an escalation thread. The action keeps a `source` reference (`type`, `id`) so it links back. **Now:** only the area is kept, or "escalation". Add the ID before real use, because it can't be worked out afterwards. It would also let a person's record list the actions about them; today that list is separate made-up data.
 3. **Assigned by another person.** The Head of Engineering can give an EM an action. It arrives with the assigner's name and appears under "From others". This is the one place two people write to the same record, so it needs an `assignedBy` and a notification.
 4. **Recurring.** A weekly review or monthly 1:1 round. Completing one creates the next. Keep this for later.
 
 What we deliberately don't do: import every Jira ticket assigned to the EM. That would rebuild Jira's inbox. An action can hold a link to a ticket instead.
 
-Fields: `id`, `owner`, `title`, `due`, `area`, `source`, `assignedBy`, `createdAt`, `completedAt`, `archivedAt`.
+Fields: `id`, `owner`, `title`, `due`, `area`, `source`, `assignedBy`, `createdAt`, `completedAt`. Built so far: `id`, `owner`, `title`, `due`, `area`, `completedAt`. `archivedAt` is no longer needed, as nothing is archived.
 
 ---
 
@@ -170,11 +220,13 @@ This is the hardest one, and I'd be honest about it on screen. Output measures (
 - **Goal progress.** Engineering work linked (epic to goal) to the goals on the Goals screen, with key result values entered or pulled from a product analytics tool.
 - **Outcome metrics** such as adoption or revenue are not in these systems. Link out to the dashboard that owns them rather than copy the number.
 
-What I'd drop: **"Diffs per engineer."** It's in the design as a team figure, but a per-engineer rate invites ranking, which the product rules forbid, and it is easy to game. If we keep any version of it, it should be a team throughput trend with no per-person breakdown.
+What I'd drop: **"Diffs per engineer."** It's in the design and now in the app as a team figure, but a per-engineer rate invites ranking, which the product rules forbid, and it is easy to game. If we keep any version of it, it should be a team throughput trend with no per-person breakdown.
 
 ---
 
 ### 4.3 Delivery
+
+**Now:** lead time shows the last 12 whole weeks for the EM's own team, and one line per team, in alphabetical order, for the Head. Both read the same rows. It is defined as the median days from first commit to running in production, for work that reached production that week (definition version 1). The real source is GitHub and the deploy tool, not Jira, so this comes with Engineering in the build order.
 
 **Best way to get and store the Jira data?**
 
@@ -202,6 +254,8 @@ Everything on the screen links out to Jira for editing. The app is read-only for
 ---
 
 ### 4.4 Service
+
+**Now:** website uptime for the last 30 days comes from minutes of downtime per day, per team. The error budget is worked out from the same minutes, so the two can't disagree. The monitoring tool therefore needs to give us **downtime minutes per day**, not just a monthly percentage. A website shared by several teams also needs a rule for whose downtime it is.
 
 **Crash-free rate without wrestling Firebase**
 
@@ -249,6 +303,8 @@ If you only run GitHub's security tools, one integration covers it. If there is 
 
 ### 4.6 Finance
 
+**Now:** the cost trend shows six months, and compares this month so far with the same days last month. It reads daily totals. Cost is kept in total and per service, not per team. Connecting for real therefore needs at least six months of daily history on day one.
+
 **How will the app know what services cost?**
 
 Your cloud bill, not the public price list. The distinction matters for your negotiated rates:
@@ -265,6 +321,8 @@ Store daily cost per service and per team, tagged with the source and the tag co
 ---
 
 ### 4.7 People
+
+**Now:** all made up, and nothing about people is stored. An EM can open only their own team's records. The Head's People page has no names, and gives the capacity figure with no reason. 1:1 notes, growth plans and succession can be read but not edited, so the forms for them still need designing.
 
 **Where would people data be held?**
 
@@ -286,7 +344,7 @@ How it is protected:
 - **Encrypted at rest**, and consider extra application-level encryption for notes so a database dump doesn't expose them.
 - **Audit log** of who opened which person's record.
 - **Retention and rights.** Decide, with HR, how long a leaver's notes are kept and how a subject access request is answered. This is UK-style personal data about employees. It needs a lawful basis and an owner, and I'd involve your data protection contact before building it, not after.
-- **Leave reasons** (the sample shows "Christmas leave") should not come from HR unless the person has agreed. Showing leave type and dates is enough for planning.
+- **Leave reasons** should not come from HR unless the person has agreed. Showing leave type and dates to the EM is enough for planning. The Head gets a capacity figure with no reason at all.
 
 **How could calendar data be updated?**
 
@@ -307,6 +365,13 @@ Today is not a source. It is a **view over the other pages**, plus app-owned sta
 - Escalating, acknowledging and replying are app-owned (section 6).
 - The stat strip reads the same measurements as the area screens, so the figures can't disagree.
 
+**Now:** each EM has their own team's items, and the sidebar count matches the page. The items are made up, not yet worked out from the other pages.
+
+**Assign and Snooze** are in the designs but not built, and need decisions:
+
+- **Snooze** is app-owned: `(user, itemId, until)`. It hides the item for that person only, and never from the Head if it was escalated. An SLA or certificate item should come back early if it gets worse.
+- **Assign** would change who owns a ticket or pull request. This plan is read-only towards Jira and GitHub, so there are three choices: open the item in the source system to assign it there, record a "looking at it" name only in EM Hub, or let the backend write to the source. I'd start with the first. The third needs write access, and changes made by a service account hide who really did it.
+
 ---
 
 ### 4.9 Goals and Risks
@@ -316,11 +381,42 @@ Both are **app-owned**. The only external links are:
 - Goals: epics or work linked to a goal, and key result values entered by hand or pulled from an analytics tool.
 - Risks: links to incidents, vulnerabilities and tickets.
 
-Risks that name people or involve HR matters should carry the same sensitivity flag as People data (section 6), so the Head sees only the shared ones, which is how the sample already behaves.
+**Now:** both are in the local database.
+
+- **Goals** are read-only. An EM sees their team's objectives and the Head sees every team's.
+- **Risks:** an EM can change the level and add mitigation steps on any risk that affects their team, including one shared with another team. The Head sees only risks marked shared or escalated, and can acknowledge them.
+- **Not built:** adding or closing a risk, changing who it is shared with, moving its review date, recording a decision, and editing goals or key results.
+
+Three rules to add with the backend:
+
+- **Keep a history of changes**: who changed the level, when, and from what. At the moment only the latest value is kept.
+- **Sharing is a deliberate step.** Making a risk visible to the Head should show the EM exactly what the Head will see, including the owner's name and every mitigation step.
+- **An escalated risk and an escalated Today item are separate things** in the app. Decide whether escalating a risk should start a conversation on the Head's Today, as an item does. I'd say yes, using the same escalation record.
+
+Risks that name people or involve HR matters should carry the same sensitivity flag as People data (section 6), so the Head sees only the shared ones.
+
+---
+
+### 4.10 Search, filters and iPhone
+
+**Search** and the team and time filters are drawn in the designs but aren't in the app.
+
+- Search runs **on the server, under the same access rules as the pages**. A result the person couldn't open must not appear, and neither should a count that hints at it.
+- Personal notes stay out of the search index. An EM can search their own team's people by name, and the Head can't search for people at all.
+- The team filter only offers teams the person may already see. It is a convenience, not a control.
+
+**iPhone** is designed in Paper and not built. It uses the same backend and sign-in, with some extra rules:
+
+- **Notifications show no personal details.** A lock screen can be read by anyone nearby, so "A review is due", not "Leo's probation review is due".
+- **No personal data is kept on the phone**, the same as on the Mac.
+- **Actions and replies made offline** are either queued with a clear "not sent yet", or refused. I'd refuse at first, as the designs already have a "couldn't save" state.
+- Hide the screen's contents in the app switcher, and consider asking for Face ID.
 
 ---
 
 ## 5. Access: signing in and roles
+
+**Now:** you pick one of five made-up accounts: four EMs, one per team, and the Head of Engineering they report to. The choice is remembered until you switch account. Signing in as someone else rebuilds everything, so nothing is left over from the last person. Each role is limited in the use cases, not only in the screens, and tests check what each role can load.
 
 **How do I sign in?**
 
@@ -343,17 +439,45 @@ Two refinements the sample doesn't have yet:
 - **An EM can manage several teams**, so `engineeringManager(team:)` should carry a list.
 - **Treat roles as permissions, not types.** "Can see personal data for team X" and "can see rollups for teams A to D" are separate grants. Someone who is acting EM for one team and Head for the rest then works without a special case. The role names become labels over those grants.
 
-The `EMHUB_VIEWER` switch I added is a development tool only. It must not exist in a release build.
+**Remove before anyone real uses it:** the account picker, the made-up accounts and the "Reset test data" button. All three are in every build at the moment. (The old `EMHUB_VIEWER` switch has gone. `EMHUB_DATABASE`, which gives the UI tests a temporary database, is already ignored in release builds.)
 
 **RBAC for source data**
 
 The backend reads sources with its own read-only service accounts (a GitHub App, a Jira API user, a read-only cloud role). That means the app can see more than any one EM could in the source tools, so the app must **restrict by team mapping**: an EM only receives data for their teams' projects, repos and services. Keep the service accounts narrow, and don't point them at projects that aren't mapped to a team.
+
+**Who can do what**
+
+| | EM, own team | EM, other teams | Head of Engineering |
+|---|---|---|---|
+| Today items | See, escalate, reply | Nothing | Only those escalated to them, plus incidents and thresholds |
+| Actions | Own list only | Nothing | Own list only |
+| Area figures | See | Nothing | Per team, alphabetical, never ranked |
+| People, 1:1s, growth plans, reviews | See and edit | Nothing | Nothing. Headcount, capacity and succession gaps by team only |
+| Goals | See and edit | Nothing | See every team's |
+| Risks | See and edit | Only risks that also affect their team | See shared and escalated ones, acknowledge |
+| Decisions | See and add | Those that apply to every team | See shared ones |
+
+"Edit" for people and goals, and "add" for decisions, aren't built yet.
+
+**When someone's role changes:** an EM who moves team loses access to the old team's personal records the same day, and the new EM gains the team's figures at once. Whether they also inherit the old EM's 1:1 notes is a decision for HR (section 9).
 
 ---
 
 ## 6. Escalation: the data flow
 
 An escalation is an **app-owned record**, created and read through the backend.
+
+**Now:** the whole loop works in the local database. An EM escalates an item with an optional note, and it appears on the Today page of the person they report to. The Head acknowledges or replies, the EM sees that and can reply back. A reply from the Head also counts as acknowledging.
+
+Personal items can't be escalated. The panel says so in place of the note box and the Escalate button, and the use case refuses them too. Anything in the People area counts as personal unless it is marked otherwise, so an item nobody has classified stays with the EM. The app can't check what an EM types in the note on any other item.
+
+Missing, compared with the plan below:
+
+- **Resolving.** An escalation never closes, so it stays on both lists for good, and the same item can't be escalated a second time.
+- When it was acknowledged, and by whom. Only a yes or no is kept.
+- The facts from the item. Only the title, and the note or summary, are sent.
+- Notifications. The other person sees it the next time their page loads.
+- What happens when the EM reports to nobody. The app sends it to an empty recipient; the server should refuse it.
 
 ```
 EM on Today ──escalate(itemRef, note)──▶ backend
@@ -375,10 +499,11 @@ Head on Today ◀── "Needs you" list ◀── escalations where recipient =
 
 - **The recipient is the escalating EM's manager**, taken from the org data, not typed by the user. An EM can't escalate to an arbitrary person.
 - **The server builds the snapshot.** The client sends an item reference and a note, not the content. That stops a client putting extra personal detail into what the Head sees.
-- **Personal items can't be escalated as they are.** A probation review, a performance concern or a leave reason has a `sensitivity: personal` flag, and the server refuses it, or sends only a redacted summary the EM approves. This protects the product rule that the Head sees no personal data.
+- **Personal items can't be escalated as they are.** A probation review, a performance concern or a leave reason has a `sensitivity: personal` flag, and the server refuses it, or sends only a redacted summary the EM approves. The note is free text and can't be checked reliably, so the form should remind the EM that the Head will read it. This protects the product rule that the Head sees no personal data.
 - **Visibility** is the author, the recipient, and nobody else by default. A delegate or deputy is an explicit grant with an end date.
 - **The thread is append-only.** Messages are not edited or deleted, only added. Corrections are new messages. Resolving closes the thread.
 - **Audit:** creation, acknowledgement, replies and reads are logged.
+- **Resolving:** either person can do it. It leaves both Today pages, stays readable from the item, and the item can be escalated again as a new record.
 - **Status** is `open`, `acknowledged`, `resolved`, so the EM sees movement without chasing. Add an expected reply time later if escalations go quiet.
 - **Retention:** keep for as long as the decision matters (suggest two years), then archive. It may include sensitive business context.
 
@@ -395,6 +520,9 @@ Enforcement is in the database as well as the API: Postgres row-level security k
 - **Backups and export:** app-owned data (actions, goals, risks, notes, escalations) is the only data that can't be re-fetched, so it is the only data that needs real backups and an export.
 - **Observability:** each connector reports last success, rows changed and errors, and the app has a small Sources screen so the EM can see why a figure looks wrong.
 - **Testing:** the repository protocols stay, so the app tests keep running against doubles. Add contract tests for the backend API, and one that proves the Head's endpoints never return a name.
+  **Now:** every line of the app and its modules is covered, and mutation tests check that the tests notice when behaviour changes. Hold the backend to the same standard, above all for its access rules.
+- **Encryption on the device:** the local database isn't encrypted by the app. Before it caches anything real, encrypt it or rely on FileVault as a stated requirement, and keep personal data out of it either way.
+- **Failures:** if the database file can't be opened, the app quietly uses a temporary one and forgets everything when it quits. That's fine for a test. With real records it must say so.
 - **Cost:** a small container, a managed Postgres, a scheduler, and the API calls above (Cost Explorer being the only one that charges per request). Small, but not zero.
 
 ---
@@ -403,27 +531,54 @@ Enforcement is in the database as well as the API: Postgres row-level security k
 
 The aim is to prove each connector against the real thing before building more screens on it.
 
-1. **Foundations.** Backend skeleton with sign-in, the viewer resolved from the org data, the Postgres schema for reference data and measurements, and the first `Remote…Repository` behind the existing protocols. Replace the dev viewer switch.
-2. **App-owned records.** Actions, escalations and replies move from the sample files to the backend. These need no external source, and they make the Head and EM views really talk to each other.
+**Done, on made-up data:** every Mac page for both roles, test accounts, actions, escalations and replies, risk editing, goals storage, and measurement history for cost, lead time and uptime. The iPhone app is designed.
+
+**Next, while it is still an experiment.** None of these need a backend or a real account:
+
+1. Resolve an escalation, and record when it was acknowledged.
+2. Keep the `source` ID on actions, and allow editing and deleting them.
+3. Add and share risks, record decisions, and edit goals.
+4. Limit every area page to the EM's team, and make Today and Engineering read the shared measurements.
+5. Show how old each figure is, and show gaps as gaps.
+
+**Then, for real use:**
+
+1. **Foundations.** Backend skeleton with sign-in, the viewer resolved from the org data, the Postgres schema for reference data and measurements, and the first `Remote…Repository` behind the existing protocols. Remove the account picker, the made-up accounts and the reset button.
+2. **App-owned records.** Actions, escalations, replies, risks, decisions and goals move from the local database to the backend. These need no external source, and they make the Head and EM views really talk to each other.
 3. **Reference data.** HR sync for people and teams, and GitHub sync for repos with the owner property. Show the unowned lists.
-4. **Engineering.** GitHub PR and deploy measurements with backfill, then DXI. Add the trend view.
+4. **Engineering.** GitHub PR and deploy measurements with backfill, then DXI. Real lead time replaces the made-up series here, which also feeds Delivery and Today.
 5. **Service.** Help desk webhooks with SLA countdown, then the monitoring SLOs, then crash-free from the stores.
 6. **Delivery.** Jira projection and webhooks, then sprint, flow and dependency views, then the roadmap.
 7. **Security.** The platform integration, the fix-by policy, certificates.
 8. **Finance.** Billing data, tag coverage, anomalies, forecast.
 9. **People.** HR leave and the recruiting counts, then EventKit for the EM's own calendar. Last, because it needs the legal conversation first.
 10. **Notifications and the cache.** Push for thresholds and replies, and a local cache for fast launch.
+11. **iPhone.** It needs the backend, sign-in and notifications first.
 
 Order by risk would also put a **single thin vertical slice first**: one real metric (say, pull request review time from GitHub) from connector to chart, to prove the architecture before the rest.
 
 ---
 
-## 9. Decisions I need from you
+## 9. Decisions
 
-1. **Backend or local-first?** I recommend a backend (option B). Will this run for a team, or is it a personal tool for now? That decides how much of section 3 to build first.
-2. **Where would it be hosted, and who runs it?** Your company's cloud, or a personal one? This changes how sign-in and personal data have to work.
-3. **Which systems do you actually use?** For each: help desk, incident tool, security platform, monitoring, HR system, recruiting system, CI/CD, identity provider. The plan above names options. I need the real ones.
-4. **Is personal data about your team allowed in a tool like this?** Check with HR or data protection before People is built, not after.
-5. **Do you want to drop "Diffs per engineer"?** And how do you define "change failure" and "impact"?
-6. **How are repos, services and teams tagged today?** Cost and repo ownership both depend on it.
-7. **Is this for you, or will other EMs and the Head use it?** If others will, the sign-in, team mapping and RBAC work is not optional.
+### Made
+
+- **Local first, as an experiment.** A local database and made-up accounts for now. The backend is still my recommendation for real use.
+- **It's for you, for now,** to prove the idea before you take it to work. If others will use it, sign-in, team mapping and access control are not optional.
+- **The Head of Engineering sees succession gaps by team only,** with no names.
+- **Each EM looks after one team in the app.** Several teams per EM is still in the plan (section 5) and not built.
+
+### Needed soon, for the experiment
+
+1. **Do you want to drop "Diffs per engineer"?** I'd drop it.
+2. **What should Assign do?** I'd open the item in its source system (section 4.8).
+3. **Should escalating a risk start a conversation on the Head's Today?** I'd say yes (section 4.9).
+
+### Needed before real data
+
+4. **Where would the backend be hosted, and who runs it?** Your company's cloud, or a personal one? This changes how sign-in and personal data have to work.
+5. **Which systems do you actually use?** For each: help desk, incident tool, security platform, monitoring, HR system, recruiting system, CI/CD, identity provider. The plan above names options. I need the real ones.
+6. **Is personal data about your team allowed in a tool like this?** Check with HR or data protection before any real 1:1 note, review or probation item goes in. That includes typing one into the test version.
+7. **When an EM changes, who gets the old EM's 1:1 notes?** The new EM, HR, or nobody?
+8. **How do you define "change failure" and "impact"?**
+9. **How are repos, services and teams tagged today?** Cost, uptime and repo ownership all depend on it.

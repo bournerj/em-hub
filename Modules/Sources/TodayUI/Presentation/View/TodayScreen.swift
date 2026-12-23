@@ -132,6 +132,9 @@ struct ItemDetailPanel<ViewModel: TodayViewModel>: View {
                     }
                     addActionButton
                 }
+            } else if item.isPersonal {
+                DSStatusText(String(localized: TodayStrings.panelPersonal))
+                DSButtonRow { addActionButton }
             } else {
                 DSNoteField(
                     TodayStrings.noteTitle,

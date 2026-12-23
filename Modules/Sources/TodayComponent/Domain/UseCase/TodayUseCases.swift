@@ -67,6 +67,7 @@ struct EscalateItemUseCase: EscalateItem {
     func callAsFunction(itemID: String, note: String) async throws(EscalateItemError) {
         guard let item = repository.item(id: itemID) else { throw .notFound }
         guard item.level != .escalated else { throw .alreadyEscalated }
+        guard !item.isPersonal else { throw .personal }
         let trimmedNote = note.trimmingCharacters(in: .whitespacesAndNewlines)
         do {
             try await repository.escalate(itemID: itemID, note: trimmedNote)

@@ -193,6 +193,28 @@ struct TodayScreenTests {
         #expect(asked == [plain.area, escalated.area])
     }
 
+    @Test func aPersonalItemCannotBeEscalatedButCanBecomeAnAction() async throws {
+        let items = try await snapshot().items
+        let item = try #require(items.first { $0.isPersonal })
+        let plain = try #require(items.first { !$0.isPersonal && $0.level != .escalated })
+        var asked: [Area] = []
+        let screen = HostedScreen(NavigationStack {
+            TodayUIAssembler(todayComponentAssembler: sam).makeTodayScreen { asked.append($0) }
+        })
+        let escalate = String(localized: TodayStrings.escalate)
+        // The list says "Escalated" too, so look for the button itself.
+        func canEscalate() -> Bool { screen.elements.contains { $0.role == "AXButton" && $0.label == escalate } }
+        try await screen.press(plain.title)
+        try await screen.waitFor(plain.summary)
+        #expect(canEscalate())
+        try await screen.press(item.title)
+        try await screen.waitFor(item.summary, String(localized: TodayStrings.panelPersonal))
+        #expect(!canEscalate())
+        #expect(!screen.spoken.contains(String(localized: TodayStrings.noteTitle)))
+        try await screen.press("Add action")
+        #expect(asked == [item.area])
+    }
+
     // MARK: Head of Engineering
 
     @Test func theHeadCanAddAnActionFromAnEscalation() async throws {
@@ -281,8 +303,8 @@ struct TodayWordingTests {
     }
 
     @Test func eachFailureTellsThePersonWhatWentWrong() {
-        let texts = [EscalationFailure(.unavailable), .init(.alreadyEscalated), .init(.notFound)].map(\.text)
-        #expect(Set(texts).count == 3)
+        let texts = [EscalationFailure(.unavailable), .init(.alreadyEscalated), .init(.personal), .init(.notFound)].map(\.text)
+        #expect(Set(texts).count == 4)
         #expect(HeadItemActionFailure.gone.text != HeadItemActionFailure.unavailable.text)
     }
 

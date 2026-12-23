@@ -1141,6 +1141,18 @@
         }
       }
     },
+    "today.panel.personal": {
+      "comment": "Shown in the detail panel in place of the Escalate button, when the item is about one person, such as an overdue 1:1 or a review.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is about one person, so it stays with you and can't be escalated."
+          }
+        }
+      }
+    },
     "today.panel.waiting_for_head": {
       "comment": "Shown in the manager's panel while an escalated item has not been seen yet.",
       "extractionState": "manual",

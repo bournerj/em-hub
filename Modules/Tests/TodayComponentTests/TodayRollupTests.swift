@@ -160,6 +160,12 @@ struct SharedEscalationTests {
         #expect(item.response?.thread.last?.author == .headOfEngineering && item.response?.thread.last?.text == "Agreed.")
     }
 
+    @Test func anEscalatedPeopleItemIsNotPersonal() async throws {
+        let snapshot = try #require(await loadedSnapshot(managerRepository(try makeStore())))
+        let item = try #require(snapshot.items.first { $0.id == "esc-ledger" })
+        #expect(item.area == .people && !item.isPersonal)
+    }
+
     @Test func theManagersReplyReachesTheHeadWithoutAcknowledging() async throws {
         let store = try makeStore()
         let manager = managerRepository(store)

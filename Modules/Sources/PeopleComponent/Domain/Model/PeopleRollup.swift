@@ -51,29 +51,26 @@ public struct PeopleRollup: Hashable, Sendable {
     public let gaps: [TeamSuccessionGaps]
     public let candidatesInPipeline: Int
     public let candidatesAtOffer: Int
-    /// Why capacity is down, as HR words it, such as "Christmas leave".
-    public let capacityReason: String?
 
     public init(
-        teams: [TeamPeople], gaps: [TeamSuccessionGaps], candidatesInPipeline: Int, candidatesAtOffer: Int,
-        capacityReason: String?
+        teams: [TeamPeople], gaps: [TeamSuccessionGaps], candidatesInPipeline: Int, candidatesAtOffer: Int
     ) {
         self.teams = teams
         self.gaps = gaps
         self.candidatesInPipeline = candidatesInPipeline
         self.candidatesAtOffer = candidatesAtOffer
-        self.capacityReason = capacityReason
     }
 
     public var engineers: Int { teams.reduce(0) { $0 + $1.size } }
     public var openRoles: Int { teams.reduce(0) { $0 + $1.openRoles } }
     public var successionGaps: Int { gaps.reduce(0) { $0 + $1.count } }
 
-    /// Team capacities weighted by team size.
+    /// Team capacities weighted by team size. It comes without a reason, because
+    /// why people are away is only for their own manager.
     public var capacity: Double {
         guard engineers > 0 else { return 0 }
         return teams.reduce(0) { $0 + $1.capacity * Double($1.size) } / Double(engineers)
     }
 
-    public var capacityTone: Tone { capacityReason != nil || capacity < 0.75 ? .warn : .neutral }
+    public var capacityTone: Tone { capacity < 0.75 ? .warn : .neutral }
 }

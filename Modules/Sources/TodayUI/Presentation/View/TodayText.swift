@@ -171,6 +171,7 @@ extension EscalationFailure {
         switch self {
         case .unavailable: String(localized: TodayStrings.escalateFailed)
         case .alreadyEscalated: String(localized: TodayStrings.escalateAlready)
+        case .personal: String(localized: TodayStrings.panelPersonal)
         case .notFound: String(localized: TodayStrings.escalateGone)
         }
     }

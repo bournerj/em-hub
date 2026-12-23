@@ -106,6 +106,36 @@ struct EscalateItemTests {
         #expect(repository.escalations.isEmpty)
     }
 
+    @Test func refusesEveryPersonalItemOfEveryTeam() async throws {
+        for team in ["Payments", "Identity", "Mobile", "Data"] {
+            let items = SampleTodayData.items(for: team)
+            let personal = items.filter(\.isPersonal)
+            #expect(!personal.isEmpty)
+            let repository = FakeTodayRepository(items: items)
+            for item in personal {
+                await #expect(throws: EscalateItemError.personal) {
+                    try await EscalateItemUseCase(repository: repository)(itemID: item.id, note: "Help")
+                }
+            }
+            #expect(repository.escalations.isEmpty)
+        }
+    }
+
+    @Test func aPeopleItemIsPersonalUnlessItSaysOtherwise() async throws {
+        func item(_ area: Area, _ isPersonal: Bool? = nil) -> AttentionItem {
+            AttentionItem(
+                id: "x", level: .soon, area: area, title: "t", detail: "d", summary: "s", owner: .you, waiting: nil, facts: [],
+                isPersonal: isPersonal
+            )
+        }
+        #expect(item(.people).isPersonal)
+        #expect(!item(.service).isPersonal)
+        #expect(item(.service, true).isPersonal)
+        let repository = FakeTodayRepository(items: [item(.people, false)])
+        try await EscalateItemUseCase(repository: repository)(itemID: "x", note: "")
+        #expect(repository.escalations.map(\.id) == ["x"])
+    }
+
     @Test func reportsWhenTheSourceCannotBeReached() async {
         let repository = FakeTodayRepository(escalationError: .unavailable)
         await #expect(throws: EscalateItemError.unavailable) {

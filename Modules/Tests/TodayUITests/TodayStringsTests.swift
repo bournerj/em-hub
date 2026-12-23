@@ -11,6 +11,7 @@ struct TodayStringsTests {
     @Test func plainStringsComeFromTheCatalog() {
         #expect(String(localized: TodayStrings.title) == "Today")
         #expect(String(localized: TodayStrings.escalate) == "Escalate")
+        #expect(String(localized: TodayStrings.panelPersonal) == "This is about one person, so it stays with you and can't be escalated.")
     }
 
     @Test func valuesAreFilledIntoTheSentence() {

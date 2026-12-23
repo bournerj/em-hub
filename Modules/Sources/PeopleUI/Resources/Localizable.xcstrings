@@ -733,6 +733,30 @@
         }
       }
     },
+    "people.note.capacity_teams": {
+      "comment": "Under the capacity figure for all teams: how many teams it covers. %lld is the number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Across %lld team"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Across %lld teams"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "people.note.holiday": {
       "comment": "Under the capacity: why it is lower. %@ is the holiday, such as 'Christmas'.",
       "extractionState": "manual",

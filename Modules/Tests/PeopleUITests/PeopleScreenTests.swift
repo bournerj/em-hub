@@ -75,6 +75,9 @@ struct PeopleScreenTests {
         try await screen.waitFor(try #require(rollup.teams.first).team)
         for team in rollup.teams { #expect(screen.spoken.contains(team.capacityText)) }
         for person in try await component.loadPeople().people { #expect(!screen.spoken.contains(person.name)) }
+        for reason in ["leave", "Holiday", "Christmas"] {
+            #expect(!screen.spoken.localizedCaseInsensitiveContains(reason))
+        }
     }
 
     @Test func theHeadOfEngineeringIsToldTheyCannotSeePeople() async throws {

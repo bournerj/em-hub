@@ -11,8 +11,7 @@ enum SamplePeopleRollupData {
             ],
             gaps: [TeamSuccessionGaps(team: "Identity", count: 1), TeamSuccessionGaps(team: "Payments", count: 1)],
             candidatesInPipeline: 17,
-            candidatesAtOffer: 1,
-            capacityReason: "Christmas leave"
+            candidatesAtOffer: 1
         )
     }
 }
