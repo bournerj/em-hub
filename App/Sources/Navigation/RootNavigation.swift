@@ -1,3 +1,5 @@
+import ActionsComponent
+import ActionsUI
 import DesignSystem
 import EMCore
 import SwiftUI
@@ -12,6 +14,7 @@ struct RootNavigation: View {
     /// that must not forget where the user was.
     @State private var area: Area = .today
     @State private var todayCount = 0
+    @State private var addRequest: AddActionRequest?
 
     var body: some View {
         NavigationSplitView {
@@ -26,9 +29,9 @@ struct RootNavigation: View {
             switch area {
             case .today:
                 if isHead {
-                    compositionRoot.todayUIAssembler.makeTodayRollupScreen()
+                    compositionRoot.todayUIAssembler.makeTodayRollupScreen { addAction(from: .escalation) }
                 } else {
-                    compositionRoot.todayUIAssembler.makeTodayScreen()
+                    compositionRoot.todayUIAssembler.makeTodayScreen { addAction(from: $0.actionSource) }
                 }
             case .engineering:
                 if isHead {
@@ -40,13 +43,13 @@ struct RootNavigation: View {
                 if isHead {
                     compositionRoot.serviceUIAssembler.makeServiceRollupScreen()
                 } else {
-                    compositionRoot.serviceUIAssembler.makeServiceScreen()
+                    compositionRoot.serviceUIAssembler.makeServiceScreen { addAction(from: .area(.service)) }
                 }
             case .people:
                 if isHead {
                     compositionRoot.peopleUIAssembler.makePeopleRollupScreen()
                 } else {
-                    compositionRoot.peopleUIAssembler.makePeopleScreen()
+                    compositionRoot.peopleUIAssembler.makePeopleScreen { addAction(from: .area(.people)) }
                 }
             case .finance:
                 if isHead {
@@ -58,7 +61,7 @@ struct RootNavigation: View {
                 if isHead {
                     compositionRoot.deliveryUIAssembler.makeDeliveryRollupScreen()
                 } else {
-                    compositionRoot.deliveryUIAssembler.makeDeliveryScreen()
+                    compositionRoot.deliveryUIAssembler.makeDeliveryScreen { addAction(from: .area(.delivery)) }
                 }
             case .security:
                 if isHead {
@@ -71,9 +74,10 @@ struct RootNavigation: View {
             case .goals:
                 compositionRoot.goalsUIAssembler.makeGoalsScreen()
             case .risks:
-                compositionRoot.risksUIAssembler.makeRisksScreen()
+                compositionRoot.risksUIAssembler.makeRisksScreen { addAction(from: .area(.risks)) }
             }
         }
+        .modifier(compositionRoot.actionsUIAssembler.makeAddActionPresenter(request: $addRequest))
         .dsAppearance()
         .task {
             for await count in compositionRoot.observeAttentionCount() {
@@ -81,4 +85,16 @@ struct RootNavigation: View {
             }
         }
     }
+
+    /// Opens the form for a new action about something on the screen. It starts
+    /// due tomorrow, which leaves time to do it.
+    private func addAction(from source: ActionSource?) {
+        addRequest = AddActionRequest(source: source, dueInDays: 1)
+    }
+}
+
+extension Area {
+    /// Where an action about something in this area comes from. Today and My
+    /// actions only gather things from the other areas, so they have none.
+    var actionSource: ActionSource? { ActionArea(rawValue: rawValue).map { .area($0) } }
 }

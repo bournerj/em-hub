@@ -70,11 +70,11 @@ struct TodayScreenTests {
     }
 
     private func managerScreen(_ component: TodayComponentAssembler? = nil) -> HostedScreen {
-        HostedScreen(NavigationStack { TodayUIAssembler(todayComponentAssembler: component ?? sam).makeTodayScreen() })
+        HostedScreen(NavigationStack { TodayUIAssembler(todayComponentAssembler: component ?? sam).makeTodayScreen { _ in } })
     }
 
     private func headScreen() -> HostedScreen {
-        HostedScreen(NavigationStack { TodayUIAssembler(todayComponentAssembler: morgan).makeTodayRollupScreen() })
+        HostedScreen(NavigationStack { TodayUIAssembler(todayComponentAssembler: morgan).makeTodayRollupScreen {} })
     }
 
     private func snapshot() async throws -> TodaySnapshot {
@@ -161,7 +161,7 @@ struct TodayScreenTests {
         let screen = HostedScreen(NavigationStack {
             TodayScreen(viewModel: RealTodayViewModel(
                 observeToday: source, refreshToday: source, escalateItem: Refuses(), replyToEscalation: Refuses()
-            ))
+            )) { _ in }
         })
         try await screen.press("Try again")
         try await screen.press(plain.title)
@@ -175,7 +175,36 @@ struct TodayScreenTests {
         try await screen.waitFor(HeadItemActionFailure.unavailable.text)
     }
 
+    @Test func anActionCanBeAddedInTheItemsOwnAreaEscalatedOrNot() async throws {
+        let items = try await snapshot().items
+        let plain = try #require(items.first { $0.level != .escalated })
+        let escalated = try #require(items.last { $0.level != .escalated && $0.area != plain.area })
+        try await sam.escalateItem(itemID: escalated.id, note: "Help")
+        var asked: [Area] = []
+        let screen = HostedScreen(NavigationStack {
+            TodayUIAssembler(todayComponentAssembler: sam).makeTodayScreen { asked.append($0) }
+        })
+        try await screen.press(plain.title)
+        try await screen.waitFor(plain.summary)
+        try await screen.press("Add action")
+        try await screen.press(escalated.title)
+        try await screen.waitFor(String(localized: TodayStrings.panelWaitingForHead))
+        try await screen.press("Add action")
+        #expect(asked == [plain.area, escalated.area])
+    }
+
     // MARK: Head of Engineering
+
+    @Test func theHeadCanAddAnActionFromAnEscalation() async throws {
+        let item = try #require(try await morgan.loadTodayRollup().items.first { $0.canRespond })
+        var asked = 0
+        let screen = HostedScreen(NavigationStack {
+            TodayUIAssembler(todayComponentAssembler: morgan).makeTodayRollupScreen { asked += 1 }
+        })
+        try await screen.press(item.title)
+        try await screen.press("Add action")
+        #expect(asked == 1)
+    }
 
     @Test func theHeadsTableSaysWhichTeamsNeedAttention() async throws {
         let teams = try await morgan.loadTodayRollup().teams
@@ -224,7 +253,7 @@ struct TodayScreenTests {
         let screen = HostedScreen(NavigationStack {
             TodayRollupScreen(viewModel: RealTodayRollupViewModel(
                 loadTodayRollup: FlakyRollup(real: morgan.loadTodayRollup), acknowledgeHeadItem: Refuses(), replyToHeadItem: Refuses()
-            ))
+            )) {}
         })
         try await screen.press("Try again")
         try await screen.press(item.title)

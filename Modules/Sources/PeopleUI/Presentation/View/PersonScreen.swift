@@ -5,6 +5,7 @@ import SwiftUI
 struct PersonScreen<ViewModel: PersonViewModel>: View {
     let viewModel: ViewModel
     let route: PersonRoute
+    let onAddAction: () -> Void
     @State private var showsPanel = true
 
     var body: some View {
@@ -13,7 +14,7 @@ struct PersonScreen<ViewModel: PersonViewModel>: View {
             .navigationSubtitle(subtitle)
             .inspector(isPresented: $showsPanel) {
                 if case .loaded(let person) = viewModel.state {
-                    PersonPanel(person: person) { showsPanel = false }
+                    PersonPanel(person: person, onAddAction: onAddAction) { showsPanel = false }
                 }
             }
             .task { await viewModel.load() }
@@ -114,6 +115,7 @@ struct PersonScreen<ViewModel: PersonViewModel>: View {
 /// The side panel beside a person's record: what the manager has agreed to do.
 struct PersonPanel: View {
     let person: Person
+    let onAddAction: () -> Void
     let onClose: () -> Void
 
     var body: some View {
@@ -132,6 +134,7 @@ struct PersonPanel: View {
                     Text(action.line).dsTextStyle(.callout, .secondary)
                 }
             }
+            DSButton(PeopleStrings.addAction, kind: .secondary, action: onAddAction)
         }
     }
 }

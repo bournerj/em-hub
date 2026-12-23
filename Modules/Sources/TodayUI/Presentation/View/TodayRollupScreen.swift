@@ -7,6 +7,8 @@ import TodayComponent
 /// doing. Teams are listed alphabetically and never ranked.
 struct TodayRollupScreen<ViewModel: TodayRollupViewModel>: View {
     let viewModel: ViewModel
+    /// Opens the form for a new action that comes from an escalation.
+    let onAddAction: () -> Void
 
     var body: some View {
         DSScreen { content }
@@ -14,7 +16,7 @@ struct TodayRollupScreen<ViewModel: TodayRollupViewModel>: View {
             .navigationSubtitle(subtitle)
             .dsInspector(hasSelection: viewModel.selectedItem != nil, onDismiss: { viewModel.select(itemID: nil) }) {
                 if let item = viewModel.selectedItem {
-                    HeadItemPanel(viewModel: viewModel, item: item)
+                    HeadItemPanel(viewModel: viewModel, item: item, onAddAction: onAddAction)
                 }
             }
             .dsAnnouncing(viewModel.announcement?.designAnnouncement)
@@ -89,6 +91,7 @@ struct TodayRollupScreen<ViewModel: TodayRollupViewModel>: View {
 struct HeadItemPanel<ViewModel: TodayRollupViewModel>: View {
     let viewModel: ViewModel
     let item: HeadItem
+    let onAddAction: () -> Void
 
     var body: some View {
         DSDetailPanel {
@@ -118,13 +121,16 @@ struct HeadItemPanel<ViewModel: TodayRollupViewModel>: View {
         if let failure = viewModel.actionFailure {
             DSStatusText(failure.text, tone: .bad)
         }
-        DSButton(TodayStrings.headSendReply, isLoading: viewModel.isReplying) {
-            Task { await viewModel.reply() }
-        }
-        if !item.isAcknowledged {
-            DSButton(TodayStrings.headAcknowledge, kind: .secondary, isLoading: viewModel.isAcknowledging) {
-                Task { await viewModel.acknowledge() }
+        DSButtonRow {
+            DSButton(TodayStrings.headSendReply, isLoading: viewModel.isReplying) {
+                Task { await viewModel.reply() }
             }
+            if !item.isAcknowledged {
+                DSButton(TodayStrings.headAcknowledge, kind: .secondary, isLoading: viewModel.isAcknowledging) {
+                    Task { await viewModel.acknowledge() }
+                }
+            }
+            DSButton(TodayStrings.addAction, kind: .secondary, action: onAddAction)
         }
     }
 }

@@ -556,4 +556,11 @@ enum DeliveryStrings {
         )
     }
 
+    /// Button in the side panel that opens the form for a new action on the viewer's own list.
+    static let addAction = LocalizedStringResource(
+        "delivery.panel.add_action",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Button in the side panel that opens the form for a new action on the viewer's own list."
+    )
+
 }

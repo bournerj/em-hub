@@ -35,7 +35,7 @@ struct PeopleScreenTests {
 
     @Test func showsTheTeamSuccessionAndHiring() async throws {
         let overview = try await component.loadPeople()
-        let screen = HostedScreen(assembler.makePeopleScreen())
+        let screen = HostedScreen(assembler.makePeopleScreen {})
         try await screen.waitFor(try #require(overview.people.first).name)
         for person in overview.people { #expect(screen.spoken.contains(person.name)) }
         for role in overview.succession { #expect(screen.spoken.contains(role.role)) }
@@ -45,7 +45,7 @@ struct PeopleScreenTests {
     @Test func choosingAPersonOpensTheirRecordAndPanel() async throws {
         for summary in try await component.loadPeople().people {
             let person = try await component.loadPerson(id: summary.id)
-            let screen = HostedScreen(assembler.makePeopleScreen())
+            let screen = HostedScreen(assembler.makePeopleScreen {})
             try await screen.press(summary.name)
             try await screen.waitFor(person.panelTitle)
             #expect(screen.title == summary.name)
@@ -56,6 +56,15 @@ struct PeopleScreenTests {
             try await screen.press("Close panel")
             try await screen.waitUntilGone(person.panelTitle)
         }
+    }
+
+    @Test func anActionCanBeAddedFromAPersonsRecord() async throws {
+        let person = try #require(try await component.loadPeople().people.first)
+        var asked = 0
+        let screen = HostedScreen(assembler.makePeopleScreen { asked += 1 })
+        try await screen.press(person.name)
+        try await screen.press("Add action")
+        #expect(asked == 1)
     }
 
     @Test func theRollupShowsTeamsButNobodysName() async throws {
@@ -70,7 +79,7 @@ struct PeopleScreenTests {
 
     @Test func theHeadOfEngineeringIsToldTheyCannotSeePeople() async throws {
         let refused = String(localized: PeopleStrings.notPermitted)
-        let list = HostedScreen(PeopleUIAssembler(peopleComponentAssembler: head).makePeopleScreen())
+        let list = HostedScreen(PeopleUIAssembler(peopleComponentAssembler: head).makePeopleScreen {})
         try await list.waitFor(refused)
         #expect(!list.spoken.contains("Try again"))
 
@@ -79,7 +88,7 @@ struct PeopleScreenTests {
             PersonScreen(
                 viewModel: RealPersonViewModel(id: person.id, loadPerson: head.loadPerson),
                 route: PersonRoute(id: person.id, name: person.name)
-            )
+            ) {}
         })
         try await record.waitFor(refused)
         #expect(!record.spoken.contains("Try again"))
@@ -107,7 +116,7 @@ struct PeopleScreenTests {
             PersonScreen(
                 viewModel: RealPersonViewModel(id: person.id, loadPerson: Flaky()),
                 route: PersonRoute(id: person.id, name: person.name)
-            )
+            ) {}
         })
         try await screen.press("Try again")
         try await screen.waitFor(try await component.loadPerson(id: person.id).panelTitle)
@@ -118,7 +127,7 @@ struct PeopleScreenTests {
             PersonScreen(
                 viewModel: RealPersonViewModel(id: "nope", loadPerson: component.loadPerson),
                 route: PersonRoute(id: "nope", name: "nope")
-            )
+            ) {}
         })
         try await screen.waitFor(String(localized: PeopleStrings.recordGone))
         #expect(!screen.spoken.contains("Try again"))
@@ -127,7 +136,7 @@ struct PeopleScreenTests {
     @Test func theListSaysWhoIsOverdueAOneToOne() async throws {
         let people = try await component.loadPeople().people
         #expect(Set(people.map(\.oneToOneTone)).count > 1)
-        let screen = HostedScreen(assembler.makePeopleScreen())
+        let screen = HostedScreen(assembler.makePeopleScreen {})
         try await screen.waitFor(try #require(people.first).name)
         for person in people {
             #expect(try screen.row(person.name, columns: 6)[3] == HostedScreen.status(person.lastOneToOne.shortDateText, person.oneToOneTone))
@@ -137,7 +146,7 @@ struct PeopleScreenTests {
     @Test func aRecordSaysWhichGoalsAndWorkNeedAttention() async throws {
         let leo = try await component.loadPerson(id: "leo")
         #expect(Set(leo.growthPlan.map(\.tone)).count > 1 && Set(leo.work.map(\.tone)).count > 1)
-        let screen = HostedScreen(assembler.makePeopleScreen())
+        let screen = HostedScreen(assembler.makePeopleScreen {})
         try await screen.press(leo.name)
         try await screen.waitFor(leo.panelTitle)
         for goal in leo.growthPlan {

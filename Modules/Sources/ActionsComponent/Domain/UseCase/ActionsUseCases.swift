@@ -5,6 +5,11 @@ public protocol LoadActions: Sendable {
     func callAsFunction() async throws(ActionsError) -> ActionsOverview
 }
 
+/// Adds an action to the viewer's own list.
+public protocol AddAction: Sendable {
+    func callAsFunction(_ action: NewAction) async throws(ActionsError)
+}
+
 /// Marks one action done, by the id in the overview.
 public protocol CompleteAction: Sendable {
     func callAsFunction(id: String) async throws(ActionsError)
@@ -40,6 +45,14 @@ struct LoadActionsUseCase: LoadActions {
         } catch {
             throw mapped(error)
         }
+    }
+}
+
+struct AddActionUseCase: AddAction {
+    let repository: any ActionsRepository
+
+    func callAsFunction(_ action: NewAction) async throws(ActionsError) {
+        do { try await repository.add(action) } catch { throw mapped(error) }
     }
 }
 

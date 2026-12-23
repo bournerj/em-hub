@@ -777,4 +777,11 @@ enum PeopleStrings {
         comment: "Column heading: how many of a team's critical roles have no successor named."
     )
 
+    /// Button in the side panel that opens the form for a new action on the viewer's own list.
+    static let addAction = LocalizedStringResource(
+        "people.panel.add_action",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Button in the side panel that opens the form for a new action on the viewer's own list."
+    )
+
 }

@@ -39,7 +39,7 @@ struct ServiceScreenTests {
 
     @Test func showsTicketsIncidentsAndWhoIsOnCall() async throws {
         let overview = try await component.loadService()
-        let screen = HostedScreen(assembler.makeServiceScreen())
+        let screen = HostedScreen(assembler.makeServiceScreen {})
         try await screen.waitFor(try #require(overview.tickets.first).title)
         for ticket in overview.tickets { #expect(screen.spoken.contains(ticket.line)) }
         for incident in overview.incidents { #expect(screen.spoken.contains(incident.line)) }
@@ -49,7 +49,7 @@ struct ServiceScreenTests {
 
     @Test func choosingATicketOpensItsPanelAndCloseShutsIt() async throws {
         let ticket = try #require(try await component.loadService().tickets.first)
-        let screen = HostedScreen(assembler.makeServiceScreen())
+        let screen = HostedScreen(assembler.makeServiceScreen {})
         try await screen.press(ticket.line)
         try await screen.waitFor(ticket.summary)
         #expect(try screen.control(ticket.line).isSelected)
@@ -61,7 +61,7 @@ struct ServiceScreenTests {
     @Test func choosingAnIncidentOpensItsTimelineAndReview() async throws {
         for summary in try await component.loadService().incidents {
             guard let incident = try? await component.loadIncident(id: summary.id) else { continue }
-            let screen = HostedScreen(assembler.makeServiceScreen())
+            let screen = HostedScreen(assembler.makeServiceScreen {})
             try await screen.press(summary.line)
             try await screen.waitFor(try #require(incident.timeline.first).text)
             #expect(screen.title == summary.title)
@@ -82,7 +82,7 @@ struct ServiceScreenTests {
 
     @Test func tryAgainLoadsTheOverview() async throws {
         let screen = HostedScreen(NavigationStack {
-            ServiceScreen(viewModel: RealServiceViewModel(loadService: Flaky())) { _ in }
+            ServiceScreen(viewModel: RealServiceViewModel(loadService: Flaky()), onAddAction: {}) { _ in }
         })
         try await screen.press("Try again")
         try await screen.waitFor(try #require(try await component.loadService().tickets.first).title)
@@ -102,7 +102,7 @@ struct ServiceScreenTests {
             IncidentScreen(
                 viewModel: RealIncidentViewModel(id: incident.id, loadIncident: Flaky()),
                 route: IncidentRoute(id: incident.id, title: incident.title, date: incident.date)
-            )
+            ) {}
         })
         try await screen.press("Try again")
         try await screen.waitFor(try #require(try await component.loadIncident(id: incident.id).timeline.first).text)
@@ -113,15 +113,30 @@ struct ServiceScreenTests {
             IncidentScreen(
                 viewModel: RealIncidentViewModel(id: "nope", loadIncident: component.loadIncident),
                 route: IncidentRoute(id: "nope", title: "nope", date: .now)
-            )
+            ) {}
         })
         try await screen.waitFor(String(localized: ServiceStrings.incidentGone))
         #expect(!screen.spoken.contains("Try again"))
     }
 
+    @Test func anActionCanBeAddedFromATicketAndAnIncident() async throws {
+        let overview = try await component.loadService()
+        let ticket = try #require(overview.tickets.first), incident = try #require(overview.incidents.first)
+        var asked = 0
+        let screen = HostedScreen(assembler.makeServiceScreen { asked += 1 })
+        try await screen.press(ticket.line)
+        try await screen.press("Add action")
+        #expect(asked == 1)
+        try await screen.press("Close panel")
+        try await screen.waitUntilGone("Add action")
+        try await screen.press(incident.line)
+        try await screen.press("Add action")
+        #expect(asked == 2)
+    }
+
     @Test func draggingThePanelShutClearsTheSelection() async throws {
         let ticket = try #require(try await component.loadService().tickets.first)
-        let screen = HostedScreen(assembler.makeServiceScreen())
+        let screen = HostedScreen(assembler.makeServiceScreen {})
         try await screen.press(ticket.line)
         try await screen.waitFor(ticket.summary)
         try await screen.dragPanelShut()
@@ -132,7 +147,7 @@ struct ServiceScreenTests {
     @Test func theOverviewSaysWhichIncidentsHaveActionsOpen() async throws {
         let incidents = try await component.loadService().incidents
         #expect(Set(incidents.map { $0.actionsOpen > 0 }).count == 2)
-        let screen = HostedScreen(assembler.makeServiceScreen())
+        let screen = HostedScreen(assembler.makeServiceScreen {})
         try await screen.waitFor(try #require(incidents.first).line)
         for incident in incidents {
             #expect(try screen.row(incident.line, columns: 3).last
@@ -164,7 +179,7 @@ struct ServiceScreenTests {
             IncidentScreen(
                 viewModel: RealIncidentViewModel(id: "i", loadIncident: Fixed(incident: incident)),
                 route: IncidentRoute(id: "i", title: "i", date: .now)
-            )
+            ) {}
         })
         try await screen.waitFor("A follow-up")
         func stat(_ label: LocalizedStringResource, _ value: String, _ caption: String) -> String {

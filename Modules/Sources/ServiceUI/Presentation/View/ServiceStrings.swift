@@ -750,4 +750,11 @@ enum ServiceStrings {
         comment: "Name of a service measure: 'App store rating'. Shown above its figure."
     )
 
+    /// Button in the side panel that opens the form for a new action on the viewer's own list.
+    static let addAction = LocalizedStringResource(
+        "service.panel.add_action",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Button in the side panel that opens the form for a new action on the viewer's own list."
+    )
+
 }

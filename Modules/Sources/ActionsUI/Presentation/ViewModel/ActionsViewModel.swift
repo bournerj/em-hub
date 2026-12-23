@@ -36,6 +36,8 @@ public protocol ActionsViewModel: AnyObject, Observable {
     func load() async
     /// Loads again, after a failure.
     func reload() async
+    /// Loads again without a spinner, to show an action that was just added.
+    func refresh() async
     /// Marks an action done, takes it off the list and puts it at the top of the done list once that is saved.
     func complete(actionID: String) async
     /// Makes a done action open again and puts it back on the list once that is saved.
@@ -73,6 +75,10 @@ final class RealActionsViewModel: ActionsViewModel {
 
     func reload() async {
         state = .loading
+        await refresh()
+    }
+
+    func refresh() async {
         do {
             state = .loaded(try await loadActions())
         } catch {

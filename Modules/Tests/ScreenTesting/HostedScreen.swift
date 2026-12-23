@@ -23,11 +23,13 @@ public final class HostedScreen {
     }
 
     public let window: NSWindow
+    private let closesWindow: Bool
 
     public init(_ view: some View, width: CGFloat = 1300, height: CGFloat = 2400) {
         // SwiftUI builds its accessibility tree only once something asks for it.
         let app = NSApplication.shared
         app.perform(NSSelectorFromString("accessibilitySetValue:forAttribute:"), with: true, with: "AXEnhancedUserInterface")
+        closesWindow = true
         window = NSWindow(
             contentRect: NSRect(x: 0, y: 0, width: width, height: height),
             styleMask: [.titled, .resizable], backing: .buffered, defer: false
@@ -38,7 +40,27 @@ public final class HostedScreen {
         window.layoutIfNeeded()
     }
 
-    isolated deinit { window.close() }
+    /// The sheet over another screen. That screen closes it.
+    private init(sheet: NSWindow) {
+        window = sheet
+        closesWindow = false
+    }
+
+    isolated deinit { if closesWindow { window.close() } }
+
+    /// The sheet over this screen, once it has opened. A sheet only opens over a
+    /// window that is on the screen, so this puts it there, but fully transparent.
+    public func sheet() async throws -> HostedScreen {
+        window.alphaValue = 0
+        window.ignoresMouseEvents = true
+        window.orderBack(nil)
+        try await waitUntil("a sheet opens") { window.attachedSheet != nil }
+        return HostedScreen(sheet: window.attachedSheet!)
+    }
+
+    public func waitUntilSheetCloses() async throws {
+        try await waitUntil("the sheet closes") { window.attachedSheet == nil }
+    }
 
     // MARK: Reading
 
@@ -47,6 +69,10 @@ public final class HostedScreen {
 
     public var elements: [Element] {
         window.layoutIfNeeded()
+        return window.contentView.map(elements(in:)) ?? []
+    }
+
+    private func elements(in root: NSObject) -> [Element] {
         var found: [Element] = []
         var seen: Set<ObjectIdentifier> = []
         func visit(_ object: NSObject) {
@@ -59,7 +85,7 @@ public final class HostedScreen {
             ))
             for child in children(object) { visit(child) }
         }
-        if let content = window.contentView { visit(content) }
+        visit(root)
         return found
     }
 
@@ -139,10 +165,7 @@ public final class HostedScreen {
         let button = try control(label)
         guard button.isEnabled else { throw NotFound(description: "\"\(label)\" is turned off") }
         if button.role == "AXRadioButton", choose(segment: button.label) { return }
-        let selector = NSSelectorFromString("accessibilityPerformPress")
-        typealias Press = @convention(c) (NSObject, Selector) -> Bool
-        let press = unsafeBitCast(button.object.method(for: selector), to: Press.self)
-        if !press(button.object, selector) {
+        if !perform(button) {
             // AppKit's own parts, such as the segments of a picker, use the older message.
             let actions = read(button.object, "accessibilityActionNames") as? [String] ?? []
             guard actions.contains("AXPress") else {
@@ -151,6 +174,66 @@ public final class HostedScreen {
             button.object.perform(NSSelectorFromString("accessibilityPerformAction:"), with: "AXPress")
         }
         await Task.yield()
+    }
+
+    private func perform(_ button: Element) -> Bool {
+        let selector = NSSelectorFromString("accessibilityPerformPress")
+        typealias Press = @convention(c) (NSObject, Selector) -> Bool
+        return unsafeBitCast(button.object.method(for: selector), to: Press.self)(button.object, selector)
+    }
+
+    /// Presses a button in the window's toolbar, by its label.
+    public func pressToolbar(_ label: String) async throws {
+        func button() -> NSToolbarItem? { window.toolbar?.items.first { $0.label == label } }
+        try await waitUntil("the toolbar has \(label)") { button() != nil }
+        // The toolbar isn't part of the screen's own tree, so look inside the button's.
+        guard let view = button()!.view, let control = elements(in: view).first(where: { $0.role == "AXButton" }), perform(control)
+        else { throw NotFound(description: "Toolbar button \"\(label)\" can't be pressed") }
+        await Task.yield()
+    }
+
+    /// Opens the menu with this label and chooses from it, then lets it close.
+    public func choose(_ option: String, from label: String) async throws {
+        let titles = try await openMenu(label, choosing: option)
+        guard titles.contains(option) else { throw NotFound(description: "\"\(label)\" offers only \(titles)") }
+    }
+
+    /// Opens the menu with this label and closes it again without choosing.
+    public func choices(from label: String) async throws -> [String] {
+        try await openMenu(label, choosing: nil)
+    }
+
+    /// What the menu offers.
+    private func openMenu(_ label: String, choosing option: String?) async throws -> [String] {
+        try await waitFor(label)
+        guard let popUp = elements.first(where: { $0.role == "AXPopUpButton" && $0.label == label }) else {
+            throw NotFound(description: "No menu \"\(label)\". The screen says:\n\(spoken)")
+        }
+        var titles: [String] = []
+        // An open menu waits for the mouse, so answer it as soon as it opens.
+        let opened = NotificationCenter.default.addObserver(
+            forName: NSMenu.didBeginTrackingNotification, object: nil, queue: nil
+        ) { notification in
+            nonisolated(unsafe) let menu = notification.object as? NSMenu
+            MainActor.assumeIsolated {
+                titles = menu?.items.map(\.title) ?? []
+                if let option, let index = titles.firstIndex(of: option) { menu?.performActionForItem(at: index) }
+                menu?.cancelTrackingWithoutAnimation()
+            }
+        }
+        defer { NotificationCenter.default.removeObserver(opened) }
+        _ = perform(popUp)
+        try await waitUntil("the menu has opened") { !titles.isEmpty }
+        return titles
+    }
+
+    /// Presses a key on its own, for a window's main button (Return) or cancel button (Esc).
+    public func pressKey(_ characters: String, code: UInt16) {
+        let event = NSEvent.keyEvent(
+            with: .keyDown, location: .zero, modifierFlags: [], timestamp: 0, windowNumber: window.windowNumber, context: nil,
+            characters: characters, charactersIgnoringModifiers: characters, isARepeat: false, keyCode: code
+        )!
+        _ = window.performKeyEquivalent(with: event)
     }
 
     /// Types into the screen's text field or note box, replacing what is there.

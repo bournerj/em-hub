@@ -33,14 +33,21 @@ struct LocalActionsRepository: ActionsRepository {
             // Each account starts with its own made-up list the first time it is used.
             if try await database.query("SELECT id FROM actions WHERE owner_id = ? LIMIT 1", [.text(ownerID)]).isEmpty {
                 for action in SampleActionsData.actions(for: audience, now: now()) {
-                    try await database.execute(
-                        "INSERT INTO actions (id, owner_id, action_id, title, source, due) VALUES (?, ?, ?, ?, ?, ?)",
-                        [.text("\(ownerID):\(action.id)"), .text(ownerID), .text(action.id), .text(action.title),
-                         .text(action.source.stored), .date(action.due)]
+                    try await Self.insert(
+                        id: action.id, title: action.title, source: action.source, due: action.due, ownerID: ownerID, into: database
                     )
                 }
             }
         }
+    }
+
+    private static func insert(
+        id: String, title: String, source: ActionSource, due: Date, ownerID: String, into database: LocalDatabase
+    ) async throws {
+        try await database.execute(
+            "INSERT INTO actions (id, owner_id, action_id, title, source, due) VALUES (?, ?, ?, ?, ?, ?)",
+            [.text("\(ownerID):\(id)"), .text(ownerID), .text(id), .text(title), .text(source.stored), .date(due)]
+        )
     }
 
     func openActions() async throws(ActionsRepositoryError) -> [OpenAction] {
@@ -75,6 +82,19 @@ struct LocalActionsRepository: ActionsRepository {
                       let source = ActionSource(stored: row.text("source") ?? "") else { return nil }
                 return DoneAction(id: id, title: title, source: source, completed: completed)
             }
+        } catch {
+            throw .unavailable
+        }
+    }
+
+    func add(_ action: NewAction) async throws(ActionsRepositoryError) {
+        try? await Task.sleep(for: delay / 2)
+        do {
+            try await setup.run()
+            try await Self.insert(
+                id: UUID().uuidString, title: action.title, source: action.source,
+                due: Calendar.current.startOfDay(for: action.due), ownerID: ownerID, into: database
+            )
         } catch {
             throw .unavailable
         }

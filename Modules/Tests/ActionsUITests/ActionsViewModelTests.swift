@@ -69,6 +69,15 @@ struct ActionsViewModelTests {
         #expect(viewModel.state == .failed(.unavailable))
     }
 
+    @Test func refreshingShowsWhatIsThereNow() async {
+        let load = MutableLoad(overview)
+        let viewModel = RealActionsViewModel(loadActions: load, completeAction: StubCompleteAction(), reopenAction: StubReopenAction())
+        await viewModel.load()
+        load.overview = ActionsOverview(audience: overview.audience, actions: [second])
+        await viewModel.refresh()
+        #expect(viewModel.state == .loaded(load.overview))
+    }
+
     @Test func loadingTwiceDoesNotGoBackToLoading() async {
         let viewModel = viewModel()
         await viewModel.load()

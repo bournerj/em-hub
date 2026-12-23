@@ -20,6 +20,26 @@ struct PointerTests {
         waiting.cancel()
         await waiting.value
     }
+
+    /// Compared with what the Mac says, as someone may be using the mouse while this runs.
+    @Test func knowsWhetherTheButtonIsDown() {
+        #expect(DSPointer.isPressed == (NSEvent.pressedMouseButtons > 0))
+    }
+}
+
+struct FormMenuTests {
+    private func choices(whenChosen choice: Int?) async throws -> [String] {
+        let menu = DSFormMenu(
+            "Area", prompt: "Choose an area", selection: .constant(choice), options: [(1, "Finance"), (2, "People")]
+        )
+        return try await HostedScreen(menu).choices(from: "Area")
+    }
+
+    /// Once something is chosen, choosing nothing is no longer on offer.
+    @Test func thePromptIsOnlyThereUntilSomethingIsChosen() async throws {
+        #expect(try await choices(whenChosen: nil) == ["Choose an area", "Finance", "People"])
+        #expect(try await choices(whenChosen: 2) == ["Finance", "People"])
+    }
 }
 
 struct SidebarPinningTests {

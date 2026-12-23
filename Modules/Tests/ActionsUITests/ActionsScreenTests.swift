@@ -16,7 +16,8 @@ private struct Flaky: LoadActions {
     }
 }
 
-private struct Refuses: CompleteAction, ReopenAction {
+private struct Refuses: CompleteAction, ReopenAction, AddAction {
+    func callAsFunction(_ action: NewAction) async throws(ActionsError) { throw .unavailable }
     func callAsFunction(id: String) async throws(ActionsError) { throw .unavailable }
 }
 
@@ -64,7 +65,7 @@ struct ActionsScreenTests {
         let screen = HostedScreen(NavigationStack {
             ActionsScreen(viewModel: RealActionsViewModel(
                 loadActions: component.loadActions, completeAction: Refuses(), reopenAction: Refuses()
-            ))
+            ), addAction: Refuses())
         })
         try await screen.press(open.completeLabel)
         try await screen.waitFor(String(localized: ActionsStrings.completeFailed(open.title)))
@@ -74,7 +75,7 @@ struct ActionsScreenTests {
 
     @Test func tryAgainLoadsTheActions() async throws {
         let screen = HostedScreen(NavigationStack {
-            ActionsScreen(viewModel: RealActionsViewModel(loadActions: Flaky(), completeAction: Refuses(), reopenAction: Refuses()))
+            ActionsScreen(viewModel: RealActionsViewModel(loadActions: Flaky(), completeAction: Refuses(), reopenAction: Refuses()), addAction: Refuses())
         })
         try await screen.press("Try again")
         try await screen.waitFor(String(localized: ActionsStrings.sectionOpen))

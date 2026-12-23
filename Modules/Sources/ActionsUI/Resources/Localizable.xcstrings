@@ -49,6 +49,138 @@
         }
       }
     },
+    "actions.add.cancel": {
+      "comment": "Button that closes the form for a new action without adding it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "actions.add.error_action": {
+      "comment": "Shown when somebody adds an action without saying what needs doing.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Say what needs doing."
+          }
+        }
+      }
+    },
+    "actions.add.error_area": {
+      "comment": "Shown when somebody adds an action without choosing an area.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose an area."
+          }
+        }
+      }
+    },
+    "actions.add.error_save": {
+      "comment": "Shown when saving a new action did not work.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't add the action. Try again."
+          }
+        }
+      }
+    },
+    "actions.add.field_action": {
+      "comment": "Label of the field for what needs doing, in the form for a new action.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Action"
+          }
+        }
+      }
+    },
+    "actions.add.field_area": {
+      "comment": "Label of the menu for the part of the app a new action is about.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Area"
+          }
+        }
+      }
+    },
+    "actions.add.field_due": {
+      "comment": "Label of the field for the day a new action is due.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Due"
+          }
+        }
+      }
+    },
+    "actions.add.prompt_action": {
+      "comment": "Hint inside the empty field for what needs doing.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What needs doing?"
+          }
+        }
+      }
+    },
+    "actions.add.prompt_area": {
+      "comment": "Shown in the area menu until an area is chosen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose an area"
+          }
+        }
+      }
+    },
+    "actions.add.title": {
+      "comment": "Title of the form for a new action, its main button, and the spoken label of the plus button that opens it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add action"
+          }
+        }
+      }
+    },
+    "actions.announce.added": {
+      "comment": "Said by the screen reader after an action is added. %@ is the action's title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added: %@"
+          }
+        }
+      }
+    },
     "actions.announce.completed": {
       "comment": "Said by the screen reader after an action is marked done. %@ is the action's title.",
       "extractionState": "manual",

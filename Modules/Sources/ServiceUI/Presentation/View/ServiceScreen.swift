@@ -4,6 +4,7 @@ import SwiftUI
 
 struct ServiceScreen<ViewModel: ServiceViewModel>: View {
     let viewModel: ViewModel
+    let onAddAction: () -> Void
     let openIncident: (IncidentRoute) -> Void
 
     var body: some View {
@@ -12,7 +13,7 @@ struct ServiceScreen<ViewModel: ServiceViewModel>: View {
             .navigationSubtitle(Text(ServiceStrings.subtitle))
             .dsInspector(hasSelection: viewModel.selectedTicket != nil, onDismiss: { viewModel.select(ticketID: nil) }) {
                 if let ticket = viewModel.selectedTicket {
-                    TicketPanel(ticket: ticket) { viewModel.select(ticketID: nil) }
+                    TicketPanel(ticket: ticket, onAddAction: onAddAction) { viewModel.select(ticketID: nil) }
                 }
             }
             .task { await viewModel.load() }
@@ -119,6 +120,7 @@ struct ServiceScreen<ViewModel: ServiceViewModel>: View {
 /// The side panel for one support ticket.
 struct TicketPanel: View {
     let ticket: SupportTicket
+    let onAddAction: () -> Void
     let onClose: () -> Void
 
     var body: some View {
@@ -132,6 +134,7 @@ struct TicketPanel: View {
                     Text(entry.line).dsTextStyle(.callout, .secondary)
                 }
             }
+            DSButton(ServiceStrings.addAction, kind: .secondary, action: onAddAction)
         }
     }
 }

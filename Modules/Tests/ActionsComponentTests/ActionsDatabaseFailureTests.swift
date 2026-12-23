@@ -26,6 +26,8 @@ struct ActionsDatabaseFailureTests {
         await #expect(throws: ActionsRepositoryError.unavailable) { try await repository.doneActions(limit: 5) }
         await #expect(throws: ActionsError.unavailable) { try await actions.completeAction(id: id) }
         await #expect(throws: ActionsError.unavailable) { try await actions.reopenAction(id: id) }
+        let new = try #require(NewAction(title: "Ask Tom", source: .escalation, due: .now))
+        await #expect(throws: ActionsError.unavailable) { try await actions.addAction(new) }
     }
 
     @Test(arguments: ["nonsense", "area:nowhere"])

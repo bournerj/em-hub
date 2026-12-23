@@ -4,11 +4,15 @@ import SwiftUI
 
 struct ActionsScreen<ViewModel: ActionsViewModel>: View {
     let viewModel: ViewModel
+    let addAction: any AddAction
+    @State private var addRequest: AddActionRequest?
 
     var body: some View {
         DSScreen { content }
             .navigationTitle(Text(ActionsStrings.title))
             .navigationSubtitle(Text(subtitle))
+            .dsAddButton(ActionsStrings.add) { addRequest = AddActionRequest(source: nil, dueInDays: 0) }
+            .modifier(AddActionPresenter(request: $addRequest, addAction: addAction) { await viewModel.refresh() })
             .dsAnnouncing(viewModel.announcement)
             .task { await viewModel.load() }
     }

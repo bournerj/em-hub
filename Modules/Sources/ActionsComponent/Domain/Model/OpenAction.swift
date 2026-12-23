@@ -2,7 +2,8 @@ import EMCore
 import Foundation
 
 /// The area of the app an action came from.
-public enum ActionArea: String, Hashable, Sendable {
+public enum ActionArea: String, CaseIterable, Hashable, Sendable {
+    // In the order of the sidebar.
     case engineering, delivery, service, security, finance, people, goals, risks
 }
 
@@ -46,6 +47,28 @@ public struct OpenAction: Identifiable, Hashable, Sendable {
     /// Overdue and today's actions come first, then the next seven days.
     public var group: ActionGroup {
         if dueIn <= .zero { .today } else if dueIn <= .seconds(7 * 86400) { .thisWeek } else { .later }
+    }
+}
+
+/// An action somebody is adding. It always says what to do.
+public struct NewAction: Hashable, Sendable {
+    public let title: String
+    public let source: ActionSource
+    /// The day it is due. The time of day doesn't matter.
+    public let due: Date
+
+    /// Nil if the title has nothing in it but spaces.
+    public init?(title: String, source: ActionSource, due: Date) {
+        guard let title = Self.cleaned(title) else { return nil }
+        self.title = title
+        self.source = source
+        self.due = due
+    }
+
+    /// The title without spaces around it, or nil if that leaves nothing.
+    public static func cleaned(_ title: String) -> String? {
+        let cleaned = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        return cleaned.isEmpty ? nil : cleaned
     }
 }
 

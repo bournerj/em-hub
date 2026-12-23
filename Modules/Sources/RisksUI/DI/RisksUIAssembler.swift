@@ -10,10 +10,12 @@ public struct RisksUIAssembler {
         self.risksComponentAssembler = risksComponentAssembler
     }
 
-    public func makeRisksScreen() -> some View {
+    /// - Parameter onAddAction: Opens the form for a new action.
+    public func makeRisksScreen(onAddAction: @escaping () -> Void) -> some View {
         RisksRoot(
             loadRisks: risksComponentAssembler.loadRisks, changeRiskLevel: risksComponentAssembler.changeRiskLevel,
-            addRiskMitigation: risksComponentAssembler.addRiskMitigation, acknowledgeRisk: risksComponentAssembler.acknowledgeRisk
+            addRiskMitigation: risksComponentAssembler.addRiskMitigation, acknowledgeRisk: risksComponentAssembler.acknowledgeRisk,
+            onAddAction: onAddAction
         )
     }
 }
@@ -21,11 +23,13 @@ public struct RisksUIAssembler {
 /// Keeps the view model alive while the app re-draws around the screen.
 private struct RisksRoot: View {
     @State private var viewModel: RealRisksViewModel
+    private let onAddAction: () -> Void
 
     init(
         loadRisks: any LoadRisks, changeRiskLevel: any ChangeRiskLevel, addRiskMitigation: any AddRiskMitigation,
-        acknowledgeRisk: any AcknowledgeRisk
+        acknowledgeRisk: any AcknowledgeRisk, onAddAction: @escaping () -> Void
     ) {
+        self.onAddAction = onAddAction
         _viewModel = State(initialValue: RealRisksViewModel(
             loadRisks: loadRisks, changeRiskLevel: changeRiskLevel, addRiskMitigation: addRiskMitigation,
             acknowledgeRisk: acknowledgeRisk
@@ -33,6 +37,6 @@ private struct RisksRoot: View {
     }
 
     var body: some View {
-        RisksScreen(viewModel: viewModel)
+        RisksScreen(viewModel: viewModel, onAddAction: onAddAction)
     }
 }

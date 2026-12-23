@@ -15,8 +15,9 @@ public struct DeliveryUIAssembler {
         DeliveryRollupRoot(loadDeliveryRollup: deliveryComponentAssembler.loadDeliveryRollup)
     }
 
-    public func makeDeliveryScreen() -> some View {
-        DeliveryRoot(loadDelivery: deliveryComponentAssembler.loadDelivery)
+    /// - Parameter onAddAction: Opens the form for a new action.
+    public func makeDeliveryScreen(onAddAction: @escaping () -> Void) -> some View {
+        DeliveryRoot(loadDelivery: deliveryComponentAssembler.loadDelivery, onAddAction: onAddAction)
     }
 }
 
@@ -24,12 +25,15 @@ public struct DeliveryUIAssembler {
 private struct DeliveryRoot: View {
     @State private var viewModel: RealDeliveryViewModel
 
-    init(loadDelivery: any LoadDelivery) {
+    private let onAddAction: () -> Void
+
+    init(loadDelivery: any LoadDelivery, onAddAction: @escaping () -> Void) {
+        self.onAddAction = onAddAction
         _viewModel = State(initialValue: RealDeliveryViewModel(loadDelivery: loadDelivery))
     }
 
     var body: some View {
-        DeliveryScreen(viewModel: viewModel)
+        DeliveryScreen(viewModel: viewModel, onAddAction: onAddAction)
     }
 }
 

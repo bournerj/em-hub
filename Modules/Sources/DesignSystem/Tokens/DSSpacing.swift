@@ -32,6 +32,8 @@ public enum DSSize {
     /// The sidebar can be dragged between these.
     public static let sidebarMinWidth: CGFloat = 180
     public static let sidebarMaxWidth: CGFloat = 280
+    /// Width of a sheet with a short form.
+    static let formSheetWidth: CGFloat = 400
     static let control: CGFloat = 28
     static let hairline: CGFloat = 1
     static let rule: CGFloat = 2

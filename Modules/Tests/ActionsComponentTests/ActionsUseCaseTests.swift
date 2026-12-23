@@ -19,6 +19,7 @@ private func repository(
 private struct FailingRepository: ActionsRepository {
     func openActions() async throws(ActionsRepositoryError) -> [OpenAction] { throw .unavailable }
     func doneActions(limit: Int) async throws(ActionsRepositoryError) -> [DoneAction] { throw .unavailable }
+    func add(_ action: NewAction) async throws(ActionsRepositoryError) { throw .unavailable }
     func complete(id: String) async throws(ActionsRepositoryError) { throw .unavailable }
     func reopen(id: String) async throws(ActionsRepositoryError) { throw .unavailable }
 }
@@ -42,6 +43,49 @@ struct LoadActionsTests {
     @Test func mapsRepositoryErrors() async {
         let useCase = LoadActionsUseCase(repository: FailingRepository(), audience: .engineeringManager(team: "Payments"))
         await #expect(throws: ActionsError.unavailable) { try await useCase() }
+    }
+}
+
+struct AddActionTests {
+    private let source = ActionSource.area(.finance)
+
+    @Test func theTitleHasNoSpacesAroundItAndCannotBeEmpty() {
+        #expect(NewAction(title: "  Ask Tom \n", source: source, due: december17)?.title == "Ask Tom")
+        #expect(NewAction(title: " \n ", source: source, due: december17) == nil)
+        #expect(NewAction.cleaned("") == nil)
+    }
+
+    @Test func aNewActionJoinsTheListForItsDayAndCanBeCompleted() async throws {
+        let repository = repository()
+        let due = december17 + 86400
+        let load = LoadActionsUseCase(repository: repository, audience: .engineeringManager(team: "Payments"))
+        try await AddActionUseCase(repository: repository)(try #require(NewAction(title: "Ask Tom", source: source, due: due)))
+        let overview = try await load()
+        #expect(overview.actions.count == 6)
+        let added = try #require(overview.actions.first { $0.title == "Ask Tom" })
+        #expect(added.source == source)
+        #expect(added.due == Calendar.current.startOfDay(for: due))
+        #expect(added.dueIn == .seconds(86400))
+        #expect(added.group == .thisWeek)
+        try await repository.complete(id: added.id)
+        #expect(try await load().done.map(\.title) == ["Ask Tom"])
+    }
+
+    @Test func addingFirstStillKeepsTheStartingListAndTwoAlikeAreSeparate() async throws {
+        let database = try LocalDatabase()
+        let sam = repository(owner: "sam", database: database)
+        let action = try #require(NewAction(title: "Ask Tom", source: .escalation, due: december17))
+        try await sam.add(action)
+        try await sam.add(action)
+        let actions = try await sam.openActions()
+        #expect(actions.count == 7)
+        #expect(Set(actions.map(\.id)).count == 7)
+        #expect(try await repository(owner: "ines", database: database).openActions().count == 5)
+    }
+
+    @Test func mapsRepositoryErrors() async throws {
+        let action = try #require(NewAction(title: "Ask Tom", source: source, due: december17))
+        await #expect(throws: ActionsError.unavailable) { try await AddActionUseCase(repository: FailingRepository())(action) }
     }
 }
 

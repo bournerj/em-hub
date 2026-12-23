@@ -56,6 +56,28 @@ struct ComponentSnapshotTests {
         }, width: 360)
     }
 
+    @Test func formSheet() {
+        assertAppearances(of: FormExample(text: "Ask Tom about the invoice", choice: 1), width: 432)
+    }
+
+    @Test func formSheetWithProblems() {
+        assertAppearances(of: FormExample(
+            textError: "Say what needs doing.", choiceError: "Choose an area.", failure: "Couldn't add it. Try again."
+        ), width: 432)
+    }
+
+    @Test func buttonRowsWrapWhenNarrow() {
+        let row = DSButtonRow {
+            DSButton("Send reply", action: {})
+            DSButton("Acknowledge", kind: .secondary, action: {})
+            DSButton("Add action", kind: .secondary, action: {})
+        }
+        assertAppearances(of: VStack(alignment: .leading, spacing: 24) {
+            row.frame(width: 360, alignment: .leading)
+            row.frame(width: 240, alignment: .leading)
+        }, width: 400)
+    }
+
     @Test func stats() {
         assertAppearances(of: DSStatStrip {
             DSStat(label: "Uptime", value: "99.97%", caption: "Above target", tone: .good)
@@ -158,5 +180,23 @@ struct ComponentSnapshotTests {
                 DSRoadmapLane(id: "b", label: "Identity", bars: [bar("b", "Passkeys, 2 weeks late", 0.1, 1, .warn)]),
             ]
         ), width: 420)
+    }
+}
+
+private struct FormExample: View {
+    var text = ""
+    var choice: Int?
+    var textError: LocalizedStringResource?
+    var choiceError: LocalizedStringResource?
+    var failure: LocalizedStringResource?
+    @FocusState private var isFocused: Bool
+
+    var body: some View {
+        let day = Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 17))!
+        DSFormSheet("Add action", cancel: "Cancel", save: "Add action", failure: failure, onCancel: {}, onSave: {}) {
+            DSFormTextField("Action", prompt: "What needs doing?", text: .constant(text), error: textError, isFocused: $isFocused)
+            DSFormMenu("Area", prompt: "Choose an area", selection: .constant(choice), options: [(1, "Finance"), (2, "People")], error: choiceError)
+            DSFormDate("Due", selection: .constant(day), earliest: day)
+        }
     }
 }

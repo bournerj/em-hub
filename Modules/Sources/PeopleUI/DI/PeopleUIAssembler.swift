@@ -17,8 +17,9 @@ public struct PeopleUIAssembler {
 
     /// The People overview. Choosing a person opens their record inside this
     /// screen, with a back button.
-    public func makePeopleScreen() -> some View {
-        PeopleRoot(peopleComponentAssembler: peopleComponentAssembler)
+    /// - Parameter onAddAction: Opens the form for a new action.
+    public func makePeopleScreen(onAddAction: @escaping () -> Void) -> some View {
+        PeopleRoot(peopleComponentAssembler: peopleComponentAssembler, onAddAction: onAddAction)
     }
 }
 
@@ -26,11 +27,13 @@ public struct PeopleUIAssembler {
 /// around the screen.
 private struct PeopleRoot: View {
     let peopleComponentAssembler: PeopleComponentAssembler
+    let onAddAction: () -> Void
     @State private var viewModel: RealPeopleViewModel
     @State private var path: [PersonRoute] = []
 
-    init(peopleComponentAssembler: PeopleComponentAssembler) {
+    init(peopleComponentAssembler: PeopleComponentAssembler, onAddAction: @escaping () -> Void) {
         self.peopleComponentAssembler = peopleComponentAssembler
+        self.onAddAction = onAddAction
         _viewModel = State(initialValue: RealPeopleViewModel(loadPeople: peopleComponentAssembler.loadPeople))
     }
 
@@ -38,7 +41,7 @@ private struct PeopleRoot: View {
         NavigationStack(path: $path) {
             PeopleScreen(viewModel: viewModel) { path.append($0) }
                 .navigationDestination(for: PersonRoute.self) { route in
-                    PersonRoot(route: route, loadPerson: peopleComponentAssembler.loadPerson)
+                    PersonRoot(route: route, loadPerson: peopleComponentAssembler.loadPerson, onAddAction: onAddAction)
                 }
         }
     }
@@ -46,15 +49,17 @@ private struct PeopleRoot: View {
 
 private struct PersonRoot: View {
     let route: PersonRoute
+    let onAddAction: () -> Void
     @State private var viewModel: RealPersonViewModel
 
-    init(route: PersonRoute, loadPerson: any LoadPerson) {
+    init(route: PersonRoute, loadPerson: any LoadPerson, onAddAction: @escaping () -> Void) {
+        self.onAddAction = onAddAction
         self.route = route
         _viewModel = State(initialValue: RealPersonViewModel(id: route.id, loadPerson: loadPerson))
     }
 
     var body: some View {
-        PersonScreen(viewModel: viewModel, route: route)
+        PersonScreen(viewModel: viewModel, route: route, onAddAction: onAddAction)
     }
 }
 

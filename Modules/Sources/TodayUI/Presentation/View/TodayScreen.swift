@@ -5,6 +5,8 @@ import TodayComponent
 
 struct TodayScreen<ViewModel: TodayViewModel>: View {
     let viewModel: ViewModel
+    /// Opens the form for a new action in the item's area.
+    let onAddAction: (Area) -> Void
 
     var body: some View {
         DSScreen {
@@ -16,7 +18,7 @@ struct TodayScreen<ViewModel: TodayViewModel>: View {
         .navigationSubtitle(subtitle)
         .dsInspector(hasSelection: viewModel.state.selectedItem != nil, onDismiss: { viewModel.select(itemID: nil) }) {
             if let item = viewModel.state.selectedItem {
-                ItemDetailPanel(viewModel: viewModel, item: item)
+                ItemDetailPanel(viewModel: viewModel, item: item) { onAddAction(item.area) }
             }
         }
         .dsAnnouncing(viewModel.state.announcement?.designAnnouncement)
@@ -94,6 +96,7 @@ struct TodayScreen<ViewModel: TodayViewModel>: View {
 struct ItemDetailPanel<ViewModel: TodayViewModel>: View {
     let viewModel: ViewModel
     let item: AttentionItem
+    let onAddAction: () -> Void
 
     var body: some View {
         DSDetailPanel {
@@ -123,8 +126,11 @@ struct ItemDetailPanel<ViewModel: TodayViewModel>: View {
                 if let failure = viewModel.state.replyFailure {
                     DSStatusText(failure.text, tone: .bad)
                 }
-                DSButton(TodayStrings.headSendReply, isLoading: viewModel.state.isReplying) {
-                    Task { await viewModel.sendReply() }
+                DSButtonRow {
+                    DSButton(TodayStrings.headSendReply, isLoading: viewModel.state.isReplying) {
+                        Task { await viewModel.sendReply() }
+                    }
+                    addActionButton
                 }
             } else {
                 DSNoteField(
@@ -138,10 +144,17 @@ struct ItemDetailPanel<ViewModel: TodayViewModel>: View {
                 if let failure = viewModel.state.escalationFailure {
                     DSStatusText(failure.text, tone: .bad)
                 }
-                DSButton(TodayStrings.escalate, isLoading: viewModel.state.isEscalating) {
-                    Task { await viewModel.escalate() }
+                DSButtonRow {
+                    DSButton(TodayStrings.escalate, isLoading: viewModel.state.isEscalating) {
+                        Task { await viewModel.escalate() }
+                    }
+                    addActionButton
                 }
             }
         }
+    }
+
+    private var addActionButton: some View {
+        DSButton(TodayStrings.addAction, kind: .secondary, action: onAddAction)
     }
 }

@@ -4,6 +4,7 @@ import SwiftUI
 
 struct RisksScreen<ViewModel: RisksViewModel>: View {
     let viewModel: ViewModel
+    let onAddAction: () -> Void
 
     var body: some View {
         DSScreen { content }
@@ -11,7 +12,7 @@ struct RisksScreen<ViewModel: RisksViewModel>: View {
             .navigationSubtitle(Text(subtitle))
             .dsInspector(hasSelection: viewModel.selectedRisk != nil, onDismiss: { viewModel.select(riskID: nil) }) {
                 if let risk = viewModel.selectedRisk {
-                    RiskPanel(risk: risk, viewModel: viewModel, isHeadOfEngineering: isHeadOfEngineering) {
+                    RiskPanel(risk: risk, viewModel: viewModel, isHeadOfEngineering: isHeadOfEngineering, onAddAction: onAddAction) {
                         viewModel.select(riskID: nil)
                     }
                 }
@@ -159,6 +160,7 @@ struct RiskPanel<ViewModel: RisksViewModel>: View {
     let risk: Risk
     let viewModel: ViewModel
     let isHeadOfEngineering: Bool
+    let onAddAction: () -> Void
     let onClose: () -> Void
     @State private var newStep = ""
 
@@ -195,6 +197,7 @@ struct RiskPanel<ViewModel: RisksViewModel>: View {
                     let text = newStep
                     Task { if await viewModel.addStep(riskID: risk.id, text: text) { newStep = "" } }
                 }
+                DSButton(RisksStrings.addAction, kind: .secondary, action: onAddAction)
             }
         }
         .onChange(of: risk.id) { newStep = "" }

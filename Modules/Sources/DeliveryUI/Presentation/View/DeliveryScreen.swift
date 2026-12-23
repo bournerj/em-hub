@@ -4,6 +4,7 @@ import SwiftUI
 
 struct DeliveryScreen<ViewModel: DeliveryViewModel>: View {
     let viewModel: ViewModel
+    let onAddAction: () -> Void
 
     var body: some View {
         DSScreen { content }
@@ -11,7 +12,7 @@ struct DeliveryScreen<ViewModel: DeliveryViewModel>: View {
             .navigationSubtitle(subtitle)
             .dsInspector(hasSelection: viewModel.selectedItem != nil, onDismiss: { viewModel.select(itemID: nil) }) {
                 if let item = viewModel.selectedItem {
-                    WorkItemPanel(item: item) { viewModel.select(itemID: nil) }
+                    WorkItemPanel(item: item, onAddAction: onAddAction) { viewModel.select(itemID: nil) }
                 }
             }
             .task { await viewModel.load() }
@@ -119,6 +120,7 @@ struct DeliveryScreen<ViewModel: DeliveryViewModel>: View {
 /// The side panel for one piece of work.
 struct WorkItemPanel: View {
     let item: WorkItem
+    let onAddAction: () -> Void
     let onClose: () -> Void
 
     var body: some View {
@@ -134,6 +136,7 @@ struct WorkItemPanel: View {
             ForEach(item.history) { event in
                 Text(event.line).dsTextStyle(.callout, .secondary)
             }
+            DSButton(DeliveryStrings.addAction, kind: .secondary, action: onAddAction)
         }
     }
 }

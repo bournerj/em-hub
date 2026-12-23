@@ -293,4 +293,84 @@ enum ActionsStrings {
         )
     }
 
+    /// Title of the form for a new action, its main button, and the spoken label of the plus button that opens it.
+    static let add = LocalizedStringResource(
+        "actions.add.title",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Title of the form for a new action, its main button, and the spoken label of the plus button that opens it."
+    )
+
+    /// Button that closes the form for a new action without adding it.
+    static let addCancel = LocalizedStringResource(
+        "actions.add.cancel",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Button that closes the form for a new action without adding it."
+    )
+
+    /// Label of the field for what needs doing, in the form for a new action.
+    static let addTitleField = LocalizedStringResource(
+        "actions.add.field_action",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Label of the field for what needs doing, in the form for a new action."
+    )
+
+    /// Hint inside the empty field for what needs doing.
+    static let addTitlePrompt = LocalizedStringResource(
+        "actions.add.prompt_action",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Hint inside the empty field for what needs doing."
+    )
+
+    /// Shown when somebody adds an action without saying what needs doing.
+    static let addTitleMissing = LocalizedStringResource(
+        "actions.add.error_action",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Shown when somebody adds an action without saying what needs doing."
+    )
+
+    /// Label of the menu for the part of the app a new action is about.
+    static let addAreaField = LocalizedStringResource(
+        "actions.add.field_area",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Label of the menu for the part of the app a new action is about."
+    )
+
+    /// Shown in the area menu until an area is chosen.
+    static let addAreaPrompt = LocalizedStringResource(
+        "actions.add.prompt_area",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Shown in the area menu until an area is chosen."
+    )
+
+    /// Shown when somebody adds an action without choosing an area.
+    static let addAreaMissing = LocalizedStringResource(
+        "actions.add.error_area",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Shown when somebody adds an action without choosing an area."
+    )
+
+    /// Label of the field for the day a new action is due.
+    static let addDueField = LocalizedStringResource(
+        "actions.add.field_due",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Label of the field for the day a new action is due."
+    )
+
+    /// Shown when saving a new action did not work.
+    static let addFailed = LocalizedStringResource(
+        "actions.add.error_save",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Shown when saving a new action did not work."
+    )
+
+    /// Said by the screen reader after an action is added. %@ is the action's title.
+    static func added(_ a: String) -> LocalizedStringResource {
+        LocalizedStringResource(
+            "actions.announce.added",
+            defaultValue: "\(a)",
+            bundle: .atURL(Bundle.module.bundleURL),
+            comment: "Said by the screen reader after an action is added. %@ is the action's title."
+        )
+    }
+
 }

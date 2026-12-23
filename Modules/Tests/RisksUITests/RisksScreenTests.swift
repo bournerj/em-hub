@@ -37,14 +37,14 @@ struct RisksScreenTests {
     private let head = RisksComponentAssembler(source: .sample(delay: .zero), audience: .headOfEngineering)
 
     private func screen(_ component: RisksComponentAssembler) -> HostedScreen {
-        HostedScreen(NavigationStack { RisksUIAssembler(risksComponentAssembler: component).makeRisksScreen() })
+        HostedScreen(NavigationStack { RisksUIAssembler(risksComponentAssembler: component).makeRisksScreen {} })
     }
 
     private func screen(loading load: any LoadRisks) -> HostedScreen {
         HostedScreen(NavigationStack {
             RisksScreen(viewModel: RealRisksViewModel(
                 loadRisks: load, changeRiskLevel: Refuses(), addRiskMitigation: Refuses(), acknowledgeRisk: Refuses()
-            ))
+            )) {}
         })
     }
 
@@ -54,6 +54,23 @@ struct RisksScreenTests {
         try await screen.waitFor(try #require(overview.risks.first).title)
         for risk in overview.risks { #expect(screen.spoken.contains(risk.title)) }
         for decision in overview.decisions { #expect(screen.spoken.contains(decision.reason)) }
+    }
+
+    @Test func onlyAManagerCanAddAnActionFromARisk() async throws {
+        let risk = try #require(try await manager.loadRisks().risks.first)
+        var asked = 0
+        let own = HostedScreen(NavigationStack {
+            RisksUIAssembler(risksComponentAssembler: manager).makeRisksScreen { asked += 1 }
+        })
+        try await own.press(risk.title)
+        try await own.press("Add action")
+        #expect(asked == 1)
+
+        let shared = try #require(try await head.loadRisks().risks.first)
+        let heads = screen(head)
+        try await heads.press(shared.title)
+        try await heads.waitFor("Close panel")
+        #expect(!heads.spoken.contains("Add action"))
     }
 
     @Test func aManagerCanChangeTheLevelAddAStepAndClose() async throws {

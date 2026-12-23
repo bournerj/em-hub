@@ -40,7 +40,7 @@ public struct DSSegmentedControl<Value: Hashable>: View {
     }
 }
 
-/// A single line of text to type into. `onSubmit` runs when the person presses
+/// A single line of text to type into. The label is its hint. `onSubmit` runs when the person presses
 /// Return. While `isWorking` it ignores typing and shows a spinner.
 public struct DSTextField: View {
     private let label: LocalizedStringResource

@@ -1,4 +1,6 @@
+import ActionsComponent
 import AppKit
+import EMCore
 import LocalStore
 import ScreenTesting
 import SessionComponent
@@ -58,6 +60,61 @@ struct NavigationTests {
         list.deselectAll(nil)
         try await Task.sleep(for: .milliseconds(200))
         #expect(screen.title == title)
+    }
+
+    private func open(_ row: Int, _ title: String, on screen: HostedScreen) async throws {
+        try #require(screen.views(NSTableView.self).first).selectRowIndexes([row], byExtendingSelection: false)
+        try await screen.waitUntil("\(title) opens") { screen.title == title }
+    }
+
+    /// Opens the form from a panel, checks which area it starts with, and leaves it.
+    private func checkForm(on screen: HostedScreen, startsWith area: String) async throws {
+        try await screen.press("Add action")
+        let form = try await screen.sheet()
+        try await form.waitFor("Area: \(area)")
+        try await form.press("Cancel")
+        try await screen.waitUntilSheetCloses()
+    }
+
+    @Test func aManagerCanAddAnActionFromEveryPanel() async throws {
+        let sam = try #require(try await model.sessionComponentAssembler.listAccounts().first)
+        let root = CompositionRoot(viewer: sam, reportsToName: nil, database: try LocalDatabase())
+        let screen = try await signedIn("sam")
+        for (row, title, item) in [
+            (5, "Delivery", try #require(try await root.deliveryComponentAssembler.loadDelivery().items.first).title),
+            (6, "Service", try #require(try await root.serviceComponentAssembler.loadService().tickets.first).title),
+            (9, "People", try #require(try await root.peopleComponentAssembler.loadPeople().people.first).name),
+            (12, "Risks and decisions", try #require(try await root.risksComponentAssembler.loadRisks().risks.first).title),
+        ] {
+            try await open(row, title, on: screen)
+            try await screen.press(item)
+            try await checkForm(on: screen, startsWith: title)
+        }
+    }
+
+    @Test func anActionAddedFromTodayIsInMyActions() async throws {
+        let screen = try await signedIn("sam")
+        try await screen.press("Cloud spend spiked on ledger-service")
+        try await screen.press("Add action")
+        let form = try await screen.sheet()
+        try await form.waitFor("Area: Finance")
+        try await form.type("Ask Tom to own the ledger spend")
+        try await form.press("Add action")
+        try await screen.waitUntilSheetCloses()
+        try await open(2, "My actions", on: screen)
+        try await screen.waitFor("Mark done: Ask Tom to own the ledger spend")
+    }
+
+    @Test func theHeadsActionComesFromTheEscalation() async throws {
+        let screen = try await signedIn("morgan")
+        try await screen.press("Only one person understands the ledger service")
+        try await checkForm(on: screen, startsWith: "Escalation")
+    }
+
+    @Test func onlyRealAreasAreWhereAnActionComesFrom() {
+        #expect(Area.today.actionSource == nil && Area.myActions.actionSource == nil)
+        for area in Area.allCases.dropFirst(2) { #expect(area.actionSource != nil, "\(area)") }
+        #expect(Area.risks.actionSource == .area(.risks))
     }
 
     @Test func signingInAndSwitchingAccount() async throws {

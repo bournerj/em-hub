@@ -5,6 +5,7 @@ import SwiftUI
 struct IncidentScreen<ViewModel: IncidentViewModel>: View {
     let viewModel: ViewModel
     let route: IncidentRoute
+    let onAddAction: () -> Void
     @State private var showsReview = true
 
     var body: some View {
@@ -13,7 +14,7 @@ struct IncidentScreen<ViewModel: IncidentViewModel>: View {
             .navigationSubtitle(route.date.shortDateText)
             .inspector(isPresented: $showsReview) {
                 if case .loaded(let incident) = viewModel.state {
-                    ReviewPanel(review: incident.review) { showsReview = false }
+                    ReviewPanel(review: incident.review, onAddAction: onAddAction) { showsReview = false }
                 }
             }
             .task { await viewModel.load() }
@@ -112,6 +113,7 @@ struct IncidentScreen<ViewModel: IncidentViewModel>: View {
 /// The side panel with what the team learned from the incident.
 struct ReviewPanel: View {
     let review: IncidentReview
+    let onAddAction: () -> Void
     let onClose: () -> Void
 
     var body: some View {
@@ -136,6 +138,7 @@ struct ReviewPanel: View {
                     Text(work.text).dsTextStyle(.callout, .secondary)
                 }
             }
+            DSButton(ServiceStrings.addAction, kind: .secondary, action: onAddAction)
         }
     }
 }

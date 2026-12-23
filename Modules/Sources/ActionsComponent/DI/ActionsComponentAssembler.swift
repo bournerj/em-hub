@@ -13,6 +13,7 @@ public enum ActionsSource: Sendable {
 /// Wires up this component's internals and exposes only its use cases.
 public final class ActionsComponentAssembler: Sendable {
     public let loadActions: any LoadActions
+    public let addAction: any AddAction
     public let completeAction: any CompleteAction
     public let reopenAction: any ReopenAction
 
@@ -26,6 +27,7 @@ public final class ActionsComponentAssembler: Sendable {
             LocalActionsRepository(database: database, ownerID: accountID, audience: audience, delay: delay)
         }
         loadActions = LoadActionsUseCase(repository: repository, audience: audience)
+        addAction = AddActionUseCase(repository: repository)
         completeAction = CompleteActionUseCase(repository: repository)
         reopenAction = ReopenActionUseCase(repository: repository)
     }

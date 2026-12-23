@@ -17,8 +17,9 @@ public struct ServiceUIAssembler {
 
     /// The Service overview. Choosing an incident opens it inside this screen,
     /// with a back button.
-    public func makeServiceScreen() -> some View {
-        ServiceRoot(serviceComponentAssembler: serviceComponentAssembler)
+    /// - Parameter onAddAction: Opens the form for a new action.
+    public func makeServiceScreen(onAddAction: @escaping () -> Void) -> some View {
+        ServiceRoot(serviceComponentAssembler: serviceComponentAssembler, onAddAction: onAddAction)
     }
 }
 
@@ -26,19 +27,21 @@ public struct ServiceUIAssembler {
 /// around the screen.
 private struct ServiceRoot: View {
     let serviceComponentAssembler: ServiceComponentAssembler
+    let onAddAction: () -> Void
     @State private var viewModel: RealServiceViewModel
     @State private var path: [IncidentRoute] = []
 
-    init(serviceComponentAssembler: ServiceComponentAssembler) {
+    init(serviceComponentAssembler: ServiceComponentAssembler, onAddAction: @escaping () -> Void) {
         self.serviceComponentAssembler = serviceComponentAssembler
+        self.onAddAction = onAddAction
         _viewModel = State(initialValue: RealServiceViewModel(loadService: serviceComponentAssembler.loadService))
     }
 
     var body: some View {
         NavigationStack(path: $path) {
-            ServiceScreen(viewModel: viewModel) { path.append($0) }
+            ServiceScreen(viewModel: viewModel, onAddAction: onAddAction) { path.append($0) }
                 .navigationDestination(for: IncidentRoute.self) { route in
-                    IncidentRoot(route: route, loadIncident: serviceComponentAssembler.loadIncident)
+                    IncidentRoot(route: route, loadIncident: serviceComponentAssembler.loadIncident, onAddAction: onAddAction)
                 }
         }
     }
@@ -46,15 +49,17 @@ private struct ServiceRoot: View {
 
 private struct IncidentRoot: View {
     let route: IncidentRoute
+    let onAddAction: () -> Void
     @State private var viewModel: RealIncidentViewModel
 
-    init(route: IncidentRoute, loadIncident: any LoadIncident) {
+    init(route: IncidentRoute, loadIncident: any LoadIncident, onAddAction: @escaping () -> Void) {
+        self.onAddAction = onAddAction
         self.route = route
         _viewModel = State(initialValue: RealIncidentViewModel(id: route.id, loadIncident: loadIncident))
     }
 
     var body: some View {
-        IncidentScreen(viewModel: viewModel, route: route)
+        IncidentScreen(viewModel: viewModel, route: route, onAddAction: onAddAction)
     }
 }
 
